@@ -1,0 +1,438 @@
+Start testing: Oct 10 15:58 CST
+----------------------------------------------------------
+1/7 Testing: test_device_register
+1/7 Test: test_device_register
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device/test_device_register"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device
+"test_device_register" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 25 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 25 tests from TestDeviceRegister
+[ RUN      ] TestDeviceRegister.TableHasNoDuplicateIds
+[       OK ] TestDeviceRegister.TableHasNoDuplicateIds (0 ms)
+[ RUN      ] TestDeviceRegister.ReadPointsAreOnDB1
+[       OK ] TestDeviceRegister.ReadPointsAreOnDB1 (0 ms)
+[ RUN      ] TestDeviceRegister.WritePointsAreOnDB2
+[       OK ] TestDeviceRegister.WritePointsAreOnDB2 (0 ms)
+[ RUN      ] TestDeviceRegister.SameDBPointsDoNotOverlap
+[       OK ] TestDeviceRegister.SameDBPointsDoNotOverlap (0 ms)
+[ RUN      ] TestDeviceRegister.OpenReturnsTrue
+[       OK ] TestDeviceRegister.OpenReturnsTrue (0 ms)
+[ RUN      ] TestDeviceRegister.CloseDoesNotCrash
+[       OK ] TestDeviceRegister.CloseDoesNotCrash (0 ms)
+[ RUN      ] TestDeviceRegister.OpenWithParamsWorks
+[       OK ] TestDeviceRegister.OpenWithParamsWorks (0 ms)
+[ RUN      ] TestDeviceRegister.ReadExistingReadPointSucceeds
+[       OK ] TestDeviceRegister.ReadExistingReadPointSucceeds (0 ms)
+[ RUN      ] TestDeviceRegister.ReadWritePointFails
+[       OK ] TestDeviceRegister.ReadWritePointFails (0 ms)
+[ RUN      ] TestDeviceRegister.ReadNonExistentIdFails
+[       OK ] TestDeviceRegister.ReadNonExistentIdFails (0 ms)
+[ RUN      ] TestDeviceRegister.ReadWithWrongSizeFails
+[       OK ] TestDeviceRegister.ReadWithWrongSizeFails (0 ms)
+[ RUN      ] TestDeviceRegister.ReadCallbackOrderIsCorrect
+[       OK ] TestDeviceRegister.ReadCallbackOrderIsCorrect (0 ms)
+[ RUN      ] TestDeviceRegister.ReadFailsWhenReadCallbackReturnsFalse
+[       OK ] TestDeviceRegister.ReadFailsWhenReadCallbackReturnsFalse (0 ms)
+[ RUN      ] TestDeviceRegister.WriteExistingWritePointSucceeds
+[       OK ] TestDeviceRegister.WriteExistingWritePointSucceeds (0 ms)
+[ RUN      ] TestDeviceRegister.WriteReadPointFails
+[       OK ] TestDeviceRegister.WriteReadPointFails (0 ms)
+[ RUN      ] TestDeviceRegister.WriteNonExistentIdFails
+[       OK ] TestDeviceRegister.WriteNonExistentIdFails (0 ms)
+[ RUN      ] TestDeviceRegister.WriteWithWrongSizeFails
+[       OK ] TestDeviceRegister.WriteWithWrongSizeFails (0 ms)
+[ RUN      ] TestDeviceRegister.WriteWithoutCallbacksFails
+[       OK ] TestDeviceRegister.WriteWithoutCallbacksFails (0 ms)
+[ RUN      ] TestDeviceRegister.WriteCallbackOrderIsCorrect
+[       OK ] TestDeviceRegister.WriteCallbackOrderIsCorrect (0 ms)
+[ RUN      ] TestDeviceRegister.WriteFailsWhenWriteCallbackReturnsFalse
+[       OK ] TestDeviceRegister.WriteFailsWhenWriteCallbackReturnsFalse (0 ms)
+[ RUN      ] TestDeviceRegister.ReadWithZeroSizeFails
+[       OK ] TestDeviceRegister.ReadWithZeroSizeFails (0 ms)
+[ RUN      ] TestDeviceRegister.WriteWithZeroSizeFails
+[       OK ] TestDeviceRegister.WriteWithZeroSizeFails (0 ms)
+[ RUN      ] TestDeviceRegister.FunctionStatePointIsCorrect
+[       OK ] TestDeviceRegister.FunctionStatePointIsCorrect (0 ms)
+[ RUN      ] TestDeviceRegister.FunctionPointIsCorrect
+[       OK ] TestDeviceRegister.FunctionPointIsCorrect (0 ms)
+[ RUN      ] TestDeviceRegister.RotaryTposPointIsCorrect
+[       OK ] TestDeviceRegister.RotaryTposPointIsCorrect (0 ms)
+[----------] 25 tests from TestDeviceRegister (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 25 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 25 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_device_register" end time: Oct 10 15:58 CST
+"test_device_register" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/7 Testing: device_strategy_tests
+2/7 Test: device_strategy_tests
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device/device_strategy_tests"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device
+"device_strategy_tests" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 13 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 13 tests from DeviceStrategyTest
+[ RUN      ] DeviceStrategyTest.RegistAndLookUpInvoke
+[       OK ] DeviceStrategyTest.RegistAndLookUpInvoke (0 ms)
+[ RUN      ] DeviceStrategyTest.LookUpWrongSignatureReturnsEmpty
+[       OK ] DeviceStrategyTest.LookUpWrongSignatureReturnsEmpty (0 ms)
+[ RUN      ] DeviceStrategyTest.LookUpMissingReturnsEmpty
+[       OK ] DeviceStrategyTest.LookUpMissingReturnsEmpty (0 ms)
+[ RUN      ] DeviceStrategyTest.UnregistAndUnregistPrefix
+[       OK ] DeviceStrategyTest.UnregistAndUnregistPrefix (0 ms)
+[ RUN      ] DeviceStrategyTest.PointTableAutoRegistersLowercaseKeys
+[       OK ] DeviceStrategyTest.PointTableAutoRegistersLowercaseKeys (0 ms)
+[ RUN      ] DeviceStrategyTest.PointTableReadWriteThroughStub
+[       OK ] DeviceStrategyTest.PointTableReadWriteThroughStub (0 ms)
+[ RUN      ] DeviceStrategyTest.PointTableUnregisterClearsByDomain
+[       OK ] DeviceStrategyTest.PointTableUnregisterClearsByDomain (0 ms)
+[ RUN      ] DeviceStrategyTest.SemanticRegistersFromMethods
+[       OK ] DeviceStrategyTest.SemanticRegistersFromMethods (0 ms)
+[ RUN      ] DeviceStrategyTest.SemanticUnregistersEntries
+[       OK ] DeviceStrategyTest.SemanticUnregistersEntries (0 ms)
+[ RUN      ] DeviceStrategyTest.SingletonSameInstance
+[       OK ] DeviceStrategyTest.SingletonSameInstance (0 ms)
+[ RUN      ] DeviceStrategyTest.InitAllRegistersAndDomains
+[       OK ] DeviceStrategyTest.InitAllRegistersAndDomains (0 ms)
+[ RUN      ] DeviceStrategyTest.OnDeviceLostAutoUnregistersAll
+[       OK ] DeviceStrategyTest.OnDeviceLostAutoUnregistersAll (0 ms)
+[ RUN      ] DeviceStrategyTest.ShutdownClearsAllDevicesAndMeta
+[       OK ] DeviceStrategyTest.ShutdownClearsAllDevicesAndMeta (0 ms)
+[----------] 13 tests from DeviceStrategyTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 13 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 13 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"device_strategy_tests" end time: Oct 10 15:58 CST
+"device_strategy_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/7 Testing: offline_strategy_tests
+3/7 Test: offline_strategy_tests
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device/offline_strategy_tests"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device
+"offline_strategy_tests" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from OfflineStrategyTest
+[ RUN      ] OfflineStrategyTest.StubPlcRegistersAllMetaConstants
+[       OK ] OfflineStrategyTest.StubPlcRegistersAllMetaConstants (0 ms)
+[ RUN      ] OfflineStrategyTest.StubPlcReadWrite
+[       OK ] OfflineStrategyTest.StubPlcReadWrite (0 ms)
+[ RUN      ] OfflineStrategyTest.StubPlcDomainsCollected
+[       OK ] OfflineStrategyTest.StubPlcDomainsCollected (0 ms)
+[ RUN      ] OfflineStrategyTest.StubFlexivRegistersAndReturns
+[       OK ] OfflineStrategyTest.StubFlexivRegistersAndReturns (0 ms)
+[ RUN      ] OfflineStrategyTest.StubFlexivSemanticHasNoDomain
+[       OK ] OfflineStrategyTest.StubFlexivSemanticHasNoDomain (0 ms)
+[ RUN      ] OfflineStrategyTest.StubSrlinkRegistersAndReturns
+[       OK ] OfflineStrategyTest.StubSrlinkRegistersAndReturns (0 ms)
+[ RUN      ] OfflineStrategyTest.FactoryRegistersAllStubDevices
+[       OK ] OfflineStrategyTest.FactoryRegistersAllStubDevices (0 ms)
+[----------] 7 tests from OfflineStrategyTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 7 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"offline_strategy_tests" end time: Oct 10 15:58 CST
+"offline_strategy_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/7 Testing: process_unit_tests
+4/7 Test: process_unit_tests
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Process/process_unit_tests"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Process
+"process_unit_tests" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+[==========] Running 37 tests from 12 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from NodeLifecycle
+[ RUN      ] NodeLifecycle.NormalPathSuccess
+[       OK ] NodeLifecycle.NormalPathSuccess (0 ms)
+[ RUN      ] NodeLifecycle.PreFailureSkipsExecAndPost
+[       OK ] NodeLifecycle.PreFailureSkipsExecAndPost (0 ms)
+[ RUN      ] NodeLifecycle.ExecFailureStillCallsPost
+[       OK ] NodeLifecycle.ExecFailureStillCallsPost (0 ms)
+[ RUN      ] NodeLifecycle.PostFailureOverwriteExecFailure
+[       OK ] NodeLifecycle.PostFailureOverwriteExecFailure (0 ms)
+[----------] 4 tests from NodeLifecycle (0 ms total)
+
+[----------] 1 test from NodeLifeCycle
+[ RUN      ] NodeLifeCycle.TimeoutNeverSetByDoExecute
+[       OK ] NodeLifeCycle.TimeoutNeverSetByDoExecute (0 ms)
+[----------] 1 test from NodeLifeCycle (0 ms total)
+
+[----------] 3 tests from UnitSequence
+[ RUN      ] UnitSequence.AllNodeSuccess
+[       OK ] UnitSequence.AllNodeSuccess (0 ms)
+[ RUN      ] UnitSequence.AbortsOnFirstFailure
+[       OK ] UnitSequence.AbortsOnFirstFailure (0 ms)
+[ RUN      ] UnitSequence.ResetCallsNodeReset
+[       OK ] UnitSequence.ResetCallsNodeReset (0 ms)
+[----------] 3 tests from UnitSequence (0 ms total)
+
+[----------] 1 test from Factory
+[ RUN      ] Factory.RegisterCreateAndReverseLookup
+[       OK ] Factory.RegisterCreateAndReverseLookup (0 ms)
+[----------] 1 test from Factory (0 ms total)
+
+[----------] 4 tests from SpinNodeTest
+[ RUN      ] SpinNodeTest.ConditionNeverSatisfiedReturnsMinusOneAfterMaxSpin
+[       OK ] SpinNodeTest.ConditionNeverSatisfiedReturnsMinusOneAfterMaxSpin (0 ms)
+[ RUN      ] SpinNodeTest.ConditionNotSatisfiedBreaksAndReturnsZero
+[       OK ] SpinNodeTest.ConditionNotSatisfiedBreaksAndReturnsZero (0 ms)
+[ RUN      ] SpinNodeTest.ExecuteNodeFailurePropagatesImmediately
+[       OK ] SpinNodeTest.ExecuteNodeFailurePropagatesImmediately (0 ms)
+[ RUN      ] SpinNodeTest.EmptyExecOrCondReturnsZeroWithoutLoop1
+[       OK ] SpinNodeTest.EmptyExecOrCondReturnsZeroWithoutLoop1 (0 ms)
+[----------] 4 tests from SpinNodeTest (0 ms total)
+
+[----------] 6 tests from GrindUnitTest
+[ RUN      ] GrindUnitTest.DefaultConstructedUnitFailsOnOpenDueToEmptyIp
+[       OK ] GrindUnitTest.DefaultConstructedUnitFailsOnOpenDueToEmptyIp (0 ms)
+[ RUN      ] GrindUnitTest.RunSuccessSequence
+[       OK ] GrindUnitTest.RunSuccessSequence (0 ms)
+[ RUN      ] GrindUnitTest.RunNotRunStateUsesForceTrig
+[       OK ] GrindUnitTest.RunNotRunStateUsesForceTrig (0 ms)
+[ RUN      ] GrindUnitTest.OpenFailureFailsUnit
+[       OK ] GrindUnitTest.OpenFailureFailsUnit (0 ms)
+[ RUN      ] GrindUnitTest.ConfigMissingArgsFailsOnPre
+[       OK ] GrindUnitTest.ConfigMissingArgsFailsOnPre (0 ms)
+[ RUN      ] GrindUnitTest.FlexivWaitFailureFailsActionNode
+[       OK ] GrindUnitTest.FlexivWaitFailureFailsActionNode (0 ms)
+[----------] 6 tests from GrindUnitTest (0 ms total)
+
+[----------] 3 tests from CutUnitTest
+[ RUN      ] CutUnitTest.RunSuccessSequenceWithDataZero
+[       OK ] CutUnitTest.RunSuccessSequenceWithDataZero (0 ms)
+[ DISABLED ] CutUnitTest.DISABLED_ProgramDataFiveShouldSucceed
+[ RUN      ] CutUnitTest.OpenFailureFailsUnit
+[       OK ] CutUnitTest.OpenFailureFailsUnit (0 ms)
+[ RUN      ] CutUnitTest.FlexivStateWaitFailureFails
+[       OK ] CutUnitTest.FlexivStateWaitFailureFails (0 ms)
+[----------] 3 tests from CutUnitTest (0 ms total)
+
+[----------] 3 tests from RotateUnitTest
+[ RUN      ] RotateUnitTest.RunSuccessSequence
+[       OK ] RotateUnitTest.RunSuccessSequence (0 ms)
+[ RUN      ] RotateUnitTest.DataMinusOneFailsPre
+[       OK ] RotateUnitTest.DataMinusOneFailsPre (0 ms)
+[ RUN      ] RotateUnitTest.RotaryStateWaitFailureFails
+[       OK ] RotateUnitTest.RotaryStateWaitFailureFails (0 ms)
+[----------] 3 tests from RotateUnitTest (0 ms total)
+
+[----------] 3 tests from ToolChangeUnitTest
+[ RUN      ] ToolChangeUnitTest.RunSuccessSequence
+[       OK ] ToolChangeUnitTest.RunSuccessSequence (0 ms)
+[ DISABLED ] ToolChangeUnitTest.DISABLED_ConditionNodeExecutedTwicePerRound
+[ RUN      ] ToolChangeUnitTest.GetToolPosZeroFailsPost
+[       OK ] ToolChangeUnitTest.GetToolPosZeroFailsPost (0 ms)
+[ RUN      ] ToolChangeUnitTest.FlexivStateWaitFailureFailsPost
+[       OK ] ToolChangeUnitTest.FlexivStateWaitFailureFailsPost (0 ms)
+[----------] 3 tests from ToolChangeUnitTest (0 ms total)
+
+[----------] 2 tests from ToolInspectionUnitTest
+[ RUN      ] ToolInspectionUnitTest.RunSuccessSequence
+[       OK ] ToolInspectionUnitTest.RunSuccessSequence (0 ms)
+[ RUN      ] ToolInspectionUnitTest.FuncStateWaitFailureFails
+[       OK ] ToolInspectionUnitTest.FuncStateWaitFailureFails (0 ms)
+[ DISABLED ] ToolInspectionUnitTest.DISABLED_MissingFuncStateThrowsOrFails1
+[----------] 2 tests from ToolInspectionUnitTest (0 ms total)
+
+[----------] 4 tests from CoarseLocalizationUnitTest
+[ RUN      ] CoarseLocalizationUnitTest.RunSuccessWithConvergingOffset
+[       OK ] CoarseLocalizationUnitTest.RunSuccessWithConvergingOffset (0 ms)
+[ RUN      ] CoarseLocalizationUnitTest.RunSuccessWithoutVisionSkipsAlignment
+[       OK ] CoarseLocalizationUnitTest.RunSuccessWithoutVisionSkipsAlignment (0 ms)
+[ RUN      ] CoarseLocalizationUnitTest.RunFailureWhenNotConverged
+[       OK ] CoarseLocalizationUnitTest.RunFailureWhenNotConverged (0 ms)
+[ RUN      ] CoarseLocalizationUnitTest.CaptureFailureRetries
+[       OK ] CoarseLocalizationUnitTest.CaptureFailureRetries (0 ms)
+[----------] 4 tests from CoarseLocalizationUnitTest (0 ms total)
+
+[----------] 3 tests from PrecisionLocalizationUnitTest
+[ RUN      ] PrecisionLocalizationUnitTest.RunSuccessWhenValidatePasses
+[       OK ] PrecisionLocalizationUnitTest.RunSuccessWhenValidatePasses (0 ms)
+[ RUN      ] PrecisionLocalizationUnitTest.ValidateNeverPassesReturnsMinusTwo
+[       OK ] PrecisionLocalizationUnitTest.ValidateNeverPassesReturnsMinusTwo (0 ms)
+[ DISABLED ] PrecisionLocalizationUnitTest.DISABLED_RotaryWaitTrueShouldNotFail
+[ RUN      ] PrecisionLocalizationUnitTest.ErrorCheckFalseContinues
+[       OK ] PrecisionLocalizationUnitTest.ErrorCheckFalseContinues (0 ms)
+[----------] 3 tests from PrecisionLocalizationUnitTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 37 tests from 12 test suites ran. (4 ms total)
+[  PASSED  ] 37 tests.
+
+  YOU HAVE 4 DISABLED TESTS
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"process_unit_tests" end time: Oct 10 15:58 CST
+"process_unit_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/7 Testing: recipe_manager_tests
+5/7 Test: recipe_manager_tests
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Recipe/recipe_manager_tests"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Recipe
+"recipe_manager_tests" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from RecipeManagerTest
+[ RUN      ] RecipeManagerTest.LoadAndSlots
+[Material] save failure
+[       OK ] RecipeManagerTest.LoadAndSlots (0 ms)
+[ RUN      ] RecipeManagerTest.CommitUpdatesStateAndVersion
+[Material] save failure
+[       OK ] RecipeManagerTest.CommitUpdatesStateAndVersion (0 ms)
+[ RUN      ] RecipeManagerTest.CommitNoChangeEarlyReturn
+[Material] save failure
+[       OK ] RecipeManagerTest.CommitNoChangeEarlyReturn (0 ms)
+[ RUN      ] RecipeManagerTest.RollbackKeepsState
+[Material] save failure
+[       OK ] RecipeManagerTest.RollbackKeepsState (0 ms)
+[ RUN      ] RecipeManagerTest.TakeSlotReplenishClear
+[Material] save failure
+[       OK ] RecipeManagerTest.TakeSlotReplenishClear (0 ms)
+[ RUN      ] RecipeManagerTest.CommitPersistsToDisk
+[Material] save failure
+[Material] save failure
+[       OK ] RecipeManagerTest.CommitPersistsToDisk (0 ms)
+[ RUN      ] RecipeManagerTest.PersistFailureLeavesMemoryUnchanged
+[Material] save failure
+[Material] save failure
+[       OK ] RecipeManagerTest.PersistFailureLeavesMemoryUnchanged (0 ms)
+[ RUN      ] RecipeManagerTest.ConcurrentCommitSecondRejected
+[Material] save failure
+[       OK ] RecipeManagerTest.ConcurrentCommitSecondRejected (0 ms)
+[ RUN      ] RecipeManagerTest.RestoreSnapshot
+[Material] save failure
+[       OK ] RecipeManagerTest.RestoreSnapshot (0 ms)
+[ RUN      ] RecipeManagerTest.EditAfterCommitThrows
+[Material] save failure
+[       OK ] RecipeManagerTest.EditAfterCommitThrows (0 ms)
+[ RUN      ] RecipeManagerTest.SaveNullSnapshotReturnsError
+[Material] save: null snapshot
+[Material] save failure
+[       OK ] RecipeManagerTest.SaveNullSnapshotReturnsError (0 ms)
+[----------] 11 tests from RecipeManagerTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (2 ms total)
+[  PASSED  ] 11 tests.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"recipe_manager_tests" end time: Oct 10 15:58 CST
+"recipe_manager_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/7 Testing: device_publish_tests
+6/7 Test: device_publish_tests
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Event/device_publish_tests"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Event
+"device_publish_tests" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from DevicePublishTest
+[ RUN      ] DevicePublishTest.ThreeEventsDeliveredToUIMailbox
+[       OK ] DevicePublishTest.ThreeEventsDeliveredToUIMailbox (15 ms)
+[ RUN      ] DevicePublishTest.PrefixWithTypeIsolation
+[       OK ] DevicePublishTest.PrefixWithTypeIsolation (15 ms)
+[ RUN      ] DevicePublishTest.ExactAndPrefixBothHit
+[       OK ] DevicePublishTest.ExactAndPrefixBothHit (0 ms)
+[----------] 3 tests from DevicePublishTest (31 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (31 ms total)
+[  PASSED  ] 3 tests.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"device_publish_tests" end time: Oct 10 15:58 CST
+"device_publish_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/7 Testing: event_bus_tests
+7/7 Test: event_bus_tests
+Command: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Event/event_bus_tests"
+Directory: /home/wolif_ae012/CenterControl/CenterControl/control/test/build/Event
+"event_bus_tests" start time: Oct 10 15:58 CST
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from EventBusTest
+[ RUN      ] EventBusTest.ExactTopicReceiveOnce
+[       OK ] EventBusTest.ExactTopicReceiveOnce (0 ms)
+[ RUN      ] EventBusTest.PrefixTopicReceive
+[       OK ] EventBusTest.PrefixTopicReceive (0 ms)
+[ RUN      ] EventBusTest.MultiLevelPrefixReceive
+[       OK ] EventBusTest.MultiLevelPrefixReceive (0 ms)
+[ RUN      ] EventBusTest.TypeIsolation
+[       OK ] EventBusTest.TypeIsolation (0 ms)
+[ RUN      ] EventBusTest.UnsubscribeStopsDelivery
+[       OK ] EventBusTest.UnsubscribeStopsDelivery (0 ms)
+[ RUN      ] EventBusTest.MultipleSubscribers
+[       OK ] EventBusTest.MultipleSubscribers (0 ms)
+[ RUN      ] EventBusTest.ReentrantPublishNoDeadlock
+[       OK ] EventBusTest.ReentrantPublishNoDeadlock (0 ms)
+[ RUN      ] EventBusTest.CrossThreadDelivery
+[       OK ] EventBusTest.CrossThreadDelivery (10 ms)
+[ RUN      ] EventBusTest.StopThenDiscardPending
+[       OK ] EventBusTest.StopThenDiscardPending (0 ms)
+[ RUN      ] EventBusTest.StandardEventTypesSmoke
+[       OK ] EventBusTest.StandardEventTypesSmoke (0 ms)
+[ RUN      ] EventBusTest.ExactAndPrefixBothHit
+[       OK ] EventBusTest.ExactAndPrefixBothHit (0 ms)
+[----------] 11 tests from EventBusTest (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (10 ms total)
+[  PASSED  ] 11 tests.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"event_bus_tests" end time: Oct 10 15:58 CST
+"event_bus_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 10 15:58 CST

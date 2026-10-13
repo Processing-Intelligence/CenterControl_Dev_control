@@ -1,0 +1,47 @@
+# Doxyfile for CenterControl
+# Project:   C++17 + Qt5 industrial upper-computer controller
+# Language:  English (ASCII only, no CJK in source comments)
+
+PROJECT_NAME           = "CenterControl"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "Grinding/cutting line upper-computer controller"
+
+OUTPUT_DIRECTORY       = docs/doxygen
+CREATE_SUBDIRS         = NO
+
+# Input: public headers + common event bus + process sources.
+# We intentionally do NOT index thirdparty/ or build/.
+INPUT                  = include \
+                         ../common \
+                         src/Process
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.hpp *.cpp
+EXCLUDE_PATTERNS       = */build/* */test/build/*
+
+# Extract everything so undocumented symbols still appear in the tree.
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+# Build only HTML.
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+
+HAVE_DOT               = NO
+CLASS_DIAGRAMS         = NO
+
+# Output language.
+OUTPUT_LANGUAGE        = English
+
+# Smaller, cleaner output.
+QUIET                  = YES
+WARNINGS               = YES
+JAVADOC_AUTOBRIEF      = YES
+TAB_SIZE               = 4
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = NO
+EXPAND_ONLY_PREDEF     = NO

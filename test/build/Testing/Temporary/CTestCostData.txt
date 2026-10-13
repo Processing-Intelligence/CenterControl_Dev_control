@@ -1,0 +1,8 @@
+test_device_register 6 0.000611272
+device_strategy_tests 6 0.000595876
+offline_strategy_tests 6 0.000628135
+process_unit_tests 6 0.00160142
+recipe_manager_tests 6 0.00113925
+event_bus_tests 8 0.00154604
+device_publish_tests 2 0.0165498
+---

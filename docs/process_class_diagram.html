@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CenterControl Process 层类图</title>
+<style>
+  body { margin: 0; padding: 24px; background: #F4F3EE; font-family: 'Roboto','PingFang SC','Segoe UI',Arial,sans-serif; color: #1A1B1C; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .title { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .sub { font-size: 12.5px; color: #6B7280; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid rgba(0,0,0,0.08); text-align: left; }
+  th { background: #F0F4FC; color: #3D5FA6; font-weight: 600; }
+  .note { font-size: 11.5px; color: #6B7280; margin-top: 12px; line-height: 1.7; background: #fff; border: 1px dashed rgba(0,0,0,0.18); border-radius: 12px; padding: 10px 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">CenterControl Process 层类图 —— 工艺单元 · 节点 · 工厂</div>
+  <div class="sub">依赖注入（Deps 全 std::function）· friend Node 访问 deps · 构造时自动注册 · 工艺级元名绑定</div>
+  <svg viewBox="0 0 1000 660" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:14px;font-family:'Roboto','PingFang SC',sans-serif;">
+    <defs>
+      <marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1A1B1C"/></marker>
+      <marker id="p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2E6FA3"/></marker>
+    </defs>
+
+    <!-- ProcessUnit 基类 -->
+    <rect x="20" y="30" width="240" height="152" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.6"/>
+    <text x="140" y="52" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="600" fill="#1A1B1C">«abstract» ProcessUnit</text>
+    <line x1="26" y1="60" x2="254" y2="60" stroke="#3D5FA6" stroke-width="1"/>
+    <text x="32" y="78" font-size="11" fill="#1A1B1C">- id_: string · name_: string</text>
+    <text x="32" y="96" font-size="11" fill="#1A1B1C">- nodes_: ProcessNode[]</text>
+    <text x="32" y="114" font-size="11" fill="#1A1B1C">- state_: UnitState</text>
+    <text x="32" y="132" font-size="11" fill="#1A1B1C">- current_node_index_: size_t</text>
+    <line x1="26" y1="140" x2="254" y2="140" stroke="#3D5FA6" stroke-width="1"/>
+    <text x="32" y="156" font-size="11" fill="#1A1B1C">+ AddNode() · Run(): NodeResult</text>
+    <text x="32" y="174" font-size="11" fill="#1A1B1C">+ Abort() · Rollback() · Reset()</text>
+
+    <!-- 7 个 Unit 列1 -->
+    <rect x="20" y="230" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="30" y="250" font-size="12" font-weight="600" fill="#1A1B1C">PrecisionLocalizationUnit</text>
+    <text x="30" y="268" font-size="10.5" fill="#6B7280">StaticId "1" · precision_localization</text>
+    <text x="30" y="286" font-size="10.5" fill="#6B7280">Deps: 13 fn · accuracy/mapcoeff/pos</text>
+    <text x="30" y="304" font-size="10.5" fill="#6B7280">Nodes: Before/Precision/After</text>
+    <rect x="20" y="340" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="30" y="360" font-size="12" font-weight="600" fill="#1A1B1C">CoarseLocalizationUnit</text>
+    <text x="30" y="378" font-size="10.5" fill="#6B7280">StaticId "2" · coarse_localization</text>
+    <text x="30" y="396" font-size="10.5" fill="#6B7280">Deps: 8 fn · accuracy/max_iter</text>
+    <text x="30" y="414" font-size="10.5" fill="#6B7280">Nodes: Enter/CoarseAlignment/Exit</text>
+    <rect x="20" y="450" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="30" y="470" font-size="12" font-weight="600" fill="#1A1B1C">RotateUnit</text>
+    <text x="30" y="488" font-size="10.5" fill="#6B7280">StaticId "3" · rotate</text>
+    <text x="30" y="506" font-size="10.5" fill="#6B7280">Deps: 5 fn · timeout/settle</text>
+    <text x="30" y="524" font-size="10.5" fill="#6B7280">Nodes: RotateNode</text>
+    <rect x="20" y="560" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="30" y="580" font-size="12" font-weight="600" fill="#1A1B1C">GrindUnit</text>
+    <text x="30" y="598" font-size="10.5" fill="#6B7280">StaticId "4" · grind</text>
+    <text x="30" y="616" font-size="10.5" fill="#6B7280">Deps: 13 fn · ip/port/pwm/prog</text>
+    <text x="30" y="634" font-size="10.5" fill="#6B7280">Nodes: Open/Config/Action/GetTerm/Term</text>
+
+    <!-- 7 个 Unit 列2 -->
+    <rect x="290" y="230" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="300" y="250" font-size="12" font-weight="600" fill="#1A1B1C">CutUnit</text>
+    <text x="300" y="268" font-size="10.5" fill="#6B7280">StaticId "5" · cut</text>
+    <text x="300" y="286" font-size="10.5" fill="#6B7280">Deps: 10 fn</text>
+    <text x="300" y="304" font-size="10.5" fill="#6B7280">Nodes: OpenConn/Action/GetTerm/Term</text>
+    <rect x="290" y="340" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="300" y="360" font-size="12" font-weight="600" fill="#1A1B1C">ToolChangeUnit</text>
+    <text x="300" y="378" font-size="10.5" fill="#6B7280">StaticId "6" · tool_change</text>
+    <text x="300" y="396" font-size="10.5" fill="#6B7280">Deps: 10 fn · pos</text>
+    <text x="300" y="414" font-size="10.5" fill="#6B7280">Nodes: Prepare/GetPos/Node/IsRun/… 7</text>
+    <rect x="290" y="450" width="240" height="96" rx="10" fill="#F0F4FC" stroke="#3D5FA6" stroke-width="1.2"/>
+    <text x="300" y="470" font-size="12" font-weight="600" fill="#1A1B1C">ToolInspectionUnit</text>
+    <text x="300" y="488" font-size="10.5" fill="#6B7280">StaticId "7" · tool_inspection</text>
+    <text x="300" y="506" font-size="10.5" fill="#6B7280">Deps: 8 fn</text>
+    <text x="300" y="524" font-size="10.5" fill="#6B7280">Nodes: ToolInspectionNode</text>
+
+    <!-- 继承箭头：基类 → 7 Unit -->
+    <line x1="60" y1="182" x2="140" y2="228" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="140,228 133,219 147,220" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="110" y1="182" x2="140" y2="338" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="140,338 133,329 147,330" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="160" y1="182" x2="140" y2="448" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="140,448 133,439 147,440" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="210" y1="182" x2="140" y2="558" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="140,558 133,549 147,550" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="240" y1="182" x2="410" y2="228" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="410,228 403,219 417,220" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="245" y1="182" x2="410" y2="338" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="410,338 403,329 417,330" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="250" y1="182" x2="410" y2="448" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="410,448 403,439 417,440" fill="#fff" stroke="#1A1B1C"/>
+
+    <!-- ProcessNode 族 -->
+    <rect x="580" y="30" width="200" height="58" rx="10" fill="#F7F3EC" stroke="#7A6A52" stroke-width="1.2"/>
+    <text x="680" y="50" text-anchor="middle" font-size="12" font-style="italic" font-weight="600" fill="#1A1B1C">«interface» INodeAction</text>
+    <line x1="586" y1="58" x2="774" y2="58" stroke="#7A6A52" stroke-width="1"/>
+    <text x="592" y="76" font-size="11" fill="#1A1B1C">+ do_execute(): int</text>
+    <rect x="580" y="110" width="200" height="110" rx="10" fill="#F7F3EC" stroke="#7A6A52" stroke-width="1.2"/>
+    <text x="680" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1B1C">ProcessNode</text>
+    <line x1="586" y1="138" x2="774" y2="138" stroke="#7A6A52" stroke-width="1"/>
+    <text x="592" y="156" font-size="11" fill="#1A1B1C"># pre_execute() / post_execute()</text>
+    <text x="592" y="174" font-size="11" fill="#1A1B1C"># execute()（子类实现）</text>
+    <text x="592" y="192" font-size="11" fill="#1A1B1C">- state_: NodeState · last_error_</text>
+    <text x="592" y="210" font-size="11" fill="#1A1B1C">+ reset() · GetState() · GetElapsedMs()</text>
+    <rect x="580" y="240" width="200" height="60" rx="10" fill="#F7F3EC" stroke="#7A6A52" stroke-width="1.2"/>
+    <text x="680" y="260" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1B1C">ConditionNode</text>
+    <text x="680" y="284" text-anchor="middle" font-size="10.5" fill="#6B7280">条件判定节点</text>
+    <rect x="580" y="320" width="200" height="104" rx="10" fill="#F7F3EC" stroke="#7A6A52" stroke-width="1.2"/>
+    <text x="680" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1B1C">SpinNode</text>
+    <line x1="586" y1="348" x2="774" y2="348" stroke="#7A6A52" stroke-width="1"/>
+    <text x="592" y="366" font-size="11" fill="#1A1B1C">- condition_nodes_: ConditionNode[]</text>
+    <text x="592" y="384" font-size="11" fill="#1A1B1C">- execute_nodes_: ProcessNode[]</text>
+    <text x="592" y="402" font-size="11" fill="#1A1B1C">+ add_condition_node()</text>
+    <text x="592" y="418" font-size="11" fill="#1A1B1C">+ add_execute_node()</text>
+    <line x1="680" y1="88" x2="680" y2="108" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="680,110 674,100 686,100" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="680" y1="220" x2="680" y2="238" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="680,240 674,230 686,230" fill="#fff" stroke="#1A1B1C"/>
+    <line x1="680" y1="300" x2="680" y2="318" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="680,320 674,310 686,310" fill="#fff" stroke="#1A1B1C"/>
+
+    <!-- ProcessUnit ◇-- ProcessNode -->
+    <line x1="262" y1="90" x2="572" y2="120" stroke="#1A1B1C" stroke-width="1.3"/>
+    <polygon points="572,120 562,114 564,128" fill="#fff" stroke="#1A1B1C"/>
+    <!-- SpinNode 组合 -->
+    <line x1="620" y1="424" x2="620" y2="452" stroke="#1A1B1C" stroke-width="1" stroke-dasharray="4,3"/>
+    <polygon points="620,452 614,443 626,443" fill="#fff" stroke="#1A1B1C"/>
+
+    <!-- Factory -->
+    <rect x="810" y="30" width="170" height="130" rx="10" fill="#F1F2F4" stroke="#6B7280" stroke-width="1.6"/>
+    <text x="895" y="50" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A1B1C">«singleton»</text>
+    <text x="895" y="68" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1A1B1C">ProcessUnitFactory</text>
+    <line x1="816" y1="76" x2="974" y2="76" stroke="#6B7280" stroke-width="1"/>
+    <text x="822" y="94" font-size="11" fill="#1A1B1C">+ Instance()</text>
+    <text x="822" y="112" font-size="11" fill="#1A1B1C">+ Register&lt;T&gt;(id, name)</text>
+    <text x="822" y="130" font-size="11" fill="#1A1B1C">+ Create(id) · ListAll()</text>
+    <text x="822" y="148" font-size="11" fill="#1A1B1C">+ GetIdByInstance(unit)</text>
+    <line x1="895" y1="162" x2="895" y2="182" stroke="#2E6FA3" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#p2)"/>
+    <text x="895" y="196" text-anchor="middle" font-size="10.5" fill="#2E6FA3">WOLIF_REGISTER_PROCESS_UNIT</text>
+    <text x="895" y="212" text-anchor="middle" font-size="10.5" fill="#6B7280">构造时静态自动注册</text>
+    <line x1="810" y1="80" x2="266" y2="80" stroke="#2E6FA3" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#p2)"/>
+    <text x="520" y="72" text-anchor="middle" font-size="10.5" fill="#2E6FA3">Create(id) → 生成 Unit</text>
+
+    <!-- 依赖注入说明 -->
+    <rect x="580" y="470" width="400" height="170" rx="12" fill="#EAF6F0" stroke="#2E8B6D" stroke-width="1.2"/>
+    <text x="600" y="492" font-size="12.5" font-weight="600" fill="#1A1B1C">依赖注入（Deps 模式）</text>
+    <text x="600" y="514" font-size="11" fill="#1A1B1C">每个 Unit 持有一个 Deps 结构，全部是 std::function：</text>
+    <text x="600" y="534" font-size="11" fill="#1A1B1C">  例 GrindDeps: set_func_ / wait_func_state_ /</text>
+    <text x="600" y="552" font-size="11" fill="#1A1B1C">  set_flexiv_trig_ / get_termination_signal_ …</text>
+    <text x="600" y="576" font-size="11" fill="#2E8B6D">注入源：MethodRegistry look_up&lt;签名&gt;(工艺级元名)</text>
+    <text x="600" y="594" font-size="11" fill="#6B7280">（grind.set_func = kGrindSetFunc…）；也可注入测试替身</text>
+    <text x="600" y="612" font-size="11" fill="#6B7280">friend Node：工艺步骤节点直接访问 deps_ 执行</text>
+    <text x="600" y="630" font-size="11" fill="#6B7280">→ 工艺与设备解耦 + 单测可注入假实现</text>
+
+    <!-- 图例 -->
+    <rect x="810" y="240" width="170" height="150" rx="10" fill="#fff" stroke="rgba(0,0,0,0.12)"/>
+    <text x="822" y="262" font-size="11.5" font-weight="600" fill="#1A1B1C">图例</text>
+    <line x1="826" y1="282" x2="876" y2="282" stroke="#1A1B1C" stroke-width="1.2"/><polygon points="876,282 868,277 868,287" fill="#fff" stroke="#1A1B1C"/><text x="886" y="286" font-size="11" fill="#6B7280">继承</text>
+    <line x1="826" y1="304" x2="876" y2="304" stroke="#1A1B1C" stroke-width="1.3"/><polygon points="826,304 834,298 834,310" fill="#fff" stroke="#1A1B1C"/><text x="886" y="308" font-size="11" fill="#6B7280">聚合（持有节点）</text>
+    <line x1="826" y1="326" x2="876" y2="326" stroke="#2E6FA3" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#p2)"/><text x="886" y="330" font-size="11" fill="#6B7280">依赖/创建/绑定</text>
+    <text x="822" y="366" font-size="10.5" fill="#6B7280">虚线=注入绑定</text>
+  </svg>
+
+  <table>
+    <tr><th>Unit</th><th>StaticId</th><th>StaticName</th><th>Deps 函数数</th><th>关键 Nodes</th></tr>
+    <tr><td>PrecisionLocalizationUnit</td><td>1</td><td>precision_localization</td><td>13</td><td>Before / Precision / After</td></tr>
+    <tr><td>CoarseLocalizationUnit</td><td>2</td><td>coarse_localization</td><td>8</td><td>Enter / CoarseAlignment / Exit</td></tr>
+    <tr><td>RotateUnit</td><td>3</td><td>rotate</td><td>5</td><td>RotateNode</td></tr>
+    <tr><td>GrindUnit</td><td>4</td><td>grind</td><td>13</td><td>Open / ConfigurationArgs / Action / GetGrindTerminationSignal / Termination</td></tr>
+    <tr><td>CutUnit</td><td>5</td><td>cut</td><td>10</td><td>OpenConnection / Action / GetTerminationSignal / Termination</td></tr>
+    <tr><td>ToolChangeUnit</td><td>6</td><td>tool_change</td><td>10</td><td>Prepare / GetPos / Node / IsRun / CheckPos / Action / Post</td></tr>
+    <tr><td>ToolInspectionUnit</td><td>7</td><td>tool_inspection</td><td>8</td><td>ToolInspectionNode</td></tr>
+  </table>
+
+  <div class="note">
+    <b>要点：</b>① 工艺单元不直接碰设备——所有动作经 Deps 注入的 std::function，未来统一绑 MethodRegistry 的 look_up（工艺级元名），测试时也可注入替身；② 每个工艺步骤是独立 Node（继承 ProcessNode，重写 pre/execute/post），通过 friend 访问 Unit 的 deps_；③ StaticId/StaticName + WOLIF_REGISTER_PROCESS_UNIT 宏 → 构造时自动注册进 ProcessUnitFactory；④ SpinNode 是"条件+执行"组合节点（对应 WaitPLC 这类轮询步骤），ProcessUnit::Run 按 nodes_ 顺序驱动。
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CenterControl 分层架构图</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #F4F3EE; font-family: 'Roboto','PingFang SC','Segoe UI',Arial,sans-serif; color: #1A1B1C; }
+  .title { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .sub { font-size: 12.5px; color: #6B7280; margin-bottom: 18px; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .layer { border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; padding: 12px 14px; margin-bottom: 6px; background: #fff; }
+  .layer-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .layer-tag { font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px; color: #fff; letter-spacing: 0.5px; }
+  .layer-name { font-size: 14.5px; font-weight: 600; }
+  .layer-desc { font-size: 11.5px; color: #6B7280; }
+  .mods { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mod { font-size: 12px; padding: 6px 10px; border-radius: 9px; border: 1px solid rgba(0,0,0,0.1); line-height: 1.4; }
+  .mod b { font-weight: 600; display: block; font-size: 12.5px; }
+  .mod span { color: #6B7280; font-size: 11px; }
+  .flow { text-align: center; font-size: 11px; color: #6B7280; padding: 2px 0; line-height: 1.5; }
+  .flow b { color: #1A1B1C; }
+  .side { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+  .side-item { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.5; background: #fff; border: 1px dashed rgba(0,0,0,0.15); }
+  .side-item b { font-size: 12.5px; }
+  .legend { font-size: 11px; color: #6B7280; margin-top: 10px; line-height: 1.6; }
+  .t-plc { background: #3D5FA6; } .t-meta { background: #4A56A8; } .t-dev { background: #2F7D77; }
+  .t-drv { background: #2E8B6D; } .t-stub { background: #2E6FA3; } .t-ui { background: #6B7280; } .t-phy { background: #7A6A52; }
+  .m-plc { background: #F0F4FC; } .m-meta { background: #F1F0FB; } .m-dev { background: #E9F6F4; }
+  .m-drv { background: #EAF6F0; } .m-stub { background: #EAF4FB; border-style: dashed; } .m-ui { background: #F1F2F4; } .m-phy { background: #F7F3EC; }
+  .m-drv-l { border-left: 3px solid #2E8B6D; } .m-stub-l { border-left: 3px dashed #2E6FA3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">CenterControl 分层架构</div>
+  <div class="sub">事件驱动演进中的工控上位机 · C++17 + Qt5 · 元名即契约 · 真机/离线双模可切换</div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="layer-tag t-ui">L1</span><span class="layer-name">应用 / UI 层</span><span class="layer-desc">CenterControlInterface · Configure（Qt5）— 待事件总线解耦</span></div>
+    <div class="mods"><div class="mod m-ui"><b>UI（Qt5）</b><span>状态展示 · 工艺触发 · 参数配置（未解耦，规划接事件总线）</span></div></div>
+  </div>
+  <div class="flow">▼ 触发工艺 Unit　<b>look_up(元名) ▲</b>　元名查询上行 / 状态广播下行（后续）</div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="layer-tag t-plc">L2</span><span class="layer-name">工艺编排层（process）</span><span class="layer-desc">ProcessUnitFactory 单例 · WOLIF_REGISTER_PROCESS_UNIT 构造自动注册</span></div>
+    <div class="mods">
+      <div class="mod m-plc"><b>GrindUnit</b><span>打磨闭环</span></div>
+      <div class="mod m-plc"><b>CutUnit</b><span>切割</span></div>
+      <div class="mod m-plc"><b>CoarseLocalization</b><span>粗定位</span></div>
+      <div class="mod m-plc"><b>PrecisionLocalization</b><span>精定位</span></div>
+      <div class="mod m-plc"><b>RotateUnit</b><span>变位机旋转</span></div>
+      <div class="mod m-plc"><b>ToolChangeUnit</b><span>换刀</span></div>
+      <div class="mod m-plc"><b>ToolInspectionUnit</b><span>刀具检测</span></div>
+      <div class="mod m-plc"><b>ProcessNode</b><span>pre/execute/post · Condition/Spin 组合</span></div>
+    </div>
+  </div>
+  <div class="flow">▼ 按元名字符串查询函数签名　<b>look_up</b>：工艺只认字符串，不认具体设备</div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="layer-tag t-meta">L3</span><span class="layer-name">元名注册表层（meta）</span><span class="layer-desc">MethodRegistry 单例 · meta.h 108 常量（工艺级 68 + 设备级 40）· 命名 &lt;域&gt;.&lt;动词&gt;.&lt;对象&gt;</span></div>
+    <div class="mods">
+      <div class="mod m-meta"><b>MethodRegistry</b><span>regist / look_up / has / unregist / unregist_prefix / clear（std::any 存 std::function）</span></div>
+      <div class="mod m-meta"><b>工艺级元名</b><span>grind.* cut.* rotate.* tool_change.* tool_inspection.* coarse.* precision.*</span></div>
+      <div class="mod m-meta"><b>设备级元名</b><span>plc.* flexiv.* aubo.* rotary.* tool.* srlink.* vision.*</span></div>
+    </div>
+  </div>
+  <div class="flow">▲ 设备驱动 Open 成功后按策略注册　▼ 设备下线自动注销（unregist_prefix）</div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="layer-tag t-dev">L4</span><span class="layer-name">设备抽象层（device）</span><span class="layer-desc">DeviceManager 全局单例 · 策略模式注册 · 免传前缀自动注销</span></div>
+    <div class="mods">
+      <div class="mod m-dev"><b>DeviceManager</b><span>Add / InitAll(Open+Register) / OnDeviceLost(自动注销) / Shutdown · mutex 保护</span></div>
+      <div class="mod m-dev"><b>IDeviceExt</b><span>统一设备契约：Open/Close · 策略链 · Domains()</span></div>
+      <div class="mod m-dev"><b>PointTableStrategy</b><span>PLC 点表式：遍历 DataPoints → 自动生成 域.read./write.小写id</span></div>
+      <div class="mod m-dev"><b>SemanticStrategy</b><span>Flexiv/SRlink 语义式：执行 IMethodProvider::Methods() 清单</span></div>
+    </div>
+  </div>
+  <div class="flow">▼ 编译期开关切换实现　<i>WOLIF_OFFLINE=ON → Stub；默认 → 真驱动（签名完全一致）</i></div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="layer-tag t-drv">L5</span><span class="layer-name">设备驱动层（真 / 离线双模）</span><span class="layer-desc">device_factory.h AddDefaultDevices() 按宏分支登记</span></div>
+    <div class="mods">
+      <div class="mod m-drv m-drv-l"><b>PlcDriver</b><span>snap7 · 点表+语义 · 复用真点表</span></div>
+      <div class="mod m-drv m-drv-l"><b>FlexivDriver</b><span>非夕 RDK/Modbus · 9 个 flexiv.*</span></div>
+      <div class="mod m-drv m-drv-l"><b>SrlinkDriver</b><span>线扫 SR7 · 3 个 srlink.*</span></div>
+      <div class="mod m-stub m-stub-l"><b>StubPlcDriver</b><span>点表与真一致 · 模拟值 · 不依赖 SDK</span></div>
+      <div class="mod m-stub m-stub-l"><b>StubFlexivDriver</b><span>9 元名签名一致 · 终止信号=4</span></div>
+      <div class="mod m-stub m-stub-l"><b>StubSrlinkDriver</b><span>3 元名 · 模拟测量返回</span></div>
+    </div>
+  </div>
+  <div class="flow">▼ 物理连接（真机模式）</div>
+
+  <div class="layer">
+    <div class="layer-head"><span class="layer-tag t-phy">L6</span><span class="layer-name">物理设备</span><span class="layer-desc">PLC(S7) · 非夕机器人 · 线扫相机(SR7) · 工业相机 · 变位机 · 刀库</span></div>
+  </div>
+
+  <div class="side">
+    <div class="side-item"><b>🛠 离线仿真开关</b><br>CMake <code>option(WOLIF_OFFLINE)</code> + <code>configure_file(config.h.in → build/generated/config.h)</code> · <code>#cmakedefine01</code> · 工艺层 look_up 零改动</div>
+    <div class="side-item"><b>✅ 测试基线 45 PASS</b><br>test_device_register 25（真点表注册）· device_strategy_tests 13（策略/单例/下线注销）· offline_strategy_tests 7（Stub 元名对照/模拟值/工厂分支）</div>
+  </div>
+
+  <div class="legend">
+    <b>数据流：</b>工艺 Unit 构造时持元名 → 运行时 <b>look_up</b> 得 std::function → 调用即驱动执行（真机走物理链路 / 离线走 Stub 模拟值）。<br>
+    <b>注册流：</b>DeviceManager::InitAll() → 设备 Open → 策略 Register（点表遍历 / 语义清单）→ 元名入表；设备掉线 → OnDeviceLost → unregist_prefix 自动清理。<br>
+    <b>已知漂移：</b>真点表 <code>ToolPos_state</code> → <code>toolpos_state</code> ≠ meta.h <code>tool_pos_state</code>；真表无 <code>motor_params</code> 点（Stub 已按 meta 常量对齐，真机侧待修）。
+  </div>
+</div>
+</body>
+</html>
