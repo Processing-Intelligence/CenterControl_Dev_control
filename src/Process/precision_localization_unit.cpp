@@ -29,11 +29,11 @@ public:
 private:
     int execute() override {
         const auto& d = unit_->deps();
-        if (d.set_function) d.set_function(1);
-        if (d.wait_function_state && !d.wait_function_state(1, d.timeout_ms)) return -1;
+        if (d.plc_set_function_) d.plc_set_function_(1);
+        if (d.plc_read_function_state_ && !d.plc_read_function_state_(1, d.timeout_ms_)) return -1;
 
-        if (d.set_aubo_tpos) d.set_aubo_tpos(2);
-        if (d.wait_aubo_state && !d.wait_aubo_state(2, d.timeout_ms)) return -1;
+        if (d.plc_set_aubo_tpos_) d.plc_set_aubo_tpos_(2);
+        if (d.plc_read_aubo_state_ && !d.plc_read_aubo_state_(2, d.timeout_ms_)) return -1;
         return 0;
     }
     PrecisionLocalizationUnit* unit_;
@@ -54,21 +54,21 @@ private:
         const auto& d = unit_->deps();
         bool validate_res = false;
         for(; iter_ < d.max_iter; ++iter_){
-            if(d.is_run_function && !d.is_run_function())break;
-            if(d.set_rotary_trig)d.set_rotary_trig(0);
-            usleep(d.settle_ms * 1000);
-            if(d.get_link_function)d.get_link_function();
-            if(d.save_data_function)d.save_data_function();
-            if(d.error_function && !d.error_function()) continue;
-            if(d.validate_function && (validate_res = d.validate_function()))break;
-            if(d.set_rotary_tpos)d.set_rotary_tpos(d.pos);
-            if(d.set_rotary_trig)d.set_rotary_trig(1);
-            if(d.wait_rotary_state && !d.wait_rotary_state(1,d.timeout_ms))
+            if(d.plc_read_work_state_ && !d.plc_read_work_state_())break;
+            if(d.plc_set_rotary_trig_)d.plc_set_rotary_trig_(0);
+            usleep(d.settle_ms_ * 1000);
+            if(d.srlink_get_link_)d.srlink_get_link_();
+            if(d.save_data_)d.save_data_();
+            if(d.plc_read_error_state_ && !d.plc_read_error_state_()) continue;
+            if(d.validate_ && (validate_res = d.validate_()))break;
+            if(d.plc_set_rotary_tpos_)d.plc_set_rotary_tpos_(d.pos);
+            if(d.plc_set_rotary_trig_)d.plc_set_rotary_trig_(1);
+            if(d.plc_read_rotary_state_ && !d.plc_read_rotary_state_(1,d.timeout_ms_))
                 return -1;
-            if(d.set_rotary_tpos) d.set_rotary_tpos(0);
+            if(d.plc_set_rotary_tpos_) d.plc_set_rotary_tpos_(0);
         }
         if(validate_res){
-            if(d.resistence_function) d.resistence_function();
+            if(d.resistence_) d.resistence_();
             return 0;
         }
         return -2;
@@ -90,10 +90,10 @@ public:
 private:
     int execute() override {
         const auto& d = unit_->deps();
-        if(d.set_aubo_tpos) d.set_aubo_tpos(1);
-        if(d.wait_aubo_state && !d.wait_aubo_state(1,d.timeout_ms)) return -1;
-        if(d.set_function )d.set_function(0);
-        if(d.wait_function_state && !d.wait_function_state(0,d.timeout_ms)) return -1;
+        if(d.plc_set_aubo_tpos_) d.plc_set_aubo_tpos_(1);
+        if(d.plc_read_aubo_state_ && !d.plc_read_aubo_state_(1,d.timeout_ms_)) return -1;
+        if(d.plc_set_function_ )d.plc_set_function_(0);
+        if(d.plc_read_function_state_ && !d.plc_read_function_state_(0,d.timeout_ms_)) return -1;
         return 0;
     }
     PrecisionLocalizationUnit* unit_;
@@ -106,50 +106,49 @@ PrecisionLocalizationUnit::PrecisionLocalizationUnit()
     AddNode(std::make_shared<AfterPrecisionLocalizationNode>(this));
 
     // Bind methods from MethodRegistry (online = real driver, offline = stub)
-    bindDepsFromRegistry();
 }
 
 void PrecisionLocalizationUnit::bindDepsFromRegistry() {
     auto& reg = wolif::meta::MethodRegistry::instance();
 
     auto f_isrun = reg.look_up<bool()>(wolif::meta::kPrecisionIsRun);
-    deps_.is_run_function = f_isrun ? f_isrun : []() { return true; };
+    deps_.plc_read_work_state_ = f_isrun ? f_isrun : []() { return true; };
 
     auto f_setfunc = reg.look_up<void(int)>(wolif::meta::kPrecisionSetFunction);
-    deps_.set_function = f_setfunc ? f_setfunc : [](int) {};
+    deps_.plc_set_function_ = f_setfunc ? f_setfunc : [](int) {};
 
     auto f_waitfunc = reg.look_up<bool(int, int)>(wolif::meta::kPrecisionWaitFunctionState);
-    deps_.wait_function_state = f_waitfunc ? f_waitfunc : [](int, int) { return true; };
+    deps_.plc_read_function_state_ = f_waitfunc ? f_waitfunc : [](int, int) { return true; };
 
     auto f_setaubo = reg.look_up<void(int)>(wolif::meta::kPrecisionSetAuboTpos);
-    deps_.set_aubo_tpos = f_setaubo ? f_setaubo : [](int) {};
+    deps_.plc_set_aubo_tpos_ = f_setaubo ? f_setaubo : [](int) {};
 
     auto f_waitaubo = reg.look_up<bool(int, int)>(wolif::meta::kPrecisionWaitAuboState);
-    deps_.wait_aubo_state = f_waitaubo ? f_waitaubo : [](int, int) { return true; };
+    deps_.plc_read_aubo_state_ = f_waitaubo ? f_waitaubo : [](int, int) { return true; };
 
     auto f_getlink = reg.look_up<void()>(wolif::meta::kPrecisionGetLink);
-    deps_.get_link_function = f_getlink ? f_getlink : []() {};
+    deps_.srlink_get_link_ = f_getlink ? f_getlink : []() {};
 
     auto f_savedata = reg.look_up<void()>(wolif::meta::kPrecisionSaveData);
-    deps_.save_data_function = f_savedata ? f_savedata : []() {};
+    deps_.save_data_ = f_savedata ? f_savedata : []() {};
 
     auto f_error = reg.look_up<bool()>(wolif::meta::kPrecisionErrorCheck);
-    deps_.error_function = f_error ? f_error : []() { return true; };
+    deps_.plc_read_error_state_ = f_error ? f_error : []() { return true; };
 
     auto f_validate = reg.look_up<bool()>(wolif::meta::kPrecisionValidate);
-    deps_.validate_function = f_validate ? f_validate : []() { return true; };
+    deps_.validate_ = f_validate ? f_validate : []() { return true; };
 
     auto f_setrottrig = reg.look_up<void(int)>(wolif::meta::kPrecisionSetRotaryTrig);
-    deps_.set_rotary_trig = f_setrottrig ? f_setrottrig : [](int) {};
+    deps_.plc_set_rotary_trig_ = f_setrottrig ? f_setrottrig : [](int) {};
 
     auto f_setrottpos = reg.look_up<void(int)>(wolif::meta::kPrecisionSetRotaryTpos);
-    deps_.set_rotary_tpos = f_setrottpos ? f_setrottpos : [](int) {};
+    deps_.plc_set_rotary_tpos_ = f_setrottpos ? f_setrottpos : [](int) {};
 
     auto f_waitrot = reg.look_up<bool(int, int)>(wolif::meta::kPrecisionWaitRotaryState);
-    deps_.wait_rotary_state = f_waitrot ? f_waitrot : [](int, int) { return true; };
+    deps_.plc_read_rotary_state_ = f_waitrot ? f_waitrot : [](int, int) { return true; };
 
     auto f_resist = reg.look_up<void()>(wolif::meta::kPrecisionResistence);
-    deps_.resistence_function = f_resist ? f_resist : []() {};
+    deps_.resistence_ = f_resist ? f_resist : []() {};
 }
 PrecisionLocalizationUnit::PrecisionLocalizationUnit(PrecisionLocalizationDeps deps)
     : ProcessUnit(StaticId(), StaticName())

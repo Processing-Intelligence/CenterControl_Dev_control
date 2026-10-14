@@ -18,13 +18,16 @@
 namespace wolif{
 namespace process{
 struct RotateUnitDeps{
-    std::function<void(const int&) > set_func_;
-    std::function<bool(int, int) > wait_func_state_;
-    std::function<void(int32_t) > set_rotary_pos_;
-    std::function<void(int) > set_rotaty_trig_;
-    std::function<bool(int32_t, int) > wait_rotaty_state_;
+    // === PLC write methods: rotate.plc.set.<signal> ===
+    std::function<void(int)> plc_set_rotary_trig_;
+    std::function<void(int)> plc_set_rotary_tpos_;
+
+    // === PLC wait methods: rotate.plc.wait.<signal> ===
+    std::function<bool(int, int)> plc_read_rotary_state_;
+
+    // === Config ===
     int timeout_ms_ = 360;
-    int settle_ms = 500;
+    int settle_ms_ = 500;
     int32_t data_ = 0;
 };
 
@@ -40,9 +43,9 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "rotate.set_func", "rotate.wait_func_state",
-            "rotate.set_rotary_pos", "rotate.set_rotary_trig",
-            "rotate.wait_rotary_state"
+            "rotate.plc.set.function", "rotate.plc.wait.function_state",
+            "rotate.plc.set.rotary_pos", "rotate.plc.set.rotary_trig",
+            "rotate.plc.wait.rotary_state"
         };
     }
     explicit RotateUnit(RotateUnitDeps);

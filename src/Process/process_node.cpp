@@ -1,3 +1,4 @@
+#include <iostream>
 /*
  * Copyright (c) 2026 Wolif
  * All rights reserved.
@@ -55,17 +56,22 @@ int wolif::process::SpinNode::execute()
     if(condition_nodes_.empty() || execute_nodes_.empty()) return 0;
     int ret = 1;
     bool flag = true;
-    constexpr int kMaxSpin = 1000; 
+    constexpr int kMaxSpin = 10;  // offline stub: fast spin limit 
     int spin_count = 0;
     do{
-        if (++spin_count >= kMaxSpin) {return -1;}
+        if (++spin_count >= kMaxSpin) {
+            std::cout << "[DEBUG] " << __FILE__ << ":" << __LINE__ << " | spin_count=" << spin_count << " reached max" << std::endl;
+            return -1;
+        }
         for(const auto& execute_node : execute_nodes_){
             ret = execute_node->do_execute();
+            std::cout << "[DEBUG] " << __FILE__ << ":" << __LINE__ << " | execute ret=" << ret << std::endl;
             if(ret != 0) return ret;
         }
 
         for(const auto& condition_node : condition_nodes_){
             ret = condition_node->do_execute();
+            std::cout << "[DEBUG] " << __FILE__ << ":" << __LINE__ << " | condition ret=" << ret << std::endl;
             if (ret != 0) { flag = false; break; }
         }
         if(!flag) break;

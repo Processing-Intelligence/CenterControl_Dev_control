@@ -17,7 +17,7 @@ void RunProcessCommand::execute(SchedulerContext& ctx) {
         {3, "rotate"},
         {4, "grind"},
         {5, "cut"},
-        {6, "tool_change"},
+        {6, "tool change"},  // actual registered name has space
         {7, "tool_inspection"},
     };
 
@@ -65,6 +65,18 @@ void RunProcessCommand::execute(SchedulerContext& ctx) {
         ctx.setCurrentUnit("");
         std::cout << "[RunProcessCommand] done: " << unit_name
                   << (result.success ? " OK" : " FAIL") << std::endl;
+        
+        // On failure: stop all remaining units and notify UI to reset
+        if (!result.success) {
+            std::cerr << "[RunProcessCommand] unit failed: " << unit_name 
+                      << ", stopping all remaining tasks" << std::endl;
+            // Publish estop event to trigger UI reset and scheduler stop
+            wolif::event::EstopEvent ev;
+            ev.active = true;
+            wolif::event::EventBus::instance().publish(wolif::event::topic::kEstop, ev);
+            break;  // stop running next units
+        }
+        
         // Add delay between units so demo is easier to watch
         std::this_thread::sleep_for(std::chrono::milliseconds(800));
     }
@@ -84,6 +96,16 @@ void SingleUnitCommand::execute(SchedulerContext& ctx) {
     ctx.setCurrentUnit("");
     std::cout << "[SingleUnitCommand] done: " << unit_name
               << (result.success ? " OK" : " FAIL") << std::endl;
+    
+    // On failure: clear all pending tasks and stop scheduling
+    if (!result.success) {
+        std::cerr << "[SingleUnitCommand] unit failed, clearing pending tasks and stopping" << std::endl;
+        // Publish estop event to trigger scheduler stop and UI reset
+        wolif::event::EstopEvent ev;
+        ev.active = true;
+        wolif::event::EventBus::instance().publish(wolif::event::topic::kEstop, ev);
+        std::cerr << "[SingleUnitCommand] published estop event due to unit failure" << std::endl;
+    }
 }
 
 void EstopCommand::execute(SchedulerContext& ctx) {

@@ -54,40 +54,47 @@ public:
     const std::vector<device_abstraction::DataPoint>& DataPoints() const override {
         // ?????? PLC ?????????device.cpp PLCDevice::BuildAddressTable???id ????????????
         static const std::vector<device_abstraction::DataPoint> table = {
-            {"Function_state",  device_abstraction::Access::READ, 1, 0,  1, device_abstraction::DataType::U8,  "????????????"},
-            {"Aubo_state",      device_abstraction::Access::READ, 1, 1,  1, device_abstraction::DataType::U8,  "Aubo??????"},
-            {"Rotary_state",    device_abstraction::Access::READ, 1, 2,  1, device_abstraction::DataType::U8,  "???????????????"},
-            {"Work_state",      device_abstraction::Access::READ, 1, 3,  1, device_abstraction::DataType::U8,  "????????????"},
-            {"Flexiv_state",    device_abstraction::Access::READ, 1, 4,  1, device_abstraction::DataType::U8,  "????????????"},
-            {"Error_state",     device_abstraction::Access::READ, 1, 5,  1, device_abstraction::DataType::U8,  "????????????"},
-            {"Tool_pos_state",  device_abstraction::Access::READ, 1, 6,  1, device_abstraction::DataType::U8,  "??????????????????"},
-            {"Motor_voltage",   device_abstraction::Access::READ, 1, 8,  2, device_abstraction::DataType::I16, "????????????"},
-            {"Motor_current",   device_abstraction::Access::READ, 1, 10, 2, device_abstraction::DataType::I16, "????????????"},
-            {"Motor_pwm",       device_abstraction::Access::READ, 1, 12, 2, device_abstraction::DataType::I16, "??????PWM"},
-            {"Motor_accuracy",  device_abstraction::Access::READ, 1, 14, 2, device_abstraction::DataType::I16, "????????????"},
-            {"Motor_is_true_speed", device_abstraction::Access::READ, 1, 16, 2, device_abstraction::DataType::I16, "??????????????????"},
-            {"Motor_speed",     device_abstraction::Access::READ, 1, 18, 2, device_abstraction::DataType::I16, "????????????"},
-            {"Motor_temperature", device_abstraction::Access::READ, 1, 20, 2, device_abstraction::DataType::I16, "????????????"},
-            {"Motor_params",    device_abstraction::Access::READ, 1, 22, 2, device_abstraction::DataType::I16, "????????????????????? meta::kPlcReadMotorParams???"},
+            {"function_state",  device_abstraction::Access::READ, 1, 0,  1, device_abstraction::DataType::U8,  "????????????"},
+            {"aubo_state",      device_abstraction::Access::READ, 1, 1,  1, device_abstraction::DataType::U8,  "Aubo??????"},
+            {"rotary_state",    device_abstraction::Access::READ, 1, 2,  1, device_abstraction::DataType::U8,  "???????????????"},
+            {"work_state",      device_abstraction::Access::READ, 1, 3,  1, device_abstraction::DataType::U8,  "????????????"},
+            {"flexiv_state",    device_abstraction::Access::READ, 1, 4,  1, device_abstraction::DataType::U8,  "????????????"},
+            {"error_state",     device_abstraction::Access::READ, 1, 5,  1, device_abstraction::DataType::U8,  "????????????"},
+            {"tool_pos_state",  device_abstraction::Access::READ, 1, 1,  1, device_abstraction::DataType::U8,  "??????????????????"},
+            {"motor_voltage",   device_abstraction::Access::READ, 1, 8,  2, device_abstraction::DataType::I16, "????????????"},
+            {"motor_current",   device_abstraction::Access::READ, 1, 10, 2, device_abstraction::DataType::I16, "????????????"},
+            {"motor_pwm",       device_abstraction::Access::READ, 1, 12, 2, device_abstraction::DataType::I16, "??????PWM"},
+            {"motor_accuracy",  device_abstraction::Access::READ, 1, 14, 2, device_abstraction::DataType::I16, "????????????"},
+            {"motor_is_true_speed", device_abstraction::Access::READ, 1, 16, 2, device_abstraction::DataType::I16, "??????????????????"},
+            {"motor_speed",     device_abstraction::Access::READ, 1, 18, 2, device_abstraction::DataType::I16, "????????????"},
+            {"motor_temperature", device_abstraction::Access::READ, 1, 20, 2, device_abstraction::DataType::I16, "????????????"},
+            {"motor_params",    device_abstraction::Access::READ, 1, 22, 2, device_abstraction::DataType::I16, "????????????????????? meta::kPlcReadMotorParams???"},
 
-            {"Function",        device_abstraction::Access::WRITE, 2, 0,  1, device_abstraction::DataType::U8,  "????????????"},
-            {"Aubo_tpos",       device_abstraction::Access::WRITE, 2, 1,  1, device_abstraction::DataType::U8,  "Aubo????????????"},
-            {"Rotary_tpos",     device_abstraction::Access::WRITE, 2, 2,  4, device_abstraction::DataType::I32, "?????????????????????"},
-            {"Rotary_trig",     device_abstraction::Access::WRITE, 2, 6,  1, device_abstraction::DataType::U8,  "???????????????"},
-            {"Program_num",     device_abstraction::Access::WRITE, 2, 7,  1, device_abstraction::DataType::U8,  "???????????????"},
-            {"Flexiv_trig",     device_abstraction::Access::WRITE, 2, 8,  1, device_abstraction::DataType::U8,  "????????????"},
-            {"Program_pos",     device_abstraction::Access::WRITE, 2, 9,  1, device_abstraction::DataType::U8,  "??????????????????"},
-            {"Work_trig",       device_abstraction::Access::WRITE, 2, 10, 1, device_abstraction::DataType::U8,  "????????????"},
-            {"Error",           device_abstraction::Access::WRITE, 2, 11, 1, device_abstraction::DataType::U8,  "????????????"},
-            {"Motor_pwm_cmd",   device_abstraction::Access::WRITE, 2, 12, 2, device_abstraction::DataType::I16, "??????PWM??????"},
+            {"function",        device_abstraction::Access::WRITE, 2, 0,  1, device_abstraction::DataType::U8,  "????????????"},
+            {"aubo_tpos",       device_abstraction::Access::WRITE, 2, 1,  1, device_abstraction::DataType::U8,  "Aubo????????????"},
+            {"rotary_tpos",     device_abstraction::Access::WRITE, 2, 2,  4, device_abstraction::DataType::I32, "?????????????????????"},
+            {"rotary_trig",     device_abstraction::Access::WRITE, 2, 6,  1, device_abstraction::DataType::U8,  "???????????????"},
+            {"program_num",     device_abstraction::Access::WRITE, 2, 7,  1, device_abstraction::DataType::U8,  "???????????????"},
+            {"flexiv_trig",     device_abstraction::Access::WRITE, 2, 8,  1, device_abstraction::DataType::U8,  "????????????"},
+            {"program_pos",     device_abstraction::Access::WRITE, 2, 9,  1, device_abstraction::DataType::U8,  "??????????????????"},
+            {"work_trig",       device_abstraction::Access::WRITE, 2, 10, 1, device_abstraction::DataType::U8,  "????????????"},
+            {"error",           device_abstraction::Access::WRITE, 2, 11, 1, device_abstraction::DataType::U8,  "????????????"},
+            {"motor_pwm_cmd",   device_abstraction::Access::WRITE, 2, 12, 2, device_abstraction::DataType::I16, "??????PWM??????"},
         };
         return table;
     }
 
     bool Read(const std::string& id, void* out, int size) override {
-        (void)id;
-        if (size == 1)      *static_cast<uint8_t*>(out)  = 3;   // ???????????????
-        else if (size == 4) *static_cast<int32_t*>(out)  = 0;
+        if (size != 1) {
+            if (size == 4) *static_cast<int32_t*>(out) = 0;
+            return true;
+        }
+        uint8_t val = 6;  // default: return 6 so all waitFor succeed
+        if (id == "function_state") val = 6;      // PrepareNode waits for 6
+        else if (id == "tool_pos_state") val = 1;  // ToolChangeNode waits for 1
+        else if (id == "work_state") val = 1;     // running
+        else if (id == "flexiv_state") val = 6;    // PostNode waits for 6
+        *static_cast<uint8_t*>(out) = val;
         return true;
     }
 

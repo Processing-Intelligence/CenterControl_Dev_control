@@ -21,7 +21,44 @@ wolif::recipe::RecipeManager::~RecipeManager()
 
 bool wolif::recipe::RecipeManager::Open()
 {
-    return Load() == 0;
+    bool ok = (Load() == 0);
+
+    // Subscribe to tool change events: update tool magazine transactionally
+    tool_change_sub_ = wolif::event::EventBus::instance().subscribe<wolif::event::ToolChangeEvent>(
+        wolif::event::topic::kToolChange,
+        [this](const wolif::event::ToolChangeEvent& ev) {
+            if (!ev.success) {
+                std::cerr << "[RecipeManager] Tool change failed, no commit" << std::endl;
+                return;
+            }
+            std::cout << "[RecipeManager] Received tool change event: tool_pos=" << (int)ev.tool_pos << std::endl;
+
+            // Begin transaction
+            Transaction* tx = Begin();
+            if (!tx) {
+                std::cerr << "[RecipeManager] Failed to begin transaction" << std::endl;
+                return;
+            }
+
+            try {
+                // Update tool rack: store new tool position
+                Edit(tx).racks_[ToolType::Cut].slots[0] = ev.tool_pos;
+
+                // Commit
+                if (Commit(tx)) {
+                    std::cout << "[RecipeManager] Tool change committed successfully" << std::endl;
+                } else {
+                    std::cerr << "[RecipeManager] Commit failed, rolling back" << std::endl;
+                    Rollback(tx);
+                }
+            } catch (...) {
+                std::cerr << "[RecipeManager] Exception during tool change, rolling back" << std::endl;
+                Rollback(tx);
+            }
+        });
+
+    std::cout << "[RecipeManager] Subscribed to tool change events" << std::endl;
+    return ok;
 }
 
 void wolif::recipe::RecipeManager::Close()

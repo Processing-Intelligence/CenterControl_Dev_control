@@ -14,16 +14,21 @@
 namespace wolif {
 namespace process {
 struct ToolChangeDeps {
-    std::function<uint8_t(int32_t) > get_tool_pos_;
-    std::function<void(const int&) > set_func_;
-    std::function<bool(const int&, const int&) > wait_func_state_;
-    std::function<void(int32_t) > set_prog_num_;
-    std::function<void(uint8_t) > set_prog_pos_;
-    std::function<void(const int& ) > set_flexiv_trig_;
-    std::function<bool(const int&) > wait_tool_pos_state1_;
-    std::function<bool()> is_run_func_;
-    std::function<bool(const int&, const int&, const int&) > wait_tool_pos_state2_;
-    std::function<bool(const int& , int) > wait_flexiv_state_;
+    // === PLC write methods: tool_change.plc.set.<signal> ===
+    std::function<void(int32_t)> plc_set_function_;
+    std::function<void(int32_t)> plc_set_program_num_;
+    std::function<void(uint8_t)> plc_set_program_pos_;
+    std::function<void(const int&)> plc_set_flexiv_trig_;
+
+    // === PLC read methods: bound from tool_change.plc.wait.<signal>
+    // DeviceLoader maps "wait" -> "read" automatically.
+    // Unit implements polling loop internally. ===
+    std::function<uint8_t()> plc_read_function_state_;
+    std::function<uint8_t()> plc_read_tool_pos_state_;
+    std::function<uint8_t()> plc_read_work_state_;
+    std::function<uint8_t()> plc_read_flexiv_state_;
+
+    // === Config ===
     int timeout_ms_ = 360;
     int settle_ms_ = 500;
     int32_t data_ = 0;
@@ -47,11 +52,10 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "tool_change.get_tool_pos", "tool_change.set_func",
-            "tool_change.wait_func_state", "tool_change.set_prog_num",
-            "tool_change.set_prog_pos", "tool_change.set_flexiv_trig",
-            "tool_change.wait_tool_pos_state1", "tool_change.is_run",
-            "tool_change.wait_tool_pos_state2", "tool_change.wait_flexiv_state"
+            "tool_change.plc.get.tool_pos", "tool_change.plc.set.function",
+            "tool_change.plc.wait.function_state", "tool_change.plc.set.program_num",
+            "tool_change.plc.set.program_pos", "tool_change.plc.set.flexiv_trig",
+            "tool_change.plc.wait.tool_pos_state1",             "tool_change.plc.wait.tool_pos_state2", "tool_change.flexiv.wait.state"
         };
     }
     explicit ToolChangeUnit(ToolChangeDeps deps);

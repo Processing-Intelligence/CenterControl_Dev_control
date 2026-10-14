@@ -18,16 +18,20 @@ namespace wolif {
 namespace process {
 class ToolInspectionNode;
 struct ToolInspectionDeps{
-    std::function<void(const int&) > set_func_;
-    std::function<bool(const int&, int) > wait_func_state_;
-    std::function<void(const int32_t&) > set_prog_num_;
-    std::function<void(const int&) > set_flexiv_trig_;
-    std::function<bool(const int&, int) > wait_flexiv_state_;
-    std::function<bool(const int&, const int&, int) > wait_flexiv_state_2_;
-    std::function<bool(const int&) > is_flexiv_state_;
-    std::function<void(bool) >  change_tool_state_;
-    int settle_ms = 500;    
-    int timeout_ms = 360;
+    // === PLC write methods: tool_inspection.plc.set.<signal> ===
+    std::function<void(const int&)> plc_set_function_;
+    std::function<void(uint32_t)> plc_set_program_num_;
+    std::function<void(int)> plc_set_flexiv_trig_;
+
+    // === PLC wait methods: tool_inspection.plc.wait.<signal> ===
+    // Read methods: bound from wait meta-names, unit implements polling
+    std::function<uint8_t()> plc_read_function_state_;
+    std::function<uint8_t()> plc_read_flexiv_state_;
+    std::function<uint8_t()> plc_read_tool_pos_state_;
+
+    // === Config ===
+    int timeout_ms_ = 360;
+    int settle_ms_ = 500;
     int32_t data_ = 0;
 };
 
@@ -41,12 +45,12 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "tool_inspection.set_func", "tool_inspection.wait_func_state",
-            "tool_inspection.set_prog", "tool_inspection.set_flexiv_trig",
-            "tool_inspection.wait_flexiv_state",
-            "tool_inspection.wait_flexiv_state2",
-            "tool_inspection.is_flexiv_state",
-            "tool_inspection.change_tool_state"
+            "tool_inspection.plc.set.function", "tool_inspection.plc.wait.function_state",
+            "tool_inspection.plc.set.program_num", "tool_inspection.plc.set.flexiv_trig",
+            "tool_inspection.flexiv.wait.state",
+            "tool_inspection.flexiv.wait.state2",
+            "tool_inspection.flexiv.wait.is_state",
+            "tool_inspection.plc.wait.change_tool_state"
         };
     }
     explicit ToolInspectionUnit(ToolInspectionDeps);

@@ -22,30 +22,51 @@ void DeviceLoader::registerDeps(const UnitDeps& deps) {
               << " (" << deps.methods.size() << " methods)" << std::endl;
 }
 
+void DeviceLoader::registerUnit(std::shared_ptr<process::ProcessUnit> unit) {
+    if (!unit) return;
+    units_.push_back(unit);
+    // Note: deps are already registered via UnitRegistry::registerUnit() -> DeviceLoader::registerDeps()
+}
+
 void DeviceLoader::loadAll() {
-    // Mark all registered methods as available (offline mode: all stubs are online).
+    // Devices are already registered via DeviceManager::InitAll() in ApplicationBase.
+    // Mark all registered deps as available (offline mode: all stubs are online).
     for (const auto& [unit, methods] : deps_) {
         for (const auto& m : methods) {
             available_[m].store(true);
         }
     }
 
-    // Offline stub: register simulated grind.* methods into MethodRegistry.
-    auto& reg = meta::MethodRegistry::instance();
-    reg.regist(meta::kGrindOpen, std::function<bool(const std::string&, const int&)>(
-        [](const std::string& ip, const int& port) -> bool {
-            std::cout << "[stub] grind.open(" << ip << ":" << port << ")" << std::endl;
-            return true;
-        }));
-    reg.regist(meta::kGrindSetPwm, std::function<void(const int&)>(
-        [](const int& pwm) {
-            std::cout << "[stub] grind.set_pwm(" << pwm << ")" << std::endl;
-        }));
-    reg.regist(meta::kGrindSetProg, std::function<void(uint32_t)>(
-        [](uint32_t prog) {
-            std::cout << "[stub] grind.set_prog(" << prog << ")" << std::endl;
-        }));
-    std::cout << "[DeviceLoader] loadAll: " << deps_.size() << " units deps loaded, stub methods registered" << std::endl;
+    // ============================================================
+    // Auto-bind flow:
+    // 1. Iterate all registered units
+    // 2. Print each unit's dependency symbol table
+    // 3. Trigger bindDepsFromRegistry() to wire up methods
+    // ============================================================
+    std::cout << "[DeviceLoader] === Auto-bind flow started ===" << std::endl;
+    
+    for (auto& unit : units_) {
+        if (!unit) continue;
+        
+        // Step 1: Get unit's dependency symbol table
+        auto deps = unit->getDeps();
+        std::cout << "[DeviceLoader] Unit: " << unit->GetName() 
+                  << " requires " << deps.size() << " methods" << std::endl;
+        
+        // Step 2: Print each required meta name and resolved device meta name
+        for (const auto& proc_meta : deps) {
+            std::string dev_meta = resolveMetaName(proc_meta);
+            std::cout << "  " << proc_meta << "  ->  " << dev_meta << std::endl;
+        }
+        
+        // Step 3: Trigger binding
+        unit->bindDepsFromRegistry();
+    }
+    
+    std::cout << "[DeviceLoader] === Auto-bind flow completed ===" << std::endl;
+
+    std::cout << "[DeviceLoader] loadAll: " << units_.size() << " units deps bound, "
+              << deps_.size() << " deps groups loaded" << std::endl;
 
     // Subscribe to device online/offline events for auto load/unload.
     event::EventBus::instance().subscribe<event::DeviceOnlineEvent>(

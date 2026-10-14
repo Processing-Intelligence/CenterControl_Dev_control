@@ -18,22 +18,32 @@
 namespace wolif{
 namespace process{
 struct GrindDeps{
-    std::function<bool(const std::string&, const int&)> open_func_;
-    std::function<void(const int&) > set_func_;
-    std::function<void(const int&) > set_pwm_;
-    std::function<void(uint32_t) > set_prog_func_;
-    std::function<void(const int&) > set_error_func_;
-    std::function<bool(int , int) > wait_func_state_;
-    std::function<void(int) > set_flexiv_trig_;
-    std::function<void(int) > force_set_flexiv_trig_;
-    std::function<bool(int, int) > wait_flexiv_state_;
-    std::function<uint8_t() > get_termination_signal_;
-    std::function<void()> close_func_;
-    std::function<bool() > is_run_func_;
-    std::function<void(int) > sleep_func_;
+    // === PLC write methods: grind.plc.set.<signal> ===
+    std::function<void(const int&)> plc_set_function_;
+    std::function<void(const int&)> plc_set_motor_pwm_cmd_;
+    std::function<void(uint32_t)> plc_set_program_num_;
+    std::function<void(const int&)> plc_set_error_;
+    std::function<void(int)> plc_set_flexiv_trig_;
+
+    // === PLC wait methods: grind.plc.wait.<signal> ===
+    std::function<bool(int, int)> plc_read_function_state_;
+    std::function<bool(int, int)> plc_read_flexiv_state_;
+    std::function<bool()> plc_read_work_state_;
+
+    // === Flexiv methods: grind.flexiv.<method> ===
+    std::function<uint8_t()> flexiv_get_grind_term_;
+
+    // === PLC open/close ===
+    std::function<bool(const std::string&, const int&)> plc_open_;
+    std::function<void()> plc_close_;
+
+    // === Local helpers ===
+    std::function<void(int)> sleep_;
+
+    // === Config (not device methods) ===
     std::string ip_ = "";
     int port_ = -1;
-    int settle_ms = 0;    
+    int settle_ms = 0;
     int timeout_ms_ = 100;
     int auto_motor_pwm_ = -1;
     int32_t program_data_ = -1;
@@ -55,10 +65,17 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "grind.open", "grind.set_func", "grind.set_pwm", "grind.set_prog",
-            "grind.set_error", "grind.wait_func_state", "grind.set_flexiv_trig",
-            "grind.force_set_flexiv_trig", "grind.wait_flexiv_state",
-            "grind.get_termination", "grind.close", "grind.is_run", "grind.sleep"
+            "grind.plc.set.function",
+            "grind.plc.set.motor_pwm_cmd",
+            "grind.plc.set.program_num",
+            "grind.plc.set.error",
+            "grind.plc.set.flexiv_trig",
+            "grind.plc.wait.function_state",
+            "grind.plc.wait.flexiv_state",
+            "grind.plc.wait.work_state",
+            "grind.flexiv.get_grind_term",
+            "grind.plc.open",
+            "grind.plc.close",
         };
     }
     explicit GrindUnit(GrindDeps deps);

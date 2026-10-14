@@ -40,32 +40,57 @@ void ConsoleApplication::parse(int argc, char* argv[]) {
     }
 }
 
+static void printHelp() {
+    std::cout << "[console] commands:" << std::endl;
+    std::cout << "  reload_config   re-read ./config/config.json and re-apply to idle units" << std::endl;
+    std::cout << "  quit / exit     stop the application" << std::endl;
+    std::cout << "  help            show this message" << std::endl;
+}
+
 void ConsoleApplication::run() {
-    // If no tasks specified, wait for producer (UI/command) to submit
-    if (tasks_.empty()) {
-        std::cout << "[console] no tasks specified, waiting for commands..." << std::endl;
-        while (!stop_flag_.load()) {
+    // Submit any tasks from the command line first.
+    if (!tasks_.empty()) {
+        std::cout << "[console] running " << tasks_.size() << " tasks..." << std::endl;
+        for (const auto& task : tasks_) {
+            auto cmd = std::make_shared<scheduler::SingleUnitCommand>();
+            cmd->unit_name = task;
+            cmd->data = 1;
+            if (scheduler_) scheduler_->submit(cmd);
+            std::cout << "[console] submitted: " << task << std::endl;
             std::this_thread::sleep_for(std::chrono::milliseconds(200));
         }
-        std::cout << "[console] stopped" << std::endl;
-        return;
     }
 
-    // Parse task list and submit commands
-    std::cout << "[console] running " << tasks_.size() << " tasks..." << std::endl;
-    for (const auto& task : tasks_) {
-        auto cmd = std::make_shared<scheduler::SingleUnitCommand>();
-        cmd->unit_name = task;
-        cmd->data = 1;
-        if (scheduler_) scheduler_->submit(cmd);
-        std::cout << "[console] submitted: " << task << std::endl;
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    // Interactive stdin loop.
+    printHelp();
+    std::cout << "> " << std::flush;
+    std::string line;
+    while (!stop_flag_.load() && std::getline(std::cin, line)) {
+        // trim whitespace
+        size_t b = line.find_first_not_of(" \t\r\n");
+        size_t e = line.find_last_not_of(" \t\r\n");
+        std::string cmd = (b == std::string::npos) ? "" : line.substr(b, e - b + 1);
+
+        if (cmd == "quit" || cmd == "exit") {
+            std::cout << "[console] bye" << std::endl;
+            stop();
+            break;
+        } else if (cmd == "reload_config") {
+            std::string err;
+            if (reloadConfig(err)) {
+                std::cout << "[console] reload_config OK" << std::endl;
+            } else {
+                std::cout << "[console] reload_config FAILED: " << err << std::endl;
+            }
+        } else if (cmd == "help" || cmd == "?") {
+            printHelp();
+        } else if (!cmd.empty()) {
+            std::cout << "[console] unknown command: " << cmd << std::endl;
+            printHelp();
+        }
+        std::cout << "> " << std::flush;
     }
 
-    // Wait for all tasks to finish
-    while (!stop_flag_.load()) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
-    }
     std::cout << "[console] stopped" << std::endl;
 }
 

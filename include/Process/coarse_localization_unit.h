@@ -23,25 +23,25 @@ class CoarseAlignmentNode;
 class ExitCoarseModeNode;
 
 struct CoarseLocalizationDeps {
-    // SetPLC(Function, v)
-    std::function<void(int)> set_function;
-    // WaitPLC(FunctionState, v, timeout_ms)
-    std::function<bool(int, int)> wait_function_state;
+    // === PLC write methods: coarse.plc.set.<signal> ===
+    std::function<void(int)> plc_set_function_;
+    std::function<void(int)> plc_set_aubo_tpos_;
+    std::function<void(int)> plc_set_rotary_trig_;
+    std::function<void(int)> plc_set_rotary_tpos_;
 
-    std::function<void(int)> set_aubo_tpos;
-    std::function<bool(int, int)> wait_aubo_state;
+    // === PLC wait methods: coarse.plc.wait.<signal> ===
+    std::function<bool(int, int)> plc_read_function_state_;
+    std::function<bool(int, int)> plc_read_aubo_state_;
+    std::function<bool(int, int)> plc_read_rotary_state_;
 
-    std::function<void(int)> set_rotary_trig;
-    std::function<void(int)> set_rotary_tpos;
-    std::function<bool(int, int)> wait_rotary_state;
+    // === SRLink methods: coarse.srlink.<method> ===
+    std::function<bool(double&)> srlink_capture_offset_;
 
-    
-    std::function<bool(double& /*offset*/)> capture_offset;
-
-    double accuracy = 0.1;     
-    int settle_ms = 500;    
-    int timeout_ms = 360; 
-    int max_iter = 200;    
+    // === Config ===
+    int timeout_ms_ = 360;
+    int settle_ms_ = 500;
+    int max_iter = 20;  // max iterations before fail
+    double accuracy = 0.1;
 };
 
 class CoarseLocalizationUnit : public ProcessUnit {
@@ -54,10 +54,10 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "coarse.set_function", "coarse.wait_function_state",
-            "coarse.set_aubo_tpos", "coarse.wait_aubo_state",
-            "coarse.set_rotary_trig", "coarse.set_rotary_tpos",
-            "coarse.wait_rotary_state", "coarse.capture_offset"
+            "coarse.plc.set.function", "coarse.plc.wait.function_state",
+            "coarse.flexiv.set.aubo_tpos", "coarse.flexiv.wait.aubo_state",
+            "coarse.plc.set.rotary_trig", "coarse.plc.set.rotary_tpos",
+            "coarse.plc.wait.rotary_state", "coarse.vision.read.capture_offset"
         };
     }
     explicit CoarseLocalizationUnit(CoarseLocalizationDeps deps);

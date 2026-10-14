@@ -6,6 +6,7 @@
 #ifndef __WOLIF_CENTER_CONTROL_DEVICE_DEVICE_STRATEGY_H__
 #define __WOLIF_CENTER_CONTROL_DEVICE_DEVICE_STRATEGY_H__
 
+#include <iostream>
 #include <cctype>
 #include <functional>
 #include <memory>
@@ -14,6 +15,8 @@
 
 #include "Device/device.h"
 #include "Method/method_register.h"
+#include "Event/events.h"
+#include "Event/event_bus.h"
 
 namespace wolif {
 namespace device {
@@ -123,11 +126,21 @@ public:
     explicit PointTableStrategy(std::string domain) : domain_(std::move(domain)) {}
 
     void Register(IDeviceExt* dev) override {
+        std::cout << "[DEBUG] PointTableStrategy::Register() called for domain: " << domain_ << std::endl;
         for (const auto& dp : dev->DataPoints()) {
             using DT = device_abstraction::DataType;
             std::string key = domain_
                 + (dp.access == device_abstraction::Access::READ ? ".read." : ".write.")
                 + ToLower(dp.id);
+            std::cout << "[DEBUG] PointTableStrategy registering: " << key << std::endl;
+
+            // Broadcast event: UI will build method tree dynamically
+            wolif::event::MethodRegisteredEvent ev;
+            ev.device = domain_;
+            ev.access = (dp.access == device_abstraction::Access::READ) ? "read" : "write";
+            ev.method = ToLower(dp.id);
+            wolif::event::EventBus::instance().publish(wolif::event::topic::kMethodRegistered, ev);
+
             switch (dp.type) {
                 case DT::U8:  RegPoint<uint8_t>(key, dev, dp); break;
                 case DT::I16: RegPoint<int16_t>(key, dev, dp); break;

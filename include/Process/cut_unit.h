@@ -18,16 +18,24 @@
 namespace wolif{
 namespace process{
 struct CutDeps{
-    std::function<bool(const std::string&, const int&) > open_conn_;
-    std::function<void(const int&)> set_func_;
-    std::function<bool(const int&, const int&)> wait_func_state_;
-    std::function<void(int32_t) > set_prog_num_;
-    std::function<void(const int&) > set_flexiv_trig_;
-    std::function<bool(const int&, const int&)> wait_flexiv_state_;
-    std::function<uint8_t() > get_termination_signal_;
-    std::function<void()> close_func_;
-    std::function<bool() > is_run_func_;
-    std::function<void(const int&) > force_set_flexiv_trig_;
+    // === PLC write methods: cut.plc.set.<signal> ===
+    std::function<void(const int&)> plc_set_function_;
+    std::function<void(int32_t)> plc_set_program_num_;
+    std::function<void(const int&)> plc_set_flexiv_trig_;
+
+    // === PLC wait methods: cut.plc.wait.<signal> ===
+    std::function<bool(const int&, const int&)> plc_read_function_state_;
+    std::function<bool(const int&, const int&)> plc_read_flexiv_state_;
+    std::function<bool()> plc_read_work_state_;
+
+    // === Flexiv methods: cut.flexiv.<method> ===
+    std::function<uint8_t()> flexiv_get_cut_term_;
+
+    // === PLC open/close ===
+    std::function<bool(const std::string&, const int&)> plc_open_;
+    std::function<void()> plc_close_;
+
+    // === Config ===
     std::string ip_;
     int port_;
     int timeout_ms_ = 360;
@@ -50,11 +58,18 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "cut.open", "cut.set_func", "cut.wait_func_state", "cut.set_prog",
-            "cut.set_flexiv_trig", "cut.wait_flexiv_state", "cut.get_termination",
-            "cut.close", "cut.is_run", "cut.force_set_flexiv_trig"
+            "cut.plc.set.function",
+            "cut.plc.set.program_num",
+            "cut.plc.set.flexiv_trig",
+            "cut.plc.wait.function_state",
+            "cut.plc.wait.flexiv_state",
+            "cut.plc.wait.work_state",
+            "cut.flexiv.get_cut_term",
+            "cut.plc.open",
+            "cut.plc.close",
         };
     }
+
     explicit CutUnit(CutDeps deps);
     virtual ~CutUnit() override = default;
     const CutDeps& deps() const {return deps_;}

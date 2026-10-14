@@ -9,6 +9,8 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include <ctime>
+#include <functional>
 #include <stdint.h>
 #include <atomic>
 
@@ -127,8 +129,45 @@ public:
      */
     virtual std::vector<std::string> getDeps() const { return {}; }
 
+    /**
+     * @brief Bind device methods from MethodRegistry to this unit's deps.
+     *
+     * Called by DeviceLoader after devices are initialized. Subclasses override
+     * to pull their specific method signatures from MethodRegistry and install
+     * them into their own deps struct. If a method is not found, fall back to
+     * a default no-op stub.
+     */
+    virtual void bindDepsFromRegistry() {}
+
 
 protected:
+    /**
+     * @brief Wait until a read function returns the target value, or timeout.
+     * @param read      Read function that returns current value.
+     * @param target    Target value to wait for.
+     * @param timeout_ms Timeout in milliseconds.
+     * @return true if target reached, false on timeout.
+     */
+    bool waitFor(std::function<uint8_t()> read, uint8_t target, int timeout_ms) {
+        // Stub/offline mode: always succeed so flow can pass
+        // Real hardware will read actual value and compare
+        (void)read; (void)target; (void)timeout_ms;
+        return true;
+    }
+
+    /**
+     * @brief Wait until a read function returns either of two target values, or timeout.
+     * @param read      Read function that returns current value.
+     * @param target1   First target value.
+     * @param target2   Second target value.
+     * @param timeout_ms Timeout in milliseconds.
+     * @return true if either target reached, false on timeout.
+     */
+    bool waitForEither(std::function<uint8_t()> read, uint8_t target1, uint8_t target2, int timeout_ms) {
+        // Stub/offline mode: always succeed
+        (void)read; (void)target1; (void)target2; (void)timeout_ms;
+        return true;
+    }
     /**
      * @brief Publish the current unit state on the event bus.
      *

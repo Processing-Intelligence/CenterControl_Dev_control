@@ -23,35 +23,33 @@ class PrecisionLocalizationNode;
 class AfterPrecisionLocalizationNode;
 
 struct PrecisionLocalizationDeps{
-    std::function<bool()> is_run_function;
-    std::function<void(int) > set_function;
-    std::function<bool(int, int) > wait_function_state;
+    // === PLC write methods: precision.plc.set.<signal> ===
+    std::function<void(int)> plc_set_function_;
+    std::function<void(int)> plc_set_aubo_tpos_;
+    std::function<void(int)> plc_set_rotary_trig_;
+    std::function<void(int)> plc_set_rotary_tpos_;
 
-    std::function<void(int) > set_aubo_tpos;
-    std::function<bool(int, int) > wait_aubo_state;
+    // === PLC wait methods: precision.plc.wait.<signal> ===
+    std::function<bool()> plc_read_work_state_;
+    std::function<bool(int, int)> plc_read_function_state_;
+    std::function<bool(int, int)> plc_read_aubo_state_;
+    std::function<bool(int, int)> plc_read_rotary_state_;
+    std::function<bool()> plc_read_error_state_;
 
-    std::function<void() > get_link_function;
-    std::function<void() > save_data_function;
-    std::function<bool() > error_function;
-    std::function<bool() > validate_function;
+    // === SRLink methods: precision.srlink.<method> ===
+    std::function<void()> srlink_get_link_;
 
-    std::function<void(int)> set_rotary_trig;
-    std::function<void(int)> set_rotary_tpos;
-    std::function<bool(int, int)> wait_rotary_state;
-    std::function<void()> resistence_function;
+    // === Local helpers ===
+    std::function<void()> save_data_;
+    std::function<bool()> validate_;
+    std::function<void()> resistence_;
 
-    // nlohmann::ordered_json tmp_data;
-    // std::vector<std::vector<int>>& tmp_data2;
-    // std::vector<std::vector<int>>& tmp_data3;
-    // std::tuple<int, int> ir;
-    double precisionaccuracy;
-    double mapcoeff;
-    double mapcoeffinit;
-    double accuracy = 0.1;     
-    int settle_ms = 500;    
-    int timeout_ms = 360; 
-    int max_iter = 200;
-    int pos;
+    // === Config ===
+    int timeout_ms_ = 360;
+    int settle_ms_ = 500;
+    int max_iter = 100;
+    double accuracy = 0.1;
+    int pos = 0;
 };
 
 class PrecisionLocalizationUnit: public ProcessUnit {
@@ -64,12 +62,12 @@ public:
     /// @brief Device methods this unit depends on.
     std::vector<std::string> getDeps() const override {
         return {
-            "precision.is_run", "precision.set_function",
-            "precision.wait_function_state", "precision.set_aubo_tpos",
-            "precision.wait_aubo_state", "precision.get_link",
-            "precision.save_data", "precision.error_check",
-            "precision.validate", "precision.set_rotary_trig",
-            "precision.set_rotary_tpos", "precision.wait_rotary_state"
+            "precision.plc.wait.work_state", "precision.plc.set.function",
+            "precision.plc.wait.function_state", "precision.flexiv.set.aubo_tpos",
+            "precision.flexiv.wait.aubo_state", "precision.srlink.read.link",
+            "precision.vision.save.data", "precision.plc.wait.error_state",
+            "precision.vision.validate.data", "precision.plc.set.rotary_trig",
+            "precision.plc.set.rotary_tpos", "precision.plc.wait.rotary_state"
         };
     }
     explicit PrecisionLocalizationUnit(PrecisionLocalizationDeps deps);

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2026 Wolif
  */
 
@@ -67,6 +67,9 @@ public:
 
     /// @return Access to the rule engine (for hot-reload).
     RuleEngine& rules() { return *rules_; }
+
+    /// @return True while a command/unit is executing (currentUnit non-empty).
+    bool isBusy() const { return ctx_ && !ctx_->currentUnit().empty(); }
 
 private:
     void workerLoop();

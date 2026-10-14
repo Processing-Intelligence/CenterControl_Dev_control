@@ -7,6 +7,7 @@
 #include "Method/method_register.h"
 #include "Method/meta.h"
 #include "grind_unit.h"
+#include "Scheduler/device_loader.h"
 #include "process_node.h"
 #include <cmath>
 #include <unistd.h>
@@ -27,15 +28,15 @@ public:
     }
     int post_execute() override {
         const auto& d = unit_->deps_;
-        if(d.set_error_func_) d.set_error_func_(4);
+        if(d.plc_set_error_) d.plc_set_error_(4);
         return 0; 
     }
     void reset() override       {}
 private:
     int execute() override{
         const auto& d = unit_->deps();
-        if(d.open_func_) 
-            open_ret_ = d.open_func_(d.ip_, d.port_);
+        if(d.plc_open_) 
+            open_ret_ = d.plc_open_(d.ip_, d.port_);
         return open_ret_ ? 0 : -1;
     }
     GrindUnit* unit_;
@@ -58,8 +59,8 @@ public:
 private:
     int execute() override{
         const auto& d = unit_->deps_;
-        if(d.set_pwm_) d.set_pwm_(d.auto_motor_pwm_);
-        if(d.set_prog_func_) d.set_prog_func_(d.program_data_);
+        if(d.plc_set_motor_pwm_cmd_) d.plc_set_motor_pwm_cmd_(d.auto_motor_pwm_);
+        if(d.plc_set_program_num_) d.plc_set_program_num_(d.program_data_);
         return 0;
     }
     GrindUnit* unit_;
@@ -81,9 +82,9 @@ public:
 private:
     int execute() override{
         const auto& d = unit_->deps_;
-        if(d.set_flexiv_trig_)
-            d.set_flexiv_trig_(0);
-        if(d.wait_flexiv_state_ && !d.wait_flexiv_state_(4, d.timeout_ms_)) return -1;
+        if(d.plc_set_flexiv_trig_)
+            d.plc_set_flexiv_trig_(0);
+        if(d.plc_read_flexiv_state_ && !d.plc_read_flexiv_state_(4, d.timeout_ms_)) return -1;
         return 0;
     }
     GrindUnit* unit_;
@@ -100,15 +101,15 @@ public:
     }
     int post_execute() override{
         const auto& d = unit_->deps_;
-        if(!d.is_run_func_) return 0;
-        if(d.is_run_func_()){
-            if(d.set_flexiv_trig_) d.set_flexiv_trig_(0);
-            if(d.sleep_func_) d.sleep_func_(500);
-            if(d.set_flexiv_trig_) d.set_flexiv_trig_(sig_ret_);
+        if(!d.plc_read_work_state_) return 0;
+        if(d.plc_read_work_state_()){
+            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(0);
+            if(d.sleep_) d.sleep_(500);
+            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(sig_ret_);
         }else {
-            if(d.force_set_flexiv_trig_) d.force_set_flexiv_trig_(0);
-            if(d.sleep_func_) d.sleep_func_(500);
-            if(d.force_set_flexiv_trig_) d.force_set_flexiv_trig_(sig_ret_);
+            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(0);
+            if(d.sleep_) d.sleep_(500);
+            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(sig_ret_);
         }
         return 0;
     }
@@ -116,9 +117,9 @@ public:
 private:
     int execute() override{
         const auto& d = unit_->deps_;
-        if(d.get_termination_signal_) 
-            sig_ret_ = d.get_termination_signal_();
-        if(d.close_func_)d.close_func_();
+        if(d.flexiv_get_grind_term_) 
+            sig_ret_ = d.flexiv_get_grind_term_();
+        if(d.plc_close_)d.plc_close_();
         return 0;
     }
     GrindUnit* unit_;
@@ -140,10 +141,10 @@ public:
 private:
     int execute() override{
         const auto& d = unit_->deps_;
-        if(d.wait_flexiv_state_ && !d.wait_flexiv_state_(0, d.timeout_ms_)) return -1;
-        if(d.set_prog_func_)d.set_prog_func_(0);
-        if(d.set_func_) d.set_func_(0);
-        if(d.wait_func_state_ && !d.wait_func_state_(0, d.timeout_ms_))return -1;
+        if(d.plc_read_flexiv_state_ && !d.plc_read_flexiv_state_(0, d.timeout_ms_)) return -1;
+        if(d.plc_set_program_num_)d.plc_set_program_num_(0);
+        if(d.plc_set_function_) d.plc_set_function_(0);
+        if(d.plc_read_function_state_ && !d.plc_read_function_state_(0, d.timeout_ms_))return -1;
         return 0;
     }
     GrindUnit* unit_;
@@ -163,50 +164,42 @@ GrindUnit::GrindUnit()
     deps_.program_data_ = 1;
 
     // Bind methods from MethodRegistry (online = real driver, offline = stub)
-    bindDepsFromRegistry();
 }
 
 void GrindUnit::bindDepsFromRegistry() {
+
+    // === PLC write methods (set_xxx -> plc.write.xxx) ===
+    deps_.plc_set_function_ = scheduler::DeviceLoader::bindSetPlc<int>("function");
+    deps_.plc_set_motor_pwm_cmd_ = scheduler::DeviceLoader::bindSetPlc<int>("motor_pwm_cmd");
+    deps_.plc_set_program_num_ = scheduler::DeviceLoader::bindSetPlc<uint32_t>("program_num");
+    deps_.plc_set_error_ = scheduler::DeviceLoader::bindSetPlc<int>("error");
+    deps_.plc_set_flexiv_trig_ = scheduler::DeviceLoader::bindSetPlc<int>("flexiv_trig");
+    deps_.plc_set_flexiv_trig_ = scheduler::DeviceLoader::bindSetPlc<int>("flexiv_trig");
+
+    // === PLC wait methods (wait_xxx -> plc.read.xxx, poll until target) ===
+    deps_.plc_read_function_state_ = scheduler::DeviceLoader::bindWaitPlc<uint8_t>("function_state", 1);
+    deps_.plc_read_flexiv_state_ = scheduler::DeviceLoader::bindWaitPlc<uint8_t>("flexiv_state", 1);
+
+    // === Special methods (not standard read/write) ===
     auto& reg = meta::MethodRegistry::instance();
 
-    auto f_open = reg.look_up<bool(const std::string&, int)>(meta::kGrindOpen);
-    deps_.open_func_ = f_open ? f_open : [](const std::string&, int) { return true; };
+    // open/close
+    auto f_open = reg.look_up<bool(const std::string&, int)>(meta::kPlcOpen);
+    deps_.plc_open_ = f_open ? f_open : [](const std::string&, int) { return true; };
+    auto f_close = reg.look_up<void()>(meta::kPlcClose);
+    deps_.plc_close_ = f_close ? f_close : []() {};
 
-    auto f_setfunc = reg.look_up<void(const int&)>(meta::kGrindSetFunc);
-    deps_.set_func_ = f_setfunc ? f_setfunc : [](const int&) {};
+    // get_termination (flexiv device)
+    auto f_getterm = reg.look_up<uint8_t()>(meta::kFlexivGetGrindTerm);
+    deps_.flexiv_get_grind_term_ = f_getterm ? f_getterm : []() { return 1; };
 
-    auto f_setpwm = reg.look_up<void(const int&)>(meta::kGrindSetPwm);
-    deps_.set_pwm_ = f_setpwm ? f_setpwm : [](const int&) {};
+    // is_run (read work_state)
+    deps_.plc_read_work_state_ = scheduler::DeviceLoader::bindReadPlc<bool>("work_state");
 
-    auto f_setprog = reg.look_up<void(uint32_t)>(meta::kGrindSetProg);
-    deps_.set_prog_func_ = f_setprog ? f_setprog : [](uint32_t) {};
-
-    auto f_seterr = reg.look_up<void(const int&)>(meta::kGrindSetError);
-    deps_.set_error_func_ = f_seterr ? f_seterr : [](const int&) {};
-
-    auto f_waitfunc = reg.look_up<bool(int, int)>(meta::kGrindWaitFuncState);
-    deps_.wait_func_state_ = f_waitfunc ? f_waitfunc : [](int, int) { return true; };
-
-    auto f_settrig = reg.look_up<void(int)>(meta::kGrindSetFlexivTrig);
-    deps_.set_flexiv_trig_ = f_settrig ? f_settrig : [](int) {};
-
-    auto f_forcetrig = reg.look_up<void(int)>(meta::kGrindForceSetFlexivTrig);
-    deps_.force_set_flexiv_trig_ = f_forcetrig ? f_forcetrig : [](int) {};
-
-    auto f_waitflex = reg.look_up<bool(int, int)>(meta::kGrindWaitFlexivState);
-    deps_.wait_flexiv_state_ = f_waitflex ? f_waitflex : [](int, int) { return true; };
-
-    auto f_getterm = reg.look_up<uint8_t()>(meta::kGrindGetTermination);
-    deps_.get_termination_signal_ = f_getterm ? f_getterm : []() { return 1; };
-
-    auto f_close = reg.look_up<void()>(meta::kGrindClose);
-    deps_.close_func_ = f_close ? f_close : []() {};
-
-    auto f_isrun = reg.look_up<bool()>(meta::kGrindIsRun);
-    deps_.is_run_func_ = f_isrun ? f_isrun : []() { return true; };
-
-    auto f_sleep = reg.look_up<void(int)>(meta::kGrindSleep);
-    deps_.sleep_func_ = f_sleep ? f_sleep : [](int) {};
+    // sleep (local delay, no device)
+    deps_.sleep_ = [](int ms) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(ms));
+    };
 }
 GrindUnit::GrindUnit(GrindDeps deps)
     :ProcessUnit(StaticId(), StaticName()),

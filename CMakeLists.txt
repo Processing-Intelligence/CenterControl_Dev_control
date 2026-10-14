@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+﻿cmake_minimum_required(VERSION 3.16)
 project(Control)
 
 # Offline simulation build switch (stub device drivers, no real hardware):
@@ -6,14 +6,33 @@ project(Control)
 option(WOLIF_OFFLINE "Offline simulation build (use stub device drivers)" OFF)
 configure_file(cmake/config.h.in ${CMAKE_CURRENT_BINARY_DIR}/generated/config.h)
 
-# Sources
-aux_source_directory(src DIR_SRCS)
-aux_source_directory(../thirdparty/src DIR_THIRD_SRCS)
-list(REMOVE_ITEM DIR_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/src/CenterControl.cpp")
+# Sources - explicitly list what we need
+# Hardware files (camera/srlink/PLC/flexiv etc.) are only compiled when online
+set(DIR_SRCS "")
+
+# Third-party hardware sources - only when online
+if(NOT WOLIF_OFFLINE)
+    aux_source_directory(../thirdparty/src DIR_THIRD_SRCS)
+    # Also add hardware sources from src/ when online
+    list(APPEND DIR_SRCS
+        src/camera.cpp
+        src/srlink.cpp
+        src/PLC.cpp
+        src/flexiv.cpp
+        src/image_processing.cpp
+        src/CenterControl.cpp
+        src/CenterControlInterface.cpp
+        src/Configure.cpp
+        src/ToolMagazine.cpp
+    )
+else()
+    set(DIR_THIRD_SRCS "")
+endif()
 
 # Event bus implementation: templates live in the header, the non-template
 # parts (ThreadMailbox / collect / unsubscribe) live in event_bus.cpp.
 list(APPEND DIR_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/../common/Event/event_bus.cpp")
+list(APPEND DIR_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/../common/Error/error_manager.cpp")
 list(APPEND DIR_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/../common/Application/application_base.cpp")
 list(APPEND DIR_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/src/Application/console_application.cpp")
 list(APPEND DIR_SRCS
@@ -33,6 +52,7 @@ list(APPEND DIR_SRCS
     src/Process/tool_inspection_unit.cpp
     src/Process/coarse_localization_unit.cpp
     src/Process/precision_localization_unit.cpp
+    src/Config/AppConfig.cpp
 )
 
 # Static library

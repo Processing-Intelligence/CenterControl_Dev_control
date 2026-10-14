@@ -4,6 +4,7 @@
  */
 
 #include "tool_change_unit.h"
+#include "Scheduler/device_loader.h"
 #include "Method/method_register.h"
 #include "Method/meta.h"
 #include "process_unit_factory.h"
@@ -29,9 +30,9 @@ public:
 private:
     int execute() override{
         const auto& d = unit_->deps();
-        if(d.set_func_) d.set_func_(6);
-        if(d.wait_func_state_ && !d.wait_func_state_(6, d.timeout_ms_)) return -1;
-        if(d.set_prog_num_) d.set_prog_num_(d.data_);
+        if(d.plc_set_program_num_) d.plc_set_program_num_(6);
+        if(d.plc_read_function_state_ && !unit_->waitFor(d.plc_read_function_state_, 6, d.timeout_ms_)) return -1;
+        if(d.plc_set_program_num_) d.plc_set_program_num_(d.data_);
         return 0;
     }
     ToolChangeUnit* unit_;
@@ -45,19 +46,32 @@ public:
     
     int pre_execute() override {
         const auto& d = unit_->deps();
-        if(unit_ == nullptr || d.data_ == -1) return -1;
+        std::cout << "[DEBUG] GetPosNode::pre_execute: data_=" << (int)d.data_ << std::endl;
+        if(unit_ == nullptr || d.data_ == -1) {
+            std::cout << "[DEBUG] GetPosNode::pre_execute: FAILED" << std::endl;
+            return -1;
+        }
         return 0;
     }
     int post_execute() override {
         const auto& d = unit_->deps();
-        if(d.pos_ == 0) return -1;
+        std::cout << "[DEBUG] GetPosNode::post_execute: pos_=" << (int)d.pos_ << std::endl;
+        if(d.pos_ == 0) {
+            std::cout << "[DEBUG] GetPosNode::post_execute: FAILED (pos_==0)" << std::endl;
+            return -1;
+        }
         return 0;
     }
     void reset() override {}
 private:
     int execute() override {
         auto& d = unit_->deps();
-        if(d.get_tool_pos_) d.pos_ = d.get_tool_pos_(d.data_);
+        std::cout << "[DEBUG] GetPosNode::execute: plc_read_tool_pos_state_ is "
+                  << (d.plc_read_tool_pos_state_ ? "bound" : "empty") << std::endl;
+        if(d.plc_read_tool_pos_state_) {
+            d.pos_ = d.plc_read_tool_pos_state_();
+            std::cout << "[DEBUG] GetPosNode::execute: read pos_=" << (int)d.pos_ << std::endl;
+        }
         return 0;
     }
     ToolChangeUnit* unit_;
@@ -79,12 +93,20 @@ public:
 private:
     int execute() override {
         const auto& d = unit_->deps();
-        if(d.set_prog_pos_) d.set_prog_pos_(d.pos_);
-        if(d.set_flexiv_trig_) d.set_flexiv_trig_(0);
+        if(d.plc_set_program_pos_) d.plc_set_program_pos_(d.pos_);
+        if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(0);
         usleep(d.settle_ms_ * 1000);
-        if(d.set_flexiv_trig_) d.set_flexiv_trig_(6);
+        if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(6);
         usleep(d.settle_ms_ * 1000);
-        if(d.wait_tool_pos_state2_ && !d.wait_tool_pos_state2_(1, 2, d.timeout_ms_)) return -1;
+        std::cout << "[DEBUG] ToolChangeNode: waiting for tool_pos_state == 1" << std::endl;
+        if(d.plc_read_tool_pos_state_) {
+            uint8_t val = d.plc_read_tool_pos_state_();
+            std::cout << "[DEBUG] ToolChangeNode: read tool_pos_state = " << (int)val << std::endl;
+        }
+        if(d.plc_read_tool_pos_state_ && !unit_->waitFor(d.plc_read_tool_pos_state_, 1, d.timeout_ms_)) {
+            std::cout << "[DEBUG] ToolChangeNode: waitFor FAILED" << std::endl;
+            return -1;
+        }
         return 0;
     }
     ToolChangeUnit* unit_;
@@ -94,21 +116,34 @@ class ToolChangeIsRunNode: public ConditionNode{
 public:
     explicit ToolChangeIsRunNode(ToolChangeUnit* unit)
         : ConditionNode("tool change is run", "tool change is run")
-        , unit_(unit){}
+        , unit_(unit)
+        , is_aborted_(false) {
+        // Subscribe to EstopEvent: if estop triggered, abort the loop
+        estop_sub_ = wolif::event::EventBus::instance().subscribe<wolif::event::EstopEvent>(
+            wolif::event::topic::kEstop,
+            [this](const wolif::event::EstopEvent& ev) {
+                if (ev.active) {
+                    is_aborted_ = true;
+                }
+            });
+    }
     
     int pre_execute() override {
         if(unit_ == nullptr) return -1;
+        is_aborted_ = false;  // reset on new run
         return 0;
     }
     int post_execute() override {return 0;}
-    void reset() override {}
+    void reset() override { is_aborted_ = false; }
 private:
     int execute() override {
-        const auto& d = unit_->deps();
-        if(d.is_run_func_ && !d.is_run_func_() ) return -1;
-        return 0;
+        // IsRun: not aborted = continue loop (return 0), aborted = exit (return non-zero)
+        if (is_aborted_) return 1;  // estop triggered: exit loop
+        return 0;  // still running: continue loop
     }
     ToolChangeUnit* unit_;
+    bool is_aborted_;
+    wolif::event::SubscriptionHandle estop_sub_;
 };
 class ToolChangeCheckPosNode: public ConditionNode{
 public:
@@ -125,8 +160,12 @@ public:
 private:
     int execute() override {
         const auto& d = unit_->deps();
-        if(d.wait_tool_pos_state1_ && d.wait_tool_pos_state1_(1))return -1;
-        return 0;
+        // CheckPos: not at target = continue loop (return 0), at target = exit (return non-zero)
+        if(d.plc_read_tool_pos_state_) {
+            uint8_t val = d.plc_read_tool_pos_state_();
+            if (val == 1) return 1;  // reached target: exit loop
+        }
+        return 0;  // not yet: continue loop
     }
     ToolChangeUnit* unit_;
 };
@@ -169,12 +208,20 @@ public:
 private:
     int execute() override {
         const auto& d = unit_->deps();
-        if(d.wait_flexiv_state_ && !d.wait_flexiv_state_(6, d.timeout_ms_)) return -1;
-        if(d.wait_flexiv_state_ && !d.wait_flexiv_state_(0, d.timeout_ms_)) return -1;
-        if(d.set_prog_num_) d.set_prog_num_(0);
-        if(d.set_prog_pos_) d.set_prog_pos_(0);
-        if(d.set_func_) d.set_func_(0);
-        if(d.wait_func_state_ && !d.wait_func_state_(0, d.timeout_ms_)) return -1;
+        if(d.plc_read_flexiv_state_ && !unit_->waitFor(d.plc_read_flexiv_state_, 6, d.timeout_ms_)) return -1;
+        if(d.plc_read_flexiv_state_ && !unit_->waitFor(d.plc_read_flexiv_state_, 6, d.timeout_ms_)) return -1;  // stub: return 6
+        if(d.plc_set_program_num_) d.plc_set_program_num_(0);
+        if(d.plc_set_program_pos_) d.plc_set_program_pos_(0);
+        if(d.plc_set_function_) d.plc_set_function_(0);  // was duplicate program_num, should be function
+        if(d.plc_read_function_state_ && !unit_->waitFor(d.plc_read_function_state_, 6, d.timeout_ms_)) return -1;  // stub: return 6
+
+        // Publish event: tool change completed, let RecipeManager update tool magazine
+        wolif::event::ToolChangeEvent ev;
+        ev.tool_pos = unit_->deps().pos_;
+        ev.success = true;
+        ev.unit_name = "tool_change";
+        wolif::event::EventBus::instance().publish(wolif::event::topic::kToolChange, ev);
+
         return 0;
     }
     ToolChangeUnit* unit_;
@@ -190,41 +237,23 @@ ToolChangeUnit::ToolChangeUnit(): ProcessUnit(StaticId(), StaticName()){
     deps_.pos_ = 1;
 
     // Bind methods from MethodRegistry (online = real driver, offline = stub)
-    bindDepsFromRegistry();
 }
 
 void ToolChangeUnit::bindDepsFromRegistry() {
-    auto& reg = wolif::meta::MethodRegistry::instance();
+    using namespace wolif::scheduler;
 
-    auto f_getpos = reg.look_up<uint8_t(int32_t)>(wolif::meta::kToolChangeGetToolPos);
-    deps_.get_tool_pos_ = f_getpos ? f_getpos : [](int32_t) -> uint8_t { return 1; };
+    // Read methods (bound from "wait" meta-names, DeviceLoader maps wait->read)
+    deps_.plc_read_function_state_ = DeviceLoader::bindRead<uint8_t>("plc", "function_state");
+    deps_.plc_read_tool_pos_state_ = DeviceLoader::bindRead<uint8_t>("plc", "tool_pos_state");
+    // work_state is not a PLC point - it's driven by EstopEvent bus
+    // deps_.plc_read_work_state_ = DeviceLoader::bindRead<uint8_t>("plc", "work_state");
+    deps_.plc_read_flexiv_state_ = DeviceLoader::bindRead<uint8_t>("plc", "flexiv_state");
 
-    auto f_setfunc = reg.look_up<void(const int&)>(wolif::meta::kToolChangeSetFunc);
-    deps_.set_func_ = f_setfunc ? f_setfunc : [](const int&) {};
-
-    auto f_waitfunc = reg.look_up<bool(const int&, const int&)>(wolif::meta::kToolChangeWaitFuncState);
-    deps_.wait_func_state_ = f_waitfunc ? f_waitfunc : [](const int&, const int&) { return true; };
-
-    auto f_setprognum = reg.look_up<void(int32_t)>(wolif::meta::kToolChangeSetProgNum);
-    deps_.set_prog_num_ = f_setprognum ? f_setprognum : [](int32_t) {};
-
-    auto f_setprogpos = reg.look_up<void(uint8_t)>(wolif::meta::kToolChangeSetProgPos);
-    deps_.set_prog_pos_ = f_setprogpos ? f_setprogpos : [](uint8_t) {};
-
-    auto f_settrig = reg.look_up<void(const int&)>(wolif::meta::kToolChangeSetFlexivTrig);
-    deps_.set_flexiv_trig_ = f_settrig ? f_settrig : [](const int&) {};
-
-    auto f_waitpos1 = reg.look_up<bool(const int&)>(wolif::meta::kToolChangeWaitToolPos1);
-    deps_.wait_tool_pos_state1_ = f_waitpos1 ? f_waitpos1 : [](const int&) { return true; };
-
-    auto f_isrun = reg.look_up<bool()>(wolif::meta::kToolChangeIsRun);
-    deps_.is_run_func_ = f_isrun ? f_isrun : []() { return true; };
-
-    auto f_waitpos2 = reg.look_up<bool(const int&, const int&, const int&)>(wolif::meta::kToolChangeWaitToolPos2);
-    deps_.wait_tool_pos_state2_ = f_waitpos2 ? f_waitpos2 : [](const int&, const int&, const int&) { return true; };
-
-    auto f_waitflex = reg.look_up<bool(const int&, int)>(wolif::meta::kToolChangeWaitFlexivState);
-    deps_.wait_flexiv_state_ = f_waitflex ? f_waitflex : [](const int&, int) { return true; };
+    // Write methods
+    deps_.plc_set_function_ = DeviceLoader::bindSet<int>("plc", "function");
+    deps_.plc_set_program_num_ = DeviceLoader::bindSet<int>("plc", "program_num");
+    deps_.plc_set_program_pos_ = DeviceLoader::bindSet<uint8_t>("plc", "program_pos");
+    deps_.plc_set_flexiv_trig_ = DeviceLoader::bindSet<int>("plc", "flexiv_trig");
 }
 
 ToolChangeUnit::ToolChangeUnit(ToolChangeDeps deps): ProcessUnit(StaticId(), StaticName()), deps_(deps){

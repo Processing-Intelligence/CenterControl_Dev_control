@@ -12,6 +12,7 @@
 #include "Recipe/IVersioned.h"
 #include "Method/meta.h"
 #include "Device/device_strategy.h"
+#include "Event/event_bus.h"
 
 #include <nlohmann/json.hpp>
 
@@ -63,6 +64,7 @@ private:
     std::shared_ptr<const State> current_{std::make_shared<State>()};
     nlohmann::ordered_json data_;
     std::string filename_;
+    wolif::event::SubscriptionHandle tool_change_sub_;  // subscribe to tool change events
 };
 }
 }

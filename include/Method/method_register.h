@@ -34,6 +34,16 @@ public:
         return inst;
     }
 
+    /// @brief Get all registered method meta names
+    std::vector<std::string> all_methods() const {
+        std::vector<std::string> ret;
+        ret.reserve(table_.size());
+        for (const auto& pair : table_) {
+            ret.push_back(pair.first);
+        }
+        return ret;
+    }
+
     /**
      * @brief Register a callable under a meta name.
      * @param key  Dotted meta name, e.g. "plc.read.function_state".
