@@ -3,7 +3,7 @@
 # Language:  English (ASCII only, no CJK in source comments)
 
 PROJECT_NAME           = "CenterControl"
-PROJECT_NUMBER         = "0.1.0"
+PROJECT_NUMBER         = "0.6.0"
 PROJECT_BRIEF          = "Grinding/cutting line upper-computer controller"
 
 OUTPUT_DIRECTORY       = docs/doxygen
@@ -13,6 +13,8 @@ CREATE_SUBDIRS         = NO
 # We intentionally do NOT index thirdparty/ or build/.
 INPUT                  = include \
                          ../common \
+                         ../common/Error \
+                         ../ui/hmi_qt/include \
                          src/Process
 RECURSIVE              = YES
 FILE_PATTERNS          = *.h *.hpp *.cpp
