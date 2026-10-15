@@ -7,7 +7,7 @@
 
 ## 1. 项目概览
 
-CenterControl 是面向打磨/切割产线的工控上位机：通过 PLC 与多类设备（非夕机器人、线扫相机、工业相机、变位机、刀库）协同，编排 7 个工艺单元完成定位→切割→打磨→换刀→检测的完整闭环。
+CenterControl 是面向打磨/切割产线的工控上位机：通过 PLC 与多类设备（非夕机器人、线扫相机、工业相机、变位机、刀库）协同，编排 9 个工艺单元完成定位→切割→打磨→换刀→检测→翻面→完工的完整闭环。
 
 核心演进目标：**把"UI 直调工艺 + 工艺直调设备"的紧耦合，重构为"工艺按元名查函数、设备按策略注册元名"的事件驱动分层架构**，并支持真机/离线双模构建。
 
@@ -51,14 +51,14 @@ CenterControl 是面向打磨/切割产线的工控上位机：通过 PLC 与多
 ### 3.2 L2 工艺编排层
 
 - **ProcessUnit**（基类）：`AddNode/Run/Abort/Rollback/Reset/GetState`，持有节点序列，`state_` 状态机（IDLE/RUNNING/SUCCESS/FAILED/ABORTED）。
-- **7 个具体 Unit**：`GrindUnit`、`CutUnit`、`CoarseLocalizationUnit`、`PrecisionLocalizationUnit`、`RotateUnit`、`ToolChangeUnit`、`ToolInspectionUnit`。
+- **9 个具体 Unit**：`GrindUnit`、`CutUnit`、`CoarseLocalizationUnit`、`PrecisionLocalizationUnit`、`RotateUnit`、`ToolChangeUnit`、`ToolInspectionUnit`、`FlipWorkpieceUnit`、`FinishWorkpieceUnit`（`ErrorCorrectionUnit` 待做）。
 - **ProcessNode**：模板方法 `pre_execute → execute → post_execute`；`ConditionNode`（条件）+ `SpinNode`（轮询组合）两种组合节点。
 - **ProcessUnitFactory**（单例）：`WOLIF_REGISTER_PROCESS_UNIT(Class)` 宏在**构造时自动注册**（静态初始化），按 id/type 双向索引。
 
 ### 3.3 L3 元名注册表层
 
-- **meta.h**：108 个常量，命名 `<域>.<动词>.<对象>`（如 `grind.set_func` / `plc.write.function`）。
-  - 工艺级 68：`grind.*`(13) `cut.*`(11) `rotate.*`(5) `tool_change.*`(11) `tool_inspection.*`(8) `coarse.*`(8) `precision.*`(13)
+- **meta.h**：116 个常量，命名 `<域>.<动词>.<对象>`（如 `grind.set_func` / `plc.write.function`）。
+  - 工艺级 76：`grind.*`(13) `cut.*`(11) `rotate.*`(5) `tool_change.*`(11) `tool_inspection.*`(8) `coarse.*`(8) `precision.*`(13) `flip_workpiece.*`(4) `finish_workpiece.*`(4)
   - 设备级 40：`plc.*`(20) `flexiv.*`(5+ext 4=9 注册面) `aubo.*`(2) `rotary.*`(3) `tool.*`(7) `srlink.*`(3) `vision.*`(1)
 - **MethodRegistry**（单例，`std::any` 存 `std::function`）：
   - 注册：`regist(key, std::function<签名>)`——签名在设备侧闭包中固定
@@ -148,11 +148,11 @@ control/
 │   ├── Method/                  # meta.h(108) · method_register.h · README.md(元名维护)
 │   ├── Device/                  # device_strategy.h · device_manager.h · device_factory.h
 │   │   └── offline/             # stub_plc/flexiv/srlink_driver.h（header-only）
-│   ├── Process/                 # process_unit/node/factory + 7 Unit 头
+│   ├── Process/                 # process_unit/node/factory + 9 Unit 头
 │   └── PLC.h flexiv.h srlink.h camera.h ToolMagazine.h  # 老设备实现头（并存）
 ├── src/
 │   ├── Device/                  # plc/flexiv/srlink_driver.cpp + device.cpp（老点表）
-│   ├── Process/                 # 7 Unit + node/factory 实现
+│   ├── Process/                 # 9 Unit + node/factory 实现
 │   └── PLC.cpp flexiv.cpp srlink.cpp camera.cpp ...       # 老设备实现（并存，勿动）
 └── test/
     ├── CMakeLists.txt           # 含 WOLIF_OFFLINE option

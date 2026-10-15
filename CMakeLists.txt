@@ -52,6 +52,8 @@ list(APPEND DIR_SRCS
     src/Process/tool_inspection_unit.cpp
     src/Process/coarse_localization_unit.cpp
     src/Process/precision_localization_unit.cpp
+    src/Process/flip_workpiece_unit.cpp
+    src/Process/finish_workpiece_unit.cpp
     src/Config/AppConfig.cpp
 )
 

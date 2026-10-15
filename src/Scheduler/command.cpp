@@ -19,6 +19,8 @@ void RunProcessCommand::execute(SchedulerContext& ctx) {
         {5, "cut"},
         {6, "tool change"},  // actual registered name has space
         {7, "tool_inspection"},
+        {8, "flip_workpiece"},
+        {9, "finish_workpiece"},
     };
 
     // Subscribe to estop and pause events

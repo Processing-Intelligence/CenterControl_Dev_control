@@ -49,7 +49,7 @@ ToolMagazine──注册──▶  tool.get_grind_pos       ◀──Lookup─�
 
 ---
 
-## 4. 全量元名清单（与 `meta.h` 一一对应，共 108 个）
+## 4. 全量元名清单（与 `meta.h` 一一对应，共 116 个）
 
 ### 4.1 设备级（40 个）
 
@@ -124,7 +124,7 @@ ToolMagazine──注册──▶  tool.get_grind_pos       ◀──Lookup─�
 |---|---|---|
 | `vision.get_image` | `kVisionGetImage` | `tuple<int,int>(string, int, double, double, int)` |
 
-### 4.2 工艺级（68 个）
+### 4.2 工艺级（76 个）
 
 **grind.*（打磨）**（13）：`grind.open` `grind.set_func` `grind.set_pwm` `grind.set_prog` `grind.set_error` `grind.wait_func_state` `grind.set_flexiv_trig` `grind.force_set_flexiv_trig` `grind.wait_flexiv_state` `grind.get_termination` `grind.close` `grind.is_run` `grind.sleep`
 
@@ -139,6 +139,10 @@ ToolMagazine──注册──▶  tool.get_grind_pos       ◀──Lookup─�
 **coarse.*（粗定位）**（9）：`coarse.set_function` `coarse.wait_function_state` `coarse.set_aubo_tpos` `coarse.wait_aubo_state` `coarse.set_rotary_trig` `coarse.set_rotary_tpos` `coarse.wait_rotary_state` `coarse.capture_offset`
 
 **precision.*（精定位）**（13）：`precision.is_run` `precision.set_function` `precision.wait_function_state` `precision.set_aubo_tpos` `precision.wait_aubo_state` `precision.get_link` `precision.save_data` `precision.error_check` `precision.validate` `precision.set_rotary_trig` `precision.set_rotary_tpos` `precision.wait_rotary_state` `precision.resistence`
+
+**flip_workpiece.*（翻面）**（4）：`flip_workpiece.set_function` `flip_workpiece.wait_function_state` `flip_workpiece.set_work_trig` `flip_workpiece.wait_work_state`
+
+**finish_workpiece.*（完工）**（4）：`finish_workpiece.set_function` `finish_workpiece.wait_function_state` `finish_workpiece.set_work_trig` `finish_workpiece.wait_work_state`
 
 > 工艺级完整签名以各 Unit 头文件 `XxxDeps` 结构为准（`control/include/Process/*.h`）。工艺级元名与源码 deps 字段的映射：
 > `set_func_→set_func` `wait_func_state_→wait_func_state` `set_flexiv_trig_→set_flexiv_trig` `wait_flexiv_state_→wait_flexiv_state` `set_prog_func_→set_prog` `get_termination_signal_→get_termination` `is_run_func_→is_run`…
@@ -181,3 +185,4 @@ uint8_t v = read_state();
 | 日期 | 变更 | 说明 |
 |---|---|---|
 | 2026-10-07 | 初版 108 个元名 | 7 工艺 Unit + 6 类设备驱动，命名统一为 `域.动词.对象` |
+| 2026-10-14 | 新增 flip_workpiece.* / finish_workpiece.* 共 8 个元名 | 落实 FlipWorkpieceUnit(8)/FinishWorkpieceUnit(9)，ErrorCorrectionUnit(10) 待做 |

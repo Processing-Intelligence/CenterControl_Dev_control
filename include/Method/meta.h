@@ -102,6 +102,18 @@ inline constexpr char kPrecisionSetRotaryTpos[]     = "precision.plc.set.rotary_
 inline constexpr char kPrecisionWaitRotaryState[]   = "precision.plc.wait.rotary_state";
 inline constexpr char kPrecisionResistence[]        = "precision.resistence";
 
+// ==================== ????????????flip_workpiece???????????? ====================
+inline constexpr char kFlipSetFunc[]                = "flip_workpiece.plc.set.function";
+inline constexpr char kFlipWaitFuncState[]          = "flip_workpiece.plc.wait.function_state";
+inline constexpr char kFlipSetWorkTrig[]            = "flip_workpiece.plc.set.work_trig";
+inline constexpr char kFlipWaitWorkState[]          = "flip_workpiece.plc.wait.work_state";
+
+// ==================== ????????????finish_workpiece???????????? ====================
+inline constexpr char kFinishSetFunc[]              = "finish_workpiece.plc.set.function";
+inline constexpr char kFinishWaitFuncState[]        = "finish_workpiece.plc.wait.function_state";
+inline constexpr char kFinishSetWorkTrig[]          = "finish_workpiece.plc.set.work_trig";
+inline constexpr char kFinishWaitWorkState[]        = "finish_workpiece.plc.wait.work_state";
+
 // ==================== ????????????PLC ====================
 inline constexpr char kPlcOpen[]                = "plc.open";
 inline constexpr char kPlcClose[]               = "plc.close";
