@@ -127,95 +127,43 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named test_device_register
+# Target rules for targets named event_bus_test
 
 # Build rule for target.
-test_device_register: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_device_register
-.PHONY : test_device_register
+event_bus_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 event_bus_test
+.PHONY : event_bus_test
 
 # fast build rule for target.
-test_device_register/fast:
-	$(MAKE) $(MAKESILENT) -f Device/CMakeFiles/test_device_register.dir/build.make Device/CMakeFiles/test_device_register.dir/build
-.PHONY : test_device_register/fast
+event_bus_test/fast:
+	$(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/build
+.PHONY : event_bus_test/fast
 
 #=============================================================================
-# Target rules for targets named device_strategy_tests
+# Target rules for targets named app_config_test
 
 # Build rule for target.
-device_strategy_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 device_strategy_tests
-.PHONY : device_strategy_tests
+app_config_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 app_config_test
+.PHONY : app_config_test
 
 # fast build rule for target.
-device_strategy_tests/fast:
-	$(MAKE) $(MAKESILENT) -f Device/CMakeFiles/device_strategy_tests.dir/build.make Device/CMakeFiles/device_strategy_tests.dir/build
-.PHONY : device_strategy_tests/fast
+app_config_test/fast:
+	$(MAKE) $(MAKESILENT) -f Config/CMakeFiles/app_config_test.dir/build.make Config/CMakeFiles/app_config_test.dir/build
+.PHONY : app_config_test/fast
 
 #=============================================================================
-# Target rules for targets named offline_strategy_tests
+# Target rules for targets named error_manager_test
 
 # Build rule for target.
-offline_strategy_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 offline_strategy_tests
-.PHONY : offline_strategy_tests
+error_manager_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 error_manager_test
+.PHONY : error_manager_test
 
 # fast build rule for target.
-offline_strategy_tests/fast:
-	$(MAKE) $(MAKESILENT) -f Device/CMakeFiles/offline_strategy_tests.dir/build.make Device/CMakeFiles/offline_strategy_tests.dir/build
-.PHONY : offline_strategy_tests/fast
-
-#=============================================================================
-# Target rules for targets named process_unit_tests
-
-# Build rule for target.
-process_unit_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 process_unit_tests
-.PHONY : process_unit_tests
-
-# fast build rule for target.
-process_unit_tests/fast:
-	$(MAKE) $(MAKESILENT) -f Process/CMakeFiles/process_unit_tests.dir/build.make Process/CMakeFiles/process_unit_tests.dir/build
-.PHONY : process_unit_tests/fast
-
-#=============================================================================
-# Target rules for targets named recipe_manager_tests
-
-# Build rule for target.
-recipe_manager_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 recipe_manager_tests
-.PHONY : recipe_manager_tests
-
-# fast build rule for target.
-recipe_manager_tests/fast:
-	$(MAKE) $(MAKESILENT) -f Recipe/CMakeFiles/recipe_manager_tests.dir/build.make Recipe/CMakeFiles/recipe_manager_tests.dir/build
-.PHONY : recipe_manager_tests/fast
-
-#=============================================================================
-# Target rules for targets named event_bus_tests
-
-# Build rule for target.
-event_bus_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 event_bus_tests
-.PHONY : event_bus_tests
-
-# fast build rule for target.
-event_bus_tests/fast:
-	$(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/build
-.PHONY : event_bus_tests/fast
-
-#=============================================================================
-# Target rules for targets named device_publish_tests
-
-# Build rule for target.
-device_publish_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 device_publish_tests
-.PHONY : device_publish_tests
-
-# fast build rule for target.
-device_publish_tests/fast:
-	$(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/build
-.PHONY : device_publish_tests/fast
+error_manager_test/fast:
+	$(MAKE) $(MAKESILENT) -f Error/CMakeFiles/error_manager_test.dir/build.make Error/CMakeFiles/error_manager_test.dir/build
+.PHONY : error_manager_test/fast
 
 # Help Target
 help:
@@ -226,13 +174,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
-	@echo "... device_publish_tests"
-	@echo "... device_strategy_tests"
-	@echo "... event_bus_tests"
-	@echo "... offline_strategy_tests"
-	@echo "... process_unit_tests"
-	@echo "... recipe_manager_tests"
-	@echo "... test_device_register"
+	@echo "... app_config_test"
+	@echo "... error_manager_test"
+	@echo "... event_bus_test"
 .PHONY : help
 
 

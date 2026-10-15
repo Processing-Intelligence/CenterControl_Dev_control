@@ -20,7 +20,6 @@ events:
     names:
       - "uname"
     candidate_directories:
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -30,6 +29,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -43,16 +56,13 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/uname"
       - "/usr/local/sbin/uname"
       - "/usr/local/bin/uname"
       - "/usr/sbin/uname"
     found: "/usr/bin/uname"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -62,6 +72,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -75,7 +99,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "message-v1"
     backtrace:
@@ -104,7 +127,6 @@ events:
       - "make"
       - "smake"
     candidate_directories:
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -114,6 +136,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -127,16 +163,13 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/gmake"
       - "/usr/local/sbin/gmake"
       - "/usr/local/bin/gmake"
       - "/usr/sbin/gmake"
     found: "/usr/bin/gmake"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -146,6 +179,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -159,7 +206,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -189,7 +235,6 @@ events:
       - "icx"
       - "clang++"
     candidate_directories:
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -199,6 +244,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -212,16 +271,13 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/c++"
       - "/usr/local/sbin/c++"
       - "/usr/local/bin/c++"
       - "/usr/sbin/c++"
     found: "/usr/bin/c++"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -231,6 +287,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -244,7 +314,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -272,7 +341,6 @@ events:
     found: "/usr/share/cmake-4.2/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -282,6 +350,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -295,7 +377,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "message-v1"
     backtrace:
@@ -339,7 +420,6 @@ events:
       - "ar"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -348,6 +428,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -361,11 +455,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/ar"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -375,6 +467,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -388,7 +494,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -410,7 +515,6 @@ events:
       - "ranlib"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -419,6 +523,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -432,11 +550,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/ranlib"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -446,6 +562,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -459,7 +589,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -481,7 +610,6 @@ events:
       - "strip"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -490,6 +618,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -503,11 +645,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/strip"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -517,6 +657,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -530,7 +684,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -552,7 +705,6 @@ events:
       - "ld"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -561,6 +713,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -574,11 +740,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/ld"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -588,6 +752,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -601,7 +779,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -623,7 +800,6 @@ events:
       - "nm"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -632,6 +808,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -645,11 +835,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/nm"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -659,6 +847,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -672,7 +874,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -694,7 +895,6 @@ events:
       - "objdump"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -703,6 +903,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -716,11 +930,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/objdump"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -730,6 +942,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -743,7 +969,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -765,7 +990,6 @@ events:
       - "objcopy"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -774,6 +998,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -787,11 +1025,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/objcopy"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -801,6 +1037,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -814,7 +1064,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -836,7 +1085,6 @@ events:
       - "readelf"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -845,6 +1093,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -858,11 +1120,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/readelf"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -872,6 +1132,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -885,7 +1159,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -907,7 +1180,6 @@ events:
       - "dlltool"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -916,6 +1188,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -929,10 +1215,8 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
       - "/usr/bin/dlltool"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/dlltool"
       - "/usr/local/sbin/dlltool"
       - "/usr/local/bin/dlltool"
       - "/usr/sbin/dlltool"
@@ -941,6 +1225,20 @@ events:
       - "/usr/games/dlltool"
       - "/usr/local/games/dlltool"
       - "/usr/lib/wsl/lib/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/dlltool"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/dlltool"
       - "/mnt/c/Windows/system32/dlltool"
       - "/mnt/c/Windows/dlltool"
       - "/mnt/c/Windows/System32/Wbem/dlltool"
@@ -954,11 +1252,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/dlltool"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/dlltool"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/dlltool"
-      - "/snap/bin/dlltool"
     found: false
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -968,6 +1264,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -981,7 +1291,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1003,7 +1312,6 @@ events:
       - "addr2line"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -1012,6 +1320,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -1025,11 +1347,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     found: "/usr/bin/addr2line"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -1039,6 +1359,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -1052,7 +1386,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1074,7 +1407,6 @@ events:
       - "tapi"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -1083,6 +1415,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -1096,10 +1442,8 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
       - "/usr/bin/tapi"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/tapi"
       - "/usr/local/sbin/tapi"
       - "/usr/local/bin/tapi"
       - "/usr/sbin/tapi"
@@ -1108,6 +1452,20 @@ events:
       - "/usr/games/tapi"
       - "/usr/local/games/tapi"
       - "/usr/lib/wsl/lib/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/tapi"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/tapi"
       - "/mnt/c/Windows/system32/tapi"
       - "/mnt/c/Windows/tapi"
       - "/mnt/c/Windows/System32/Wbem/tapi"
@@ -1121,11 +1479,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/tapi"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/tapi"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/tapi"
-      - "/snap/bin/tapi"
     found: false
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -1135,6 +1491,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -1148,7 +1518,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1173,7 +1542,6 @@ events:
       - "gcc-ar"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -1182,6 +1550,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -1195,10 +1577,8 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
       - "/usr/bin/gcc-ar-15.2"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/gcc-ar-15.2"
       - "/usr/local/sbin/gcc-ar-15.2"
       - "/usr/local/bin/gcc-ar-15.2"
       - "/usr/sbin/gcc-ar-15.2"
@@ -1207,6 +1587,20 @@ events:
       - "/usr/games/gcc-ar-15.2"
       - "/usr/local/games/gcc-ar-15.2"
       - "/usr/lib/wsl/lib/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/gcc-ar-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/gcc-ar-15.2"
       - "/mnt/c/Windows/system32/gcc-ar-15.2"
       - "/mnt/c/Windows/gcc-ar-15.2"
       - "/mnt/c/Windows/System32/Wbem/gcc-ar-15.2"
@@ -1220,11 +1614,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/gcc-ar-15.2"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/gcc-ar-15.2"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/gcc-ar-15.2"
-      - "/snap/bin/gcc-ar-15.2"
     found: "/usr/bin/gcc-ar-15"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -1234,6 +1626,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -1247,7 +1653,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "find-v1"
     backtrace:
@@ -1272,7 +1677,6 @@ events:
       - "gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/sbin/"
@@ -1281,6 +1685,20 @@ events:
       - "/usr/games/"
       - "/usr/local/games/"
       - "/usr/lib/wsl/lib/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/"
       - "/mnt/c/Windows/system32/"
       - "/mnt/c/Windows/"
       - "/mnt/c/Windows/System32/Wbem/"
@@ -1294,10 +1712,8 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/"
-      - "/snap/bin/"
     searched_directories:
       - "/usr/bin/gcc-ranlib-15.2"
-      - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli/gcc-ranlib-15.2"
       - "/usr/local/sbin/gcc-ranlib-15.2"
       - "/usr/local/bin/gcc-ranlib-15.2"
       - "/usr/sbin/gcc-ranlib-15.2"
@@ -1306,6 +1722,20 @@ events:
       - "/usr/games/gcc-ranlib-15.2"
       - "/usr/local/games/gcc-ranlib-15.2"
       - "/usr/lib/wsl/lib/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin/gcc-ranlib-15.2"
+      - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/gcc-ranlib-15.2"
       - "/mnt/c/Windows/system32/gcc-ranlib-15.2"
       - "/mnt/c/Windows/gcc-ranlib-15.2"
       - "/mnt/c/Windows/System32/Wbem/gcc-ranlib-15.2"
@@ -1319,11 +1749,9 @@ events:
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama/gcc-ranlib-15.2"
       - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin/gcc-ranlib-15.2"
       - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links/gcc-ranlib-15.2"
-      - "/snap/bin/gcc-ranlib-15.2"
     found: "/usr/bin/gcc-ranlib-15"
     search_context:
       ENV{PATH}:
-        - "/home/wolif_ae012/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/remote-cli"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/sbin"
@@ -1333,6 +1761,20 @@ events:
         - "/usr/games"
         - "/usr/local/games"
         - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
         - "/mnt/c/Windows/system32"
         - "/mnt/c/Windows"
         - "/mnt/c/Windows/System32/Wbem"
@@ -1346,7 +1788,6 @@ events:
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
         - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
         - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
-        - "/snap/bin"
   -
     kind: "try_compile-v1"
     backtrace:
@@ -1356,8 +1797,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp"
-      binary: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp"
+      source: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa"
+      binary: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1367,13 +1808,13 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp'
+        Change Dir: '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_03bc1/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_03bc1.dir/build.make CMakeFiles/cmTC_03bc1.dir/build
-        gmake[1]: Entering directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp'
-        Building CXX object CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -v -o CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_48465/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_48465.dir/build.make CMakeFiles/cmTC_48465.dir/build
+        gmake[1]: Entering directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa'
+        Building CXX object CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -v -o CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -1383,8 +1824,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_03bc1.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/15/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_03bc1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -fzero-init-padding-bits=all -Wbidi-chars=any -o /tmp/ccWk0LMw.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_48465.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/15/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_48465.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -fzero-init-padding-bits=all -Wbidi-chars=any -o /tmp/ccEh1FHD.s
         GNU C++17 (Ubuntu 15.2.0-16ubuntu1) version 15.2.0 (x86_64-linux-gnu)
         	compiled by GNU C version 15.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
         
@@ -1405,14 +1846,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: b661a74662ad7cf413c4193391ab5290
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_03bc1.dir/'
-         /usr/bin/x86_64-linux-gnu-as -v --64 -o CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccWk0LMw.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_48465.dir/'
+         /usr/bin/x86_64-linux-gnu-as -v --64 -o CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccEh1FHD.s
         GNU assembler version 2.46 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.46
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_03bc1
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_03bc1.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_48465
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_48465.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper
@@ -1425,14 +1866,14 @@ events:
         gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_03bc1' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_03bc1.'
-         /usr/libexec/gcc/x86_64-linux-gnu/15/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccfb80Wl.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_03bc1 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_48465' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_48465.'
+         /usr/libexec/gcc/x86_64-linux-gnu/15/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccjBweer.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_48465 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o
         collect2 version 15.2.0
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccfb80Wl.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_03bc1 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccjBweer.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_48465 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o
         GNU ld (GNU Binutils for Ubuntu) 2.46
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_03bc1' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_03bc1.'
-        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_03bc1
-        gmake[1]: Leaving directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_48465' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_48465.'
+        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_48465
+        gmake[1]: Leaving directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa'
         
       exitCode: 0
   -
@@ -1473,13 +1914,13 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp']
+        ignore line: [Change Dir: '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_03bc1/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_03bc1.dir/build.make CMakeFiles/cmTC_03bc1.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-LFgehp']
-        ignore line: [Building CXX object CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_48465/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_48465.dir/build.make CMakeFiles/cmTC_48465.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lvEHUa']
+        ignore line: [Building CXX object CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -1489,8 +1930,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_03bc1.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/15/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_03bc1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -fzero-init-padding-bits=all -Wbidi-chars=any -o /tmp/ccWk0LMw.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_48465.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/15/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-4.2/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_48465.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -fzero-init-padding-bits=all -Wbidi-chars=any -o /tmp/ccEh1FHD.s]
         ignore line: [GNU C++17 (Ubuntu 15.2.0-16ubuntu1) version 15.2.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 15.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.27-GMP]
         ignore line: []
@@ -1511,14 +1952,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: b661a74662ad7cf413c4193391ab5290]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_03bc1.dir/']
-        ignore line: [ /usr/bin/x86_64-linux-gnu-as -v --64 -o CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccWk0LMw.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_48465.dir/']
+        ignore line: [ /usr/bin/x86_64-linux-gnu-as -v --64 -o CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccEh1FHD.s]
         ignore line: [GNU assembler version 2.46 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.46]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_03bc1]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_03bc1.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_48465]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_48465.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper]
@@ -1531,13 +1972,13 @@ events:
         ignore line: [gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/15/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/15/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/15/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_03bc1' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_03bc1.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/15/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccfb80Wl.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_03bc1 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_48465' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_48465.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/15/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccjBweer.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_48465 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/15/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccfb80Wl.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccjBweer.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -1555,7 +1996,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_03bc1] ==> ignore
+          arg [cmTC_48465] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o]
@@ -1570,7 +2011,7 @@ events:
           arg [-L/lib] ==> dir [/lib]
           arg [-L/usr/lib] ==> dir [/usr/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -1581,7 +2022,7 @@ events:
           arg [/usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o]
         ignore line: [collect2 version 15.2.0]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccfb80Wl.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_03bc1 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_03bc1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccjBweer.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_48465 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_48465.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o]
         linker tool for 'CXX': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o] ==> [/usr/lib/x86_64-linux-gnu/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o] ==> [/usr/lib/x86_64-linux-gnu/crti.o]
@@ -1622,12 +2063,11 @@ events:
       - "/usr/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
       - "/usr/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
       - "/usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake:39 (find_dependency)"
-      - "Device/CMakeLists.txt:3 (find_package)"
-    checks:
-      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+      - "/usr/share/cmake-4.2/Modules/FindGTest.cmake:345 (find_package)"
+      - "CMakeLists.txt:8 (find_package)"
     directories:
-      source: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-tDb2OZ"
-      binary: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-tDb2OZ"
+      source: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lq1iqE"
+      binary: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lq1iqE"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1636,17 +2076,129 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-tDb2OZ'
+        Change Dir: '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lq1iqE'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4ae76/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_4ae76.dir/build.make CMakeFiles/cmTC_4ae76.dir/build
-        gmake[1]: Entering directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-tDb2OZ'
-        Building CXX object CMakeFiles/cmTC_4ae76.dir/src.cxx.o
-        /usr/bin/c++ -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu++17 -o CMakeFiles/cmTC_4ae76.dir/src.cxx.o -c /home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-tDb2OZ/src.cxx
-        Linking CXX executable cmTC_4ae76
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4ae76.dir/link.txt --verbose=1
-        /usr/bin/c++ CMakeFiles/cmTC_4ae76.dir/src.cxx.o -o cmTC_4ae76
-        gmake[1]: Leaving directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-tDb2OZ'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c9dc7/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c9dc7.dir/build.make CMakeFiles/cmTC_c9dc7.dir/build
+        gmake[1]: Entering directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lq1iqE'
+        Building CXX object CMakeFiles/cmTC_c9dc7.dir/src.cxx.o
+        /usr/bin/c++ -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu++17 -o CMakeFiles/cmTC_c9dc7.dir/src.cxx.o -c /home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lq1iqE/src.cxx
+        Linking CXX executable cmTC_c9dc7
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c9dc7.dir/link.txt --verbose=1
+        /usr/bin/c++ CMakeFiles/cmTC_c9dc7.dir/src.cxx.o -o cmTC_c9dc7
+        gmake[1]: Leaving directory '/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/CMakeScratch/TryCompile-lq1iqE'
         
       exitCode: 0
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindGTest.cmake:345 (find_package)"
+      - "CMakeLists.txt:8 (find_package)"
+    name: "GTest"
+    configs:
+      -
+        filename: "GTestConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "gtest-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "GTest"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/pkgRedirects/GTestConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/wolif_ae012/CenterControl/CenterControl/control/test/build/CMakeFiles/pkgRedirects/gtest-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/GTestConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/gtest-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/GTestConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/gtest-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake"
+      mode: "config"
+      version: "1.17.0"
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/shims"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/tool_prefix"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/connector_runtime/artifacts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override_dlcs"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/aha/users/721f4df42ca9de70a4635e05449b06c0/doubao/sandbox_envs_dir/envs/03d2136d-e136-446b-a961-398d2e1e95b5/override"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node_modules/.bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python/Scripts"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/python"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/node"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Roaming/LarkShell/sandbox_runtime/bases/9f6d27f23933fb44a3a1c728c88a5ce4"
+        - "/mnt/c/Windows/system32"
+        - "/mnt/c/Windows"
+        - "/mnt/c/Windows/System32/Wbem"
+        - "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/Windows/System32/OpenSSH/"
+        - "/mnt/c/Program Files/dotnet/"
+        - "/mnt/c/Program Files/Microsoft VS Code/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Python/Python311/Scripts/"
+        - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Python/Python311/"
+        - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/c/Users/LENOVO/AppData/Local/Programs/Ollama"
+        - "/mnt/c/Users/LENOVO/AppData/Local/Programs/DockerDesktop/resources/bin"
+        - "/mnt/c/Users/LENOVO/AppData/Local/Microsoft/WinGet/Links"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
 ...

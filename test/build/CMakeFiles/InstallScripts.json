@@ -2,10 +2,9 @@
 	"InstallScripts" : 
 	[
 		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/cmake_install.cmake",
-		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Device/cmake_install.cmake",
-		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Process/cmake_install.cmake",
-		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Recipe/cmake_install.cmake",
-		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Event/cmake_install.cmake"
+		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Event/cmake_install.cmake",
+		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Config/cmake_install.cmake",
+		"/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Error/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

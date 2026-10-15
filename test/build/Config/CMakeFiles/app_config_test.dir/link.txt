@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/app_config_test.dir/link.d CMakeFiles/app_config_test.dir/app_config_test.cpp.o CMakeFiles/app_config_test.dir/home/wolif_ae012/CenterControl/CenterControl/control/src/Config/AppConfig.cpp.o -o app_config_test  -lgtest -lgtest_main -lpthread

@@ -22,7 +22,7 @@ CMAKE_AR:FILEPATH=/usr/bin/ar
 
 //Choose the type of build, options are: None Debug Release RelWithDebInfo
 // MinSizeRel ...
-CMAKE_BUILD_TYPE:STRING=Debug
+CMAKE_BUILD_TYPE:STRING=
 
 //Enable/Disable color output during build.
 CMAKE_COLOR_MAKEFILE:BOOL=ON
@@ -125,7 +125,7 @@ CMAKE_PROJECT_DESCRIPTION:STATIC=
 CMAKE_PROJECT_HOMEPAGE_URL:STATIC=
 
 //Value Computed by CMake
-CMAKE_PROJECT_NAME:STATIC=my_test
+CMAKE_PROJECT_NAME:STATIC=centercontrol_test
 
 //Value Computed by CMake
 CMAKE_PROJECT_SPDX_LICENSE:STATIC=
@@ -195,29 +195,20 @@ CMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND
 // Studio IDE projects all commands are done without /nologo.
 CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
 
-//GTest cmake config dir
+//The directory containing a CMake configuration file for GTest.
 GTest_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/GTest
 
-//离线仿真构建（Stub 设备）
-WOLIF_OFFLINE:BOOL=OFF
+//Offline stub build
+WOLIF_OFFLINE:BOOL=ON
 
 //Value Computed by CMake
-my_test_BINARY_DIR:STATIC=/home/wolif_ae012/CenterControl/CenterControl/control/test/build
+centercontrol_test_BINARY_DIR:STATIC=/home/wolif_ae012/CenterControl/CenterControl/control/test/build
 
 //Value Computed by CMake
-my_test_IS_TOP_LEVEL:STATIC=ON
+centercontrol_test_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
-my_test_SOURCE_DIR:STATIC=/home/wolif_ae012/CenterControl/CenterControl/control/test
-
-//Value Computed by CMake
-process_unit_tests_BINARY_DIR:STATIC=/home/wolif_ae012/CenterControl/CenterControl/control/test/build/Process
-
-//Value Computed by CMake
-process_unit_tests_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-process_unit_tests_SOURCE_DIR:STATIC=/home/wolif_ae012/CenterControl/CenterControl/control/test/Process
+centercontrol_test_SOURCE_DIR:STATIC=/home/wolif_ae012/CenterControl/CenterControl/control/test
 
 
 ########################
@@ -312,7 +303,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=5
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=4
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -359,6 +350,4 @@ CMAKE_UNAME:INTERNAL=/usr/bin/uname
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //Details about finding GTest
 FIND_PACKAGE_MESSAGE_DETAILS_GTest:INTERNAL=[/usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake][ ][v1.17.0()]
-//Details about finding Threads
-FIND_PACKAGE_MESSAGE_DETAILS_Threads:INTERNAL=[TRUE][v()]
 

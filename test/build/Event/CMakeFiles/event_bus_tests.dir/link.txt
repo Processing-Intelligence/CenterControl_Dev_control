@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/event_bus_tests.dir/link.d CMakeFiles/event_bus_tests.dir/event_bus_tests.cpp.o CMakeFiles/event_bus_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o -o event_bus_tests  /usr/lib/x86_64-linux-gnu/libgtest.a /usr/lib/x86_64-linux-gnu/libgtest_main.a -lpthread /usr/lib/x86_64-linux-gnu/libgtest.a

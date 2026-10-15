@@ -127,88 +127,49 @@ depend:
 .PHONY : depend
 
 # Convenience name for target.
-Event/CMakeFiles/event_bus_tests.dir/rule:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Event/CMakeFiles/event_bus_tests.dir/rule
-.PHONY : Event/CMakeFiles/event_bus_tests.dir/rule
+Event/CMakeFiles/event_bus_test.dir/rule:
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Event/CMakeFiles/event_bus_test.dir/rule
+.PHONY : Event/CMakeFiles/event_bus_test.dir/rule
 
 # Convenience name for target.
-event_bus_tests: Event/CMakeFiles/event_bus_tests.dir/rule
-.PHONY : event_bus_tests
+event_bus_test: Event/CMakeFiles/event_bus_test.dir/rule
+.PHONY : event_bus_test
 
 # fast build rule for target.
-event_bus_tests/fast:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/build
-.PHONY : event_bus_tests/fast
+event_bus_test/fast:
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/build
+.PHONY : event_bus_test/fast
 
-# Convenience name for target.
-Event/CMakeFiles/device_publish_tests.dir/rule:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Event/CMakeFiles/device_publish_tests.dir/rule
-.PHONY : Event/CMakeFiles/device_publish_tests.dir/rule
-
-# Convenience name for target.
-device_publish_tests: Event/CMakeFiles/device_publish_tests.dir/rule
-.PHONY : device_publish_tests
-
-# fast build rule for target.
-device_publish_tests/fast:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/build
-.PHONY : device_publish_tests/fast
-
-device_publish_tests.o: device_publish_tests.cpp.o
-.PHONY : device_publish_tests.o
+event_bus_test.o: event_bus_test.cpp.o
+.PHONY : event_bus_test.o
 
 # target to build an object file
-device_publish_tests.cpp.o:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/device_publish_tests.cpp.o
-.PHONY : device_publish_tests.cpp.o
+event_bus_test.cpp.o:
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/event_bus_test.cpp.o
+.PHONY : event_bus_test.cpp.o
 
-device_publish_tests.i: device_publish_tests.cpp.i
-.PHONY : device_publish_tests.i
-
-# target to preprocess a source file
-device_publish_tests.cpp.i:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/device_publish_tests.cpp.i
-.PHONY : device_publish_tests.cpp.i
-
-device_publish_tests.s: device_publish_tests.cpp.s
-.PHONY : device_publish_tests.s
-
-# target to generate assembly for a file
-device_publish_tests.cpp.s:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/device_publish_tests.cpp.s
-.PHONY : device_publish_tests.cpp.s
-
-event_bus_tests.o: event_bus_tests.cpp.o
-.PHONY : event_bus_tests.o
-
-# target to build an object file
-event_bus_tests.cpp.o:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/event_bus_tests.cpp.o
-.PHONY : event_bus_tests.cpp.o
-
-event_bus_tests.i: event_bus_tests.cpp.i
-.PHONY : event_bus_tests.i
+event_bus_test.i: event_bus_test.cpp.i
+.PHONY : event_bus_test.i
 
 # target to preprocess a source file
-event_bus_tests.cpp.i:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/event_bus_tests.cpp.i
-.PHONY : event_bus_tests.cpp.i
+event_bus_test.cpp.i:
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/event_bus_test.cpp.i
+.PHONY : event_bus_test.cpp.i
 
-event_bus_tests.s: event_bus_tests.cpp.s
-.PHONY : event_bus_tests.s
+event_bus_test.s: event_bus_test.cpp.s
+.PHONY : event_bus_test.s
 
 # target to generate assembly for a file
-event_bus_tests.cpp.s:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/event_bus_tests.cpp.s
-.PHONY : event_bus_tests.cpp.s
+event_bus_test.cpp.s:
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/event_bus_test.cpp.s
+.PHONY : event_bus_test.cpp.s
 
 home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.o: home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o
 .PHONY : home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.o
 
 # target to build an object file
 home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o
 .PHONY : home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.o
 
 home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.i: home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.i
@@ -216,8 +177,7 @@ home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.i: home/woli
 
 # target to preprocess a source file
 home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.i:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.i
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.i
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.i
 .PHONY : home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.i
 
 home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.s: home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.s
@@ -225,8 +185,7 @@ home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.s: home/woli
 
 # target to generate assembly for a file
 home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.s:
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_tests.dir/build.make Event/CMakeFiles/event_bus_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.s
-	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/device_publish_tests.dir/build.make Event/CMakeFiles/device_publish_tests.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.s
+	cd /home/wolif_ae012/CenterControl/CenterControl/control/test/build && $(MAKE) $(MAKESILENT) -f Event/CMakeFiles/event_bus_test.dir/build.make Event/CMakeFiles/event_bus_test.dir/home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.s
 .PHONY : home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.cpp.s
 
 # Help Target
@@ -238,14 +197,10 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
-	@echo "... device_publish_tests"
-	@echo "... event_bus_tests"
-	@echo "... device_publish_tests.o"
-	@echo "... device_publish_tests.i"
-	@echo "... device_publish_tests.s"
-	@echo "... event_bus_tests.o"
-	@echo "... event_bus_tests.i"
-	@echo "... event_bus_tests.s"
+	@echo "... event_bus_test"
+	@echo "... event_bus_test.o"
+	@echo "... event_bus_test.i"
+	@echo "... event_bus_test.s"
 	@echo "... home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.o"
 	@echo "... home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.i"
 	@echo "... home/wolif_ae012/CenterControl/CenterControl/common/Event/event_bus.s"
