@@ -5,6 +5,7 @@
 
 
 #include "PLC.h"
+#include "Error/error_manager.h"
 
 namespace plc
 {
@@ -32,6 +33,8 @@ namespace plc
             return true;
         }
         error.store(true);
+        wolif::error::ErrorManager::Instance().deviceError(
+            "plc", "PLC connect failed to " + ip, 0);
         return false;
     }
 

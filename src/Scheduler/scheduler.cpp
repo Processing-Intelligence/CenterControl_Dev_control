@@ -1,6 +1,7 @@
 #include "Scheduler/scheduler.h"
 #include "Event/event_bus.h"
 #include "Event/events.h"
+#include "Error/error_manager.h"
 #include <iostream>
 #include <iostream>
 
@@ -71,8 +72,11 @@ void Scheduler::workerLoop() {
         try {
             cmd->execute(*ctx_);
         } catch (const std::exception& e) {
-            std::cerr << "[Scheduler] command '" << cmd->type()
-                      << "' error: " << e.what() << std::endl;
+            std::string msg = std::string("command '") + cmd->type()
+                            + "' error: " + e.what();
+            std::cerr << "[Scheduler] " << msg << std::endl;
+            wolif::error::ErrorManager::Instance().systemError(
+                "scheduler", msg, false);
         }
     }
 }

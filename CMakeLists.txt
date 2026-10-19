@@ -24,6 +24,7 @@ if(NOT WOLIF_OFFLINE)
         src/CenterControlInterface.cpp
         src/Configure.cpp
         src/ToolMagazine.cpp
+        src/Device/camera_driver.cpp
     )
 else()
     set(DIR_THIRD_SRCS "")

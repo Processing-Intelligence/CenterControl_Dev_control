@@ -5,6 +5,7 @@
 
 
 #include <flexiv.h>
+#include "Error/error_manager.h"
 #include <math.h>
 #include <iostream>
 #include <vector>
@@ -229,13 +230,17 @@ int OpenModbus(std::string ip,int port) {
     ctx = modbus_new_tcp(ip.c_str(), port);
     if (ctx == nullptr) {
         std::cerr << "Unable to create the libmodbus context\n";
+        wolif::error::ErrorManager::Instance().deviceError(
+            "flexiv", "unable to create libmodbus context", 1);
         return -1;
     }
     // modbus_set_slave(ctx, 1);
     // 连接服务器
     if (modbus_connect(ctx) == -1) {
-        std::cerr << "Connection failed: " << modbus_strerror(errno) << "\n";
+        std::string emsg = std::string("modbus connect failed: ") + modbus_strerror(errno);
+        std::cerr << emsg << "\n";
         modbus_free(ctx);
+        wolif::error::ErrorManager::Instance().deviceError("flexiv", emsg, 2);
         return -2;
     }
     is_stop.store(false);

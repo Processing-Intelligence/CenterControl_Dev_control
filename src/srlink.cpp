@@ -22,6 +22,7 @@
 
 #include "Configure.h"
 #include "srlink.h"
+#include "Error/error_manager.h"
 #define InvalidData -1000000000
 void CameraOfflineCallBack(int dwDeviceId, int cmd)
 {
@@ -63,7 +64,9 @@ std::tuple<int, int> GetLink(const std::string &ip,double mapcoeff,double mapcoe
         if (ret != 0)
         {
             res=-1;
-            printf("SR7IF_EthernetOpenExt error code %d\n",ret);
+            std::string emsg = "SR7IF_EthernetOpenExt error code " + std::to_string(ret);
+            printf("%s\n", emsg.c_str());
+            wolif::error::ErrorManager::Instance().commError("srlink", emsg, ret & 0xFF);
             return std::make_tuple(res, 0);
         }
     

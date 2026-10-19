@@ -5,6 +5,7 @@
 
 #include "process_unit.h"
 #include <iostream>
+#include "Error/error_manager.h"
 #include "process_node.h"
 #include "Scheduler/device_loader.h"
 
@@ -46,7 +47,12 @@ NodeResult ProcessUnit::Run() {
         if (!avail) {
             state_ = UnitState::FAILED;
             publishState(-1);
-            return NodeResult::Fail(-1, "device method unavailable: " + method);
+            std::string emsg = "device method unavailable: " + method;
+            wolif::error::ErrorManager::Instance().raise(
+                wolif::error::ErrDomain::Process, -1,
+                std::string("process.") + id_, emsg,
+                wolif::event::ErrorSeverity::Error, false);
+            return NodeResult::Fail(-1, emsg);
         }
     }
 
@@ -85,7 +91,13 @@ NodeResult ProcessUnit::Run() {
             publishNodeState(i, 3, ret);  // FAILED
             state_ = UnitState::FAILED;
             publishState(ret);
-            return NodeResult::Fail(ret, "node execute error");
+            std::string emsg = std::string("node '") + nodes_[i]->GetName()
+                             + "' failed with code " + std::to_string(ret);
+            wolif::error::ErrorManager::Instance().raise(
+                wolif::error::ErrDomain::Process, ret & 0xFF,
+                std::string("process.") + id_, emsg,
+                wolif::event::ErrorSeverity::Error, false);
+            return NodeResult::Fail(ret, emsg);
         }
         publishNodeState(i, 2);  // SUCCESS
     }
