@@ -1,4 +1,0 @@
-/home/wolif_ae012/CenterControl/CenterControl/control/build/CMakeFiles/CenterControl.dir
-/home/wolif_ae012/CenterControl/CenterControl/control/build/CMakeFiles/CenterControlInterface.dir
-/home/wolif_ae012/CenterControl/CenterControl/control/build/CMakeFiles/edit_cache.dir
-/home/wolif_ae012/CenterControl/CenterControl/control/build/CMakeFiles/rebuild_cache.dir

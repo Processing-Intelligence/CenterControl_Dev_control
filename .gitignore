@@ -1,3 +1,10 @@
 config/
 production_records.*
 docs/doxygen/
+
+# ===== Build artifacts =====
+build/
+
+# ===== Debug output images =====
+/result.jpg
+/test.jpg
