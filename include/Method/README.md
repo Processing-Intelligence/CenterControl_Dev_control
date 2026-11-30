@@ -186,3 +186,113 @@ uint8_t v = read_state();
 |---|---|---|
 | 2026-10-07 | 初版 108 个元名 | 7 工艺 Unit + 6 类设备驱动，命名统一为 `域.动词.对象` |
 | 2026-10-14 | 新增 flip_workpiece.* / finish_workpiece.* 共 8 个元名 | 落实 FlipWorkpieceUnit(8)/FinishWorkpieceUnit(9)，ErrorCorrectionUnit(10) 待做 |
+
+---
+
+## 8. 类图
+
+> 图中方法名以当前代码为准（`MethodRegistry::instance/regist/look_up/unregist_prefix`）。
+
+```mermaid
+classDiagram
+    class MetaNames {
+        <<header constants>>
+        设备级: kPlcWriteFunction / kFlexivGetGrindTerm /
+        kSrlGetLink / kToolGetPos ...
+        工艺级: kGrindSetFunc / kCutGetTermination /
+        kPrecisionValidate ...
+        共 100+ 个 inline constexpr char[]
+    }
+
+    class MethodRegistry {
+        -mutex mtx_
+        -unordered_map~string, any~ table_
+        +instance() MethodRegistry$
+        +regist~Sig~(key, function~Sig~)
+        +look_up~Sig~(key) function~Sig~
+        +has(name) bool
+        +unregist(key) bool
+        +unregist_prefix(prefix) size_t
+        +all_methods() vector~string~
+        +clear()
+    }
+
+    class StdAny {
+        <<STL 类型擦除>>
+        any_cast 签名不符时抛 bad_any_cast
+    }
+    MethodRegistry o-- StdAny : 表项包装 std::function
+    MetaNames ..> MethodRegistry : 提供 key 约定
+
+    class DeviceDrivers {
+        <<设备级注册方>>
+        PLCDriver / FlexivDriver
+        SrlinkDriver / CameraDriver
+        ToolMagazine
+    }
+    class ProcessUnits {
+        <<工艺级注册方/调用方>>
+        GrindUnit / CutUnit / RotateUnit
+        Coarse/Precision/Flip/Finish Unit
+    }
+    DeviceDrivers ..> MethodRegistry : Open 后 regist 设备级元名
+    ProcessUnits ..> MethodRegistry : 构造 regist 工艺级 / 运行 look_up
+    ProcessUnits ..> MetaNames : 引用常量
+    DeviceDrivers ..> MetaNames : 引用常量
+```
+
+## 9. 时序图
+
+### 9.1 设备上线注册（设备级）与 Unit 构造注册（工艺级）
+
+```mermaid
+sequenceDiagram
+    participant Loader as device_loader
+    participant Drv as PLCDriver
+    participant Unit as GrindUnit
+    participant Reg as MethodRegistry
+
+    Loader->>Drv: Open() 连接成功
+    loop 每个设备能力
+        Drv->>Reg: regist(kPlcReadFunctionState, function<uint8_t()>)
+        Reg->>Reg: 加锁，table_[key] = any(cb)（同名覆盖）
+    end
+    Unit->>Reg: 构造时 regist(kGrindSetFunc, 编排回调)
+    Note over Unit,Reg: 工艺级回调内部再 look_up 设备级元名委托执行
+```
+
+### 9.2 工艺运行：look_up 间接派发与安全降级
+
+```mermaid
+sequenceDiagram
+    participant Node as ProcessNode/Unit
+    participant Reg as MethodRegistry
+    participant Any as std::any
+    participant Drv as 设备驱动
+
+    Node->>Reg: look_up<Sig>(meta 元名)
+    Reg->>Reg: 加锁 find(key)
+    alt 命中且签名一致
+        Reg->>Any: any_cast<function<Sig>>
+        Any-->>Reg: 具签名回调
+        Reg-->>Node: 非空 function
+        Node->>Drv: 调用回调读点/写点/语义操作
+        Drv-->>Node: 返回值/状态码
+    else key 缺失或签名不匹配
+        Any-->>Reg: bad_any_cast（内部吞掉）
+        Reg-->>Node: 空 function
+        Node->>Node: 判空并返回失败码（离线安全降级，不崩溃）
+    end
+```
+
+### 9.3 设备下线：前缀批量反注册
+
+```mermaid
+sequenceDiagram
+    participant Mgr as DeviceManager
+    participant Reg as MethodRegistry
+    Mgr->>Reg: 驱动 Close 后 unregist_prefix("plc.")
+    Reg->>Reg: 加锁遍历，erase 所有同前缀表项
+    Reg-->>Mgr: 删除条目数
+    Note over Mgr,Reg: 此后 look_up 该域元名统一返回空，工艺进入 stub/报错分支
+```
