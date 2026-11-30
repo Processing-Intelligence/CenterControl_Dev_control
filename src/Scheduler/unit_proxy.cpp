@@ -1,5 +1,6 @@
 #include "Scheduler/unit_proxy.h"
 #include "Process/process_node.h"
+#include "cc_log.h"
 #include <iostream>
 
 namespace wolif {
@@ -8,12 +9,12 @@ namespace scheduler {
 process::NodeResult UnitProxy::run(int32_t /*param*/) {
     if (!unit_) return process::NodeResult::Fail(-1, "no unit");
     cached_state_.store(process::UnitState::RUNNING);
-    std::cout << "[UnitProxy] " << name() << " RUNNING" << std::endl;
+    CC::Log::Info("[UnitProxy] {} RUNNING", name());
     auto result = unit_->Run();
     cached_state_.store(result.success ? process::UnitState::SUCCESS
                                        : process::UnitState::FAILED);
-    std::cout << "[UnitProxy] " << name()
-              << (result.success ? " SUCCESS" : " FAILED") << std::endl;
+    CC::Log::Info("[UnitProxy] {}{}", name(),
+                  result.success ? " SUCCESS" : " FAILED");
     return result;
 }
 

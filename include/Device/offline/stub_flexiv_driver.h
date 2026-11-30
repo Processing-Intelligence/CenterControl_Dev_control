@@ -20,6 +20,7 @@
 #include <string>
 #include <tuple>
 #include <vector>
+#include <sstream>
 
 #include "Device/device_strategy.h"
 #include "Device/device_meta_ext.h"
@@ -32,7 +33,15 @@ namespace device {
 
 class StubFlexivDriver : public IDeviceExt, public IMethodProvider {
 public:
-    StubFlexivDriver() { AddStrategy(std::make_shared<SemanticStrategy>()); }
+    StubFlexivDriver() {
+        AddStrategy(std::make_shared<SemanticStrategy>());
+        // 与在线驱动一致：订阅 UI 操作请求，回发 flexiv.resp（离线仿真）。
+        sub_flexiv_req_ = wolif::event::EventBus::instance().subscribe<wolif::event::FlexivRequestEvent>(
+            wolif::event::FlexivRequestEvent::kTopic,
+            [this](const wolif::event::FlexivRequestEvent& e) { HandleFlexivRequest(e); });
+    }
+
+    void HandleFlexivRequest(const wolif::event::FlexivRequestEvent& req);
 
     bool Open() override {
         wolif::event::DeviceOnlineEvent ev;
@@ -63,9 +72,14 @@ public:
             }},
             {meta::kFlexivGetGrindTerm, [](meta::MethodRegistry& reg) {
                 reg.regist(meta::kFlexivGetGrindTerm,
-                    std::function<uint8_t(std::vector<double>, double, std::atomic<int>&)>(
-                        [](std::vector<double> pz, double gtc, std::atomic<int>& ss) {
-                            (void)pz; (void)gtc; (void)ss;
+                    std::function<uint8_t(const std::vector<std::vector<double>>&,
+                                          double, int32_t, std::vector<double>,
+                                          int, std::atomic<int>&)>(
+                        [](const std::vector<std::vector<double>>& ref_pos, double gtc,
+                           int32_t type, std::vector<double> offset, int posn,
+                           std::atomic<int>& ss) {
+                            (void)ref_pos; (void)gtc; (void)type;
+                            (void)offset; (void)posn; (void)ss;
                             return 4;                           // ??????????????????
                         }));
             }},
@@ -110,10 +124,88 @@ public:
                 reg.regist(meta::kFlexivTest, std::function<int()>(
                     [] { return 0; }));
             }},
+            {meta::kFlexivMove, [](meta::MethodRegistry& reg) {
+                // 走点位 stub：模拟成功
+                reg.regist(meta::kFlexivMove,
+                    std::function<int(const std::vector<double>&, const std::vector<double>&)>(
+                        [](const std::vector<double>& p1, const std::vector<double>& p2) {
+                            (void)p1; (void)p2;
+                            return 0;
+                        }));
+            }},
+            {meta::kFlexivReadPos, [](meta::MethodRegistry& reg) {
+                // 读点位 stub：模拟末端位置（mm）
+                reg.regist(meta::kFlexivReadPos,
+                    std::function<std::vector<double>()>(
+                        [] { return std::vector<double>{12.345, 0.0, 6.789}; }));
+            }},
+            {meta::kFlexivCheck, [](meta::MethodRegistry& reg) {
+                // 连接检查 stub：模拟已连接
+                reg.regist(meta::kFlexivCheck, std::function<int()>(
+                    [] { return 0; }));
+            }},
         };
         return ret;
     }
+
+private:
+    wolif::event::SubscriptionHandle sub_flexiv_req_;  ///< flexiv.req 订阅句柄
 };
+
+// ── flexiv.req 请求分发（离线仿真：走 stub 注册方法，模拟成功）──
+inline void StubFlexivDriver::HandleFlexivRequest(const wolif::event::FlexivRequestEvent& req)
+{
+    auto& bus = wolif::event::EventBus::instance();
+    auto& reg = wolif::meta::MethodRegistry::instance();
+
+    wolif::event::FlexivResponseEvent resp;
+    resp.action = req.action;
+
+    if (req.action == "open") {
+        auto fn = reg.look_up<int(std::string, int)>(meta::kFlexivOpen);
+        if (!fn) { resp.message = "flexiv.open.connection 未注册"; bus.publish(wolif::event::topic::kFlexivResp, resp); return; }
+        const int rc = fn(req.ip, req.port);
+        resp.rc = rc; resp.ok = (rc == 0);
+        resp.message = rc == 0 ? "连接成功 " + req.ip + ":" + std::to_string(req.port)
+                               : "连接失败 rc=" + std::to_string(rc);
+    } else if (req.action == "close") {
+        auto fn = reg.look_up<void()>(meta::kFlexivClose);
+        if (!fn) { resp.message = "flexiv.close.connection 未注册"; bus.publish(wolif::event::topic::kFlexivResp, resp); return; }
+        fn();
+        resp.ok = true;
+        resp.message = "已关闭 Modbus 连接";
+    } else if (req.action == "move") {
+        auto fn = reg.look_up<int(const std::vector<double>&, const std::vector<double>&)>(meta::kFlexivMove);
+        if (!fn) { resp.message = "flexiv.move.robot 未注册"; bus.publish(wolif::event::topic::kFlexivResp, resp); return; }
+        const int rc = fn(req.p1, req.p2);
+        resp.rc = rc; resp.ok = (rc == 0);
+        resp.message = resp.ok ? "已下发目标点位（寄存器 144）" : "下发失败 rc=" + std::to_string(rc);
+    } else if (req.action == "read") {
+        auto fn = reg.look_up<std::vector<double>()>(meta::kFlexivReadPos);
+        if (!fn) { resp.message = "flexiv.read.position 未注册"; bus.publish(wolif::event::topic::kFlexivResp, resp); return; }
+        auto pos = fn();
+        if (pos.size() < 3) {
+            resp.message = "读点位失败（未连接或读取失败）";
+        } else {
+            resp.ok = true;
+            resp.pos = std::move(pos);
+            std::ostringstream os;
+            os << "当前末端位置 x=" << resp.pos[0] << " mm  y=" << resp.pos[1]
+               << " mm  z=" << resp.pos[2] << " mm";
+            resp.message = os.str();
+        }
+    } else if (req.action == "check") {
+        auto fn = reg.look_up<int()>(meta::kFlexivCheck);
+        if (!fn) { resp.message = "flexiv.check.connection 未注册"; bus.publish(wolif::event::topic::kFlexivResp, resp); return; }
+        const int rc = fn();
+        resp.rc = rc; resp.ok = (rc == 0);
+        resp.message = rc == 0 ? "连接正常" : "未连接 rc=" + std::to_string(rc);
+    } else {
+        resp.message = "未知操作: " + req.action;
+    }
+
+    bus.publish(wolif::event::topic::kFlexivResp, resp);
+}
 
 }  // namespace device
 }  // namespace wolif

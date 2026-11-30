@@ -5,6 +5,7 @@
  */
 
 # include "process_node.h"
+#include "cc_log.h"
 using wolif::process::ProcessNode;
 using wolif::process::NodeResult;
 using wolif::process::NodeState;
@@ -60,18 +61,18 @@ int wolif::process::SpinNode::execute()
     int spin_count = 0;
     do{
         if (++spin_count >= kMaxSpin) {
-            std::cout << "[DEBUG] " << __FILE__ << ":" << __LINE__ << " | spin_count=" << spin_count << " reached max" << std::endl;
+            CC::Log::Warn("[DEBUG] {}:{} | spin_count={} reached max", __FILE__, __LINE__, spin_count);
             return -1;
         }
         for(const auto& execute_node : execute_nodes_){
             ret = execute_node->do_execute();
-            std::cout << "[DEBUG] " << __FILE__ << ":" << __LINE__ << " | execute ret=" << ret << std::endl;
+            CC::Log::Debug("[DEBUG] {}:{} | execute ret={}", __FILE__, __LINE__, ret);
             if(ret != 0) return ret;
         }
 
         for(const auto& condition_node : condition_nodes_){
             ret = condition_node->do_execute();
-            std::cout << "[DEBUG] " << __FILE__ << ":" << __LINE__ << " | condition ret=" << ret << std::endl;
+            CC::Log::Debug("[DEBUG] {}:{} | condition ret={}", __FILE__, __LINE__, ret);
             if (ret != 0) { flag = false; break; }
         }
         if(!flag) break;

@@ -3,6 +3,7 @@
  * @brief Console-only application implementation.
  */
 #include "Application/console_application.h"
+#include "cc_log.h"
 
 #include <iostream>
 #include <thread>
@@ -32,11 +33,14 @@ void ConsoleApplication::parse(int argc, char* argv[]) {
     }
 
     if (tasks_.empty()) {
-        std::cout << "[console] no tasks specified, will wait for commands..." << std::endl;
+        CC::Log::Info("[console] no tasks specified, will wait for commands...");
     } else {
-        std::cout << "[console] parsed " << tasks_.size() << " tasks: ";
-        for (const auto& t : tasks_) std::cout << t << " ";
-        std::cout << std::endl;
+        std::string joined;
+        for (const auto& t : tasks_) {
+            if (!joined.empty()) joined += " ";
+            joined += t;
+        }
+        CC::Log::Info("[console] parsed {} tasks: {}", tasks_.size(), joined);
     }
 }
 
@@ -50,13 +54,13 @@ static void printHelp() {
 void ConsoleApplication::run() {
     // Submit any tasks from the command line first.
     if (!tasks_.empty()) {
-        std::cout << "[console] running " << tasks_.size() << " tasks..." << std::endl;
+        CC::Log::Info("[console] running {} tasks...", tasks_.size());
         for (const auto& task : tasks_) {
             auto cmd = std::make_shared<scheduler::SingleUnitCommand>();
             cmd->unit_name = task;
             cmd->data = 1;
             if (scheduler_) scheduler_->submit(cmd);
-            std::cout << "[console] submitted: " << task << std::endl;
+            CC::Log::Info("[console] submitted: {}", task);
             std::this_thread::sleep_for(std::chrono::milliseconds(200));
         }
     }
@@ -72,26 +76,26 @@ void ConsoleApplication::run() {
         std::string cmd = (b == std::string::npos) ? "" : line.substr(b, e - b + 1);
 
         if (cmd == "quit" || cmd == "exit") {
-            std::cout << "[console] bye" << std::endl;
+            CC::Log::Info("[console] bye");
             stop();
             break;
         } else if (cmd == "reload_config") {
             std::string err;
             if (reloadConfig(err)) {
-                std::cout << "[console] reload_config OK" << std::endl;
+                CC::Log::Info("[console] reload_config OK");
             } else {
-                std::cout << "[console] reload_config FAILED: " << err << std::endl;
+                CC::Log::Error("[console] reload_config FAILED: {}", err);
             }
         } else if (cmd == "help" || cmd == "?") {
             printHelp();
         } else if (!cmd.empty()) {
-            std::cout << "[console] unknown command: " << cmd << std::endl;
+            CC::Log::Warn("[console] unknown command: {}", cmd);
             printHelp();
         }
         std::cout << "> " << std::flush;
     }
 
-    std::cout << "[console] stopped" << std::endl;
+    CC::Log::Info("[console] stopped");
 }
 
 } // namespace app

@@ -4,6 +4,7 @@
  */
 
 #include "process_unit.h"
+#include "cc_log.h"
 #include <iostream>
 #include "Error/error_manager.h"
 #include "process_node.h"
@@ -43,7 +44,7 @@ NodeResult ProcessUnit::Run() {
     // Check device dependencies before starting.
     for (const auto& method : getDeps()) {
         bool avail = wolif::scheduler::DeviceLoader::instance().isAvailable(method);
-        std::cout << "[ProcessUnit] deps check: " << method << " = " << (avail ? "OK" : "FAIL") << std::endl;
+        CC::Log::Info("[ProcessUnit] deps check: {} = {}", method, avail ? "OK" : "FAIL");
         if (!avail) {
             state_ = UnitState::FAILED;
             publishState(-1);
@@ -71,9 +72,9 @@ NodeResult ProcessUnit::Run() {
             }
         });
 
-    std::cout << "[ProcessUnit] " << name_ << " has " << nodes_.size() << " nodes" << std::endl;
+    CC::Log::Info("[ProcessUnit] {} has {} nodes", name_, nodes_.size());
     for (size_t i = 0; i < nodes_.size(); ++i) {
-        std::cout << "[ProcessUnit] node " << i << " executing..." << std::endl;
+        CC::Log::Debug("[ProcessUnit] node {} executing...", i);
         // Cooperative cancel: check before each node. The currently running
         // node always finishes; we stop before starting the next one.
         if (abort_.load()) {

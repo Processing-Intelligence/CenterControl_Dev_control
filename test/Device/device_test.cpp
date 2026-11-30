@@ -123,7 +123,10 @@ TEST(DeviceManagerTest, LastFailedRecordsFailingDevice) {
     EXPECT_EQ(mgr.LastFailed(), bad);
     EXPECT_EQ(good->open_calls(), 1);
     EXPECT_EQ(bad->open_calls(), 1);
-    EXPECT_EQ(bad->reg_count(), 0);   // Open failed -> registration skipped
+    // DeviceManager registers methods regardless of Open() result so the
+    // method tree / UI stays available while a device is offline.
+    EXPECT_EQ(good->reg_count(), 1);
+    EXPECT_EQ(bad->reg_count(), 1);
     mgr.Shutdown();
 }
 

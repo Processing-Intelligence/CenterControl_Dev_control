@@ -17,7 +17,10 @@ target_sources(scheduler_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Scheduler/device_loader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_node.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_unit.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Error/error_manager.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp)
 add_test(NAME scheduler_test COMMAND scheduler_test)
 
 add_executable(device_loader_test device_loader_test.cpp)
@@ -32,5 +35,7 @@ target_include_directories(device_loader_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../thirdparty/include)
 target_sources(device_loader_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Scheduler/device_loader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp)
 add_test(NAME device_loader_test COMMAND device_loader_test)

@@ -9,6 +9,7 @@
 #include "Method/meta.h"
 #include "process_unit_factory.h"
 #include "process_node.h"
+#include "cc_log.h"
 #include <cmath>
 #include <unistd.h>
 
@@ -46,18 +47,18 @@ public:
     
     int pre_execute() override {
         const auto& d = unit_->deps();
-        std::cout << "[DEBUG] GetPosNode::pre_execute: data_=" << (int)d.data_ << std::endl;
+        CC::Log::Debug("[DEBUG] GetPosNode::pre_execute: data_={}", (int)d.data_);
         if(unit_ == nullptr || d.data_ == -1) {
-            std::cout << "[DEBUG] GetPosNode::pre_execute: FAILED" << std::endl;
+            CC::Log::Warn("[DEBUG] GetPosNode::pre_execute: FAILED");
             return -1;
         }
         return 0;
     }
     int post_execute() override {
         const auto& d = unit_->deps();
-        std::cout << "[DEBUG] GetPosNode::post_execute: pos_=" << (int)d.pos_ << std::endl;
+        CC::Log::Debug("[DEBUG] GetPosNode::post_execute: pos_={}", (int)d.pos_);
         if(d.pos_ == 0) {
-            std::cout << "[DEBUG] GetPosNode::post_execute: FAILED (pos_==0)" << std::endl;
+            CC::Log::Warn("[DEBUG] GetPosNode::post_execute: FAILED (pos_==0)");
             return -1;
         }
         return 0;
@@ -66,11 +67,11 @@ public:
 private:
     int execute() override {
         auto& d = unit_->deps();
-        std::cout << "[DEBUG] GetPosNode::execute: plc_read_tool_pos_state_ is "
-                  << (d.plc_read_tool_pos_state_ ? "bound" : "empty") << std::endl;
+        CC::Log::Debug("[DEBUG] GetPosNode::execute: plc_read_tool_pos_state_ is {}",
+                  d.plc_read_tool_pos_state_ ? "bound" : "empty");
         if(d.plc_read_tool_pos_state_) {
             d.pos_ = d.plc_read_tool_pos_state_();
-            std::cout << "[DEBUG] GetPosNode::execute: read pos_=" << (int)d.pos_ << std::endl;
+            CC::Log::Debug("[DEBUG] GetPosNode::execute: read pos_={}", (int)d.pos_);
         }
         return 0;
     }
@@ -98,13 +99,13 @@ private:
         usleep(d.settle_ms_ * 1000);
         if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(6);
         usleep(d.settle_ms_ * 1000);
-        std::cout << "[DEBUG] ToolChangeNode: waiting for tool_pos_state == 1" << std::endl;
+        CC::Log::Debug("[DEBUG] ToolChangeNode: waiting for tool_pos_state == 1");
         if(d.plc_read_tool_pos_state_) {
             uint8_t val = d.plc_read_tool_pos_state_();
-            std::cout << "[DEBUG] ToolChangeNode: read tool_pos_state = " << (int)val << std::endl;
+            CC::Log::Debug("[DEBUG] ToolChangeNode: read tool_pos_state = {}", (int)val);
         }
         if(d.plc_read_tool_pos_state_ && !unit_->waitFor(d.plc_read_tool_pos_state_, 1, d.timeout_ms_)) {
-            std::cout << "[DEBUG] ToolChangeNode: waitFor FAILED" << std::endl;
+            CC::Log::Warn("[DEBUG] ToolChangeNode: waitFor FAILED");
             return -1;
         }
         return 0;

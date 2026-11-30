@@ -4,6 +4,7 @@
  */
 
 #include "Recipe/RecipeManager.h"
+#include "cc_log.h"
 #include "Event/events.h"
 #include "Event/event_bus.h"
 #include <algorithm>
@@ -13,6 +14,13 @@
 #include <iostream>
 
 using wolif::meta::MethodRegistry;
+
+// 构造即挂语义注册策略：DeviceManager::InitAll 先 RegisterMethods() 再 Open()，
+// 只有在这里挂上，kMaterial* 方法（精定位单元 look_up 的物料接口）才会被注册。
+wolif::recipe::RecipeManager::RecipeManager()
+{
+    AddStrategy(std::make_shared<wolif::device::SemanticStrategy>());
+}
 
 wolif::recipe::RecipeManager::~RecipeManager()
 {
@@ -28,15 +36,15 @@ bool wolif::recipe::RecipeManager::Open()
         wolif::event::topic::kToolChange,
         [this](const wolif::event::ToolChangeEvent& ev) {
             if (!ev.success) {
-                std::cerr << "[RecipeManager] Tool change failed, no commit" << std::endl;
+                CC::Log::Error("[RecipeManager] Tool change failed, no commit");
                 return;
             }
-            std::cout << "[RecipeManager] Received tool change event: tool_pos=" << (int)ev.tool_pos << std::endl;
+            CC::Log::Info("[RecipeManager] Received tool change event: tool_pos={}", (int)ev.tool_pos);
 
             // Begin transaction
             Transaction* tx = Begin();
             if (!tx) {
-                std::cerr << "[RecipeManager] Failed to begin transaction" << std::endl;
+                CC::Log::Error("[RecipeManager] Failed to begin transaction");
                 return;
             }
 
@@ -46,18 +54,18 @@ bool wolif::recipe::RecipeManager::Open()
 
                 // Commit
                 if (Commit(tx)) {
-                    std::cout << "[RecipeManager] Tool change committed successfully" << std::endl;
+                    CC::Log::Info("[RecipeManager] Tool change committed successfully");
                 } else {
-                    std::cerr << "[RecipeManager] Commit failed, rolling back" << std::endl;
+                    CC::Log::Error("[RecipeManager] Commit failed, rolling back");
                     Rollback(tx);
                 }
             } catch (...) {
-                std::cerr << "[RecipeManager] Exception during tool change, rolling back" << std::endl;
+                CC::Log::Error("[RecipeManager] Exception during tool change, rolling back");
                 Rollback(tx);
             }
         });
 
-    std::cout << "[RecipeManager] Subscribed to tool change events" << std::endl;
+    CC::Log::Info("[RecipeManager] Subscribed to tool change events");
     return ok;
 }
 
@@ -219,10 +227,10 @@ wolif::recipe::State &wolif::recipe::RecipeManager::Edit(wolif::recipe::Transact
 int wolif::recipe::RecipeManager::Load(const std::string &file)
 {
     std::ifstream f(file);
-    if (!f.is_open()) { std::cerr << "[Material] open failure: " << file << "\n"; return -1; }
+    if (!f.is_open()) { CC::Log::Error("[Material] open failure: {}", file); return -1; }
     try { f >> data_; }
     catch (const nlohmann::json::parse_error& e) {
-        std::cerr << "[Material] json parse: " << e.what() << "\n"; return -2;
+        CC::Log::Error("[Material] json parse: {}", e.what()); return -2;
     }
     auto s = std::make_shared<State>();
     s->racks_[ToolType::Grind] = { "grind", 30, data_["Tool"]["grind"].get<std::vector<int>>() };
@@ -252,7 +260,7 @@ int wolif::recipe::RecipeManager::Save() const
 int wolif::recipe::RecipeManager::Save(const wolif::recipe::Snapshot& s) const
 {
     if (filename_.empty()) return 0;              // ??? Load ?????????????????????
-    if (!s) { std::cerr << "[Material] save: null snapshot\n"; return -2; }
+    if (!s) { CC::Log::Error("[Material] save: null snapshot"); return -2; }
     // ?????????data_ ??? const ?????????????????? const???????????????????????????????????? 193/194??????
     // ???????????? json ????????????????????? slots ??????????????????????????? key/?????????????????????
     nlohmann::ordered_json data = data_;
@@ -261,11 +269,11 @@ int wolif::recipe::RecipeManager::Save(const wolif::recipe::Snapshot& s) const
     std::string tmp = filename_ + ".tmp";
     {
         std::ofstream o(tmp);
-        if (!o.is_open()) { std::cerr << "[Material] save failure\n"; return -1; }
+        if (!o.is_open()) { CC::Log::Error("[Material] save failure"); return -1; }
         o << data.dump(2);
     }
     if (std::rename(tmp.c_str(), filename_.c_str()) != 0)   // ???????????????????????????
-    { std::cerr << "[Material] rename failure\n"; return -3; }
+    { CC::Log::Error("[Material] rename failure"); return -3; }
     return 0;
 }
 

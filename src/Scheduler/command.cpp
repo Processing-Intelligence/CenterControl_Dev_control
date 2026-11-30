@@ -2,13 +2,14 @@
 #include "Scheduler/scheduler_context.h"
 #include "Scheduler/unit_registry.h"
 #include "Process/process_node.h"
+#include "cc_log.h"
 #include <iostream>
 
 namespace wolif {
 namespace scheduler {
 
 void RunProcessCommand::execute(SchedulerContext& ctx) {
-    std::cout << "[RunProcessCommand] running " << process_list.size() << " units in order" << std::endl;
+    CC::Log::Info("[RunProcessCommand] running {} units in order", process_list.size());
 
     // Map unit ids to names (1=precision, 2=coarse, 3=rotate, 4=grind, 5=cut, 6=tool_change, 7=tool_inspection)
     const std::map<int, std::string> id_to_name = {
@@ -40,38 +41,37 @@ void RunProcessCommand::execute(SchedulerContext& ctx) {
     for (int id : process_list) {
         // Check if we got aborted before starting next unit
         if (aborted.load()) {
-            std::cout << "[RunProcessCommand] aborted by estop, stopping loop" << std::endl;
+            CC::Log::Warn("[RunProcessCommand] aborted by estop, stopping loop");
             break;
         }
 
         // Wait while paused (cooperative: between units)
         while (paused.load() && !aborted.load()) {
-            std::cout << "[RunProcessCommand] paused, waiting..." << std::endl;
+            CC::Log::Debug("[RunProcessCommand] paused, waiting...");
             std::this_thread::sleep_for(std::chrono::milliseconds(200));
         }
 
         auto it = id_to_name.find(id);
         if (it == id_to_name.end()) {
-            std::cerr << "[RunProcessCommand] unknown unit id: " << id << std::endl;
+            CC::Log::Error("[RunProcessCommand] unknown unit id: {}", id);
             continue;
         }
         const std::string& unit_name = it->second;
         auto* unit = ctx.units().find(unit_name);
         if (!unit) {
-            std::cerr << "[RunProcessCommand] unit not found: " << unit_name << std::endl;
+            CC::Log::Error("[RunProcessCommand] unit not found: {}", unit_name);
             continue;
         }
         ctx.setCurrentUnit(unit_name);
-        std::cout << "[RunProcessCommand] start: " << unit_name << std::endl;
+        CC::Log::Info("[RunProcessCommand] start: {}", unit_name);
         auto result = unit->Run();
         ctx.setCurrentUnit("");
-        std::cout << "[RunProcessCommand] done: " << unit_name
-                  << (result.success ? " OK" : " FAIL") << std::endl;
+        CC::Log::Info("[RunProcessCommand] done: {}{}", unit_name,
+                      result.success ? " OK" : " FAIL");
         
         // On failure: stop all remaining units and notify UI to reset
         if (!result.success) {
-            std::cerr << "[RunProcessCommand] unit failed: " << unit_name 
-                      << ", stopping all remaining tasks" << std::endl;
+            CC::Log::Error("[RunProcessCommand] unit failed: {}, stopping all remaining tasks", unit_name);
             // Publish estop event to trigger UI reset and scheduler stop
             wolif::event::EstopEvent ev;
             ev.active = true;
@@ -83,30 +83,30 @@ void RunProcessCommand::execute(SchedulerContext& ctx) {
         std::this_thread::sleep_for(std::chrono::milliseconds(800));
     }
 
-    std::cout << "[RunProcessCommand] all units finished" << std::endl;
+    CC::Log::Info("[RunProcessCommand] all units finished");
 }
 
 void SingleUnitCommand::execute(SchedulerContext& ctx) {
     auto* unit = ctx.units().find(unit_name);
     if (!unit) {
-        std::cerr << "[SingleUnitCommand] unknown unit: " << unit_name << std::endl;
+        CC::Log::Error("[SingleUnitCommand] unknown unit: {}", unit_name);
         return;
     }
     ctx.setCurrentUnit(unit_name);
-    std::cout << "[SingleUnitCommand] start: " << unit_name << std::endl;
+    CC::Log::Info("[SingleUnitCommand] start: {}", unit_name);
     auto result = unit->Run();
     ctx.setCurrentUnit("");
-    std::cout << "[SingleUnitCommand] done: " << unit_name
-              << (result.success ? " OK" : " FAIL") << std::endl;
+    CC::Log::Info("[SingleUnitCommand] done: {}{}", unit_name,
+                  result.success ? " OK" : " FAIL");
     
     // On failure: clear all pending tasks and stop scheduling
     if (!result.success) {
-        std::cerr << "[SingleUnitCommand] unit failed, clearing pending tasks and stopping" << std::endl;
+        CC::Log::Error("[SingleUnitCommand] unit failed, clearing pending tasks and stopping");
         // Publish estop event to trigger scheduler stop and UI reset
         wolif::event::EstopEvent ev;
         ev.active = true;
         wolif::event::EventBus::instance().publish(wolif::event::topic::kEstop, ev);
-        std::cerr << "[SingleUnitCommand] published estop event due to unit failure" << std::endl;
+        CC::Log::Error("[SingleUnitCommand] published estop event due to unit failure");
     }
 }
 
@@ -118,7 +118,7 @@ void EstopCommand::execute(SchedulerContext& ctx) {
         }
     }
     ctx.setCurrentUnit("");
-    std::cout << "[EstopCommand] source=" << source << std::endl;
+    CC::Log::Info("[EstopCommand] source={}", source);
 }
 
 void StopCommand::execute(SchedulerContext& ctx) {

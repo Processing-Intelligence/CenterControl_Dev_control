@@ -142,6 +142,9 @@ inline constexpr char kFlexivClose[]            = "flexiv.close.connection";
 inline constexpr char kFlexivGetGrindTerm[]     = "flexiv.get.grind_term";
 inline constexpr char kFlexivGetCutTerm[]       = "flexiv.get.cut_term";
 inline constexpr char kFlexivTest[]             = "flexiv.test.connection";
+inline constexpr char kFlexivMove[]              = "flexiv.move.robot";
+inline constexpr char kFlexivReadPos[]           = "flexiv.read.position";
+inline constexpr char kFlexivCheck[]             = "flexiv.check.connection";
 
 // ==================== ????????????Aubo / Rotary??????????????? ====================
 inline constexpr char kAuboMove[]               = "aubo.move.robot";
@@ -159,10 +162,26 @@ inline constexpr char kToolReplenish[]          = "tool.write.replenish";
 inline constexpr char kToolClear[]              = "tool.write.clear";
 inline constexpr char kToolSave[]               = "tool.write.save";
 
-// ==================== ????????????SRLink?????????/??????????????? ====================
+// ==================== SRLink 位置测量（单帧算法，get.*） ====================
 inline constexpr char kSrlGetLink[]             = "srlink.get.link";
 inline constexpr char kSrlGetLinkErrorCorrection[] = "srlink.get.link_error_correction";
 inline constexpr char kSrlGetLinkHigh[]         = "srlink.get.link_high";
+inline constexpr char kSrlGetSingle[]           = "srlink.get.single";   // 单条模式测量（自包含，与批处理互斥）
+//   签名与 get.link 一致：std::tuple<int,int>(std::string ip,double mapcoeff,double mapcoeffinit,
+//                                            std::vector<int>& data,std::vector<int>& usedata)
+inline constexpr char kSrlSwitchProgram[]       = "srlink.switch_program"; // 切换相机配方
+//   签名：std::tuple<int,int>(std::string ip,int programNo) → {返回码, 切换后当前配方号}
+inline constexpr char kSrlProbeProgram[]        = "srlink.probe_program";  // 自动探测单条可用配方
+//   签名：std::tuple<int,int>(std::string ip) → {返回码, 可用配方号(-1=未找到)}，探测后停在该配方
+
+// ==================== ????????????SRLink ??????????????????? ====================
+inline constexpr char kSrlOnlineOpen[]          = "srlink.online.open";           // int(std::string ip,int deviceId,int timeoutMs)
+inline constexpr char kSrlOnlineConfig[]        = "srlink.online.config";         // int(int deviceId)
+inline constexpr char kSrlOnlineStart[]         = "srlink.online.start";          // int(int triggerMode,int callbackRows,int scanLines,int deviceId)
+inline constexpr char kSrlOnlineStop[]          = "srlink.online.stop";           // int(int deviceId)
+inline constexpr char kSrlOnlineClose[]         = "srlink.online.close";          // void(int deviceId)
+inline constexpr char kSrlOnlineSetConsumer[]   = "srlink.online.set_consumer";   // void(std::function<void(const ScanFrame&)>)
+inline constexpr char kSrlOnlineStatus[]        = "srlink.online.status";         // bool(int deviceId)
 
 // ==================== ????????????Vision?????????/????????? ====================
 inline constexpr char kVisionGetImage[]         = "vision.read.image";

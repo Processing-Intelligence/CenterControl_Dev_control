@@ -75,7 +75,7 @@ bool PlcDriver::IdEqual(const std::string& a, const std::string& b) {
 }
 
 std::vector<MethodEntry>& PlcDriver::Methods() {
-    std::vector<MethodEntry> ret = {
+    static std::vector<MethodEntry> ret = {
         {meta::kPlcOpen, [this](meta::MethodRegistry& reg) {
             reg.regist(meta::kPlcOpen, std::function<bool(std::string, int, int)>(
                 [this](std::string ip, int r, int s) { return Open(ip, r, s); }));

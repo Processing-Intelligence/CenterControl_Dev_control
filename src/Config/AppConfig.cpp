@@ -4,6 +4,7 @@
  */
 
 #include "Config/AppConfig.h"
+#include "cc_log.h"
 
 #include <cstdio>
 #include <filesystem>
@@ -51,10 +52,12 @@ void from_json(const json& j, SrlinkConfig& v) {
 
 void to_json(json& j, const VisionConfig& v) {
     j = json{{"linescan_ip", v.linescan_ip},
-             {"image_processing", v.image_processing}};
+             {"image_processing", v.image_processing},
+             {"detection_model", v.detection_model}};
 }
 void from_json(const json& j, VisionConfig& v) {
     WOLIF_OPT(j, linescan_ip, v);
+    WOLIF_OPT(j, detection_model, v);
     if (j.contains("image_processing")) {
         v.image_processing =
             j["image_processing"].get<std::map<std::string, double>>();
@@ -156,12 +159,16 @@ void from_json(const json& j, CommonConfig& v) {
 void to_json(json& j, const TerminationConditionConfig& v) {
     j = json{{"top_line", v.top_line},
              {"bottom_line", v.bottom_line},
-             {"height", v.height}};
+             {"height", v.height},
+             {"position", v.position},
+             {"force", v.force}};
 }
 void from_json(const json& j, TerminationConditionConfig& v) {
     WOLIF_OPT(j, top_line, v);
     WOLIF_OPT(j, bottom_line, v);
     WOLIF_OPT(j, height, v);
+    WOLIF_OPT(j, position, v);
+    WOLIF_OPT(j, force, v);
 }
 
 void to_json(json& j, const RuntimeData& v) {
@@ -174,16 +181,12 @@ void from_json(const json& j, RuntimeData& v) {
             j["line_scan_coords"].get<std::map<std::string, std::vector<double>>>();
     }
     if (j.contains("grind_reference_trajectories")) {
+        // Segment point lists (每两个点一条线段，坐标 mm，与 release 版一致)
         v.grind_reference_trajectories =
             j["grind_reference_trajectories"].get<TrajectoryMap>();
     }
-    // Back-compat: legacy data.json had a bare "GrindReferenceTrajectory" map
-    // of string -> vector<double>. Fold it in.
-    if (j.contains("GrindReferenceTrajectory")) {
-        v.grind_reference_trajectories =
-            j["GrindReferenceTrajectory"]
-                .get<std::map<std::string, std::vector<double>>>();
-    }
+    // NOTE: legacy key "GrindReferenceTrajectory" (single vector<double> plane)
+    // is intentionally ignored — format was superseded by the segment-point model.
 }
 
 #undef WOLIF_OPT
@@ -205,15 +208,13 @@ std::string AppConfig::dataPath_()   const { return dir_ + "/data.json"; }
 int AppConfig::ReadJson(const std::string& file, json& out) {
     std::ifstream ifs(file);
     if (!ifs.is_open()) {
-        std::cerr << "[config] open failed: " << file << " (using defaults)"
-                  << std::endl;
+        CC::Log::Warn("[config] open failed: {} (using defaults)", file);
         return 1;  // not fatal: missing file
     }
     try {
         ifs >> out;
     } catch (const std::exception& e) {
-        std::cerr << "[config] parse error in " << file << ": " << e.what()
-                  << std::endl;
+        CC::Log::Error("[config] parse error in {}: {}", file, e.what());
         return -2;
     }
     return 0;
@@ -222,7 +223,7 @@ int AppConfig::ReadJson(const std::string& file, json& out) {
 int AppConfig::WriteJson(const std::string& file, const json& j) {
     std::ofstream ofs(file);
     if (!ofs.is_open()) {
-        std::cerr << "[config] cannot write " << file << std::endl;
+        CC::Log::Error("[config] cannot write {}", file);
         return -1;
     }
     ofs << j.dump(2);
@@ -255,7 +256,7 @@ int AppConfig::Load(const std::string& config_dir) {
             if (cfg.contains("TerminationCondition"))
                 snap_.termination = cfg["TerminationCondition"].get<TerminationConditionConfig>();
         } catch (const std::exception& e) {
-            std::cerr << "[config] config.json field error: " << e.what() << std::endl;
+            CC::Log::Error("[config] config.json field error: {}", e.what());
             rc = -3;
         }
     } else if (r < 0) {
@@ -272,7 +273,7 @@ int AppConfig::Load(const std::string& config_dir) {
                 snap_.grind.grind_offset = dat["GrindOffset"].get<double>();
             }
         } catch (const std::exception& e) {
-            std::cerr << "[config] data.json field error: " << e.what() << std::endl;
+            CC::Log::Error("[config] data.json field error: {}", e.what());
             if (rc == 0) rc = -3;
         }
     } else if (r < 0) {
@@ -288,8 +289,7 @@ int AppConfig::Load(const std::string& config_dir) {
     }
 
     ++version_;
-    std::cout << "[config] loaded from " << dir_ << " (v" << version_ << ")"
-              << std::endl;
+    CC::Log::Info("[config] loaded from {} (v{})", dir_, version_);
     return rc;
 }
 
@@ -355,14 +355,15 @@ AppSnapshot AppConfig::snapshot() const {
     return snap_;
 }
 
-std::vector<double> AppConfig::GetTrajectory(const std::string& key) const {
+std::vector<std::vector<double>> AppConfig::GetTrajectory(const std::string& key) const {
     std::shared_lock<std::shared_mutex> lk(mtx_);
     auto it = snap_.runtime.grind_reference_trajectories.find(key);
     if (it == snap_.runtime.grind_reference_trajectories.end()) return {};
     return it->second;
 }
 
-void AppConfig::PutTrajectory(const std::string& key, const std::vector<double>& points) {
+void AppConfig::PutTrajectory(const std::string& key,
+                              const std::vector<std::vector<double>>& points) {
     {
         std::unique_lock<std::shared_mutex> lk(mtx_);
         snap_.runtime.grind_reference_trajectories[key] = points;

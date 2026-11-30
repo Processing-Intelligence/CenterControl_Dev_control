@@ -22,13 +22,20 @@
 
 #include "flexiv.h"                 // ????????????OpenModbus / Get*TerminationSignal ...
 #include "Device/device_strategy.h"
+#include "Event/event_bus.h"
 
 namespace wolif {
 namespace device {
 
 class FlexivDriver : public IDeviceExt, public IMethodProvider {
 public:
-    FlexivDriver() { AddStrategy(std::make_shared<SemanticStrategy>()); }
+    FlexivDriver() {
+        AddStrategy(std::make_shared<SemanticStrategy>());
+        // 前后端松耦合：UI 发布 flexiv.req，驱动订阅执行后回发 flexiv.resp。
+        sub_flexiv_req_ = wolif::event::EventBus::instance().subscribe<wolif::event::FlexivRequestEvent>(
+            wolif::event::FlexivRequestEvent::kTopic,
+            [this](const wolif::event::FlexivRequestEvent& e) { HandleFlexivRequest(e); });
+    }
     ~FlexivDriver() override = default;
 
     void SetTarget(std::string ip, int port) { ip_ = std::move(ip); port_ = port; }
@@ -41,8 +48,12 @@ public:
     std::vector<MethodEntry>& Methods() override;
 
 private:
+    /// @brief 订阅 flexiv.req：UI 操作请求经事件总线到达，执行后回发 flexiv.resp。
+    void HandleFlexivRequest(const wolif::event::FlexivRequestEvent& req);
+
     std::string ip_;
     int port_ = 502;
+    wolif::event::SubscriptionHandle sub_flexiv_req_;  ///< flexiv.req 订阅句柄（析构自动退订）
 };
 
 }  // namespace device

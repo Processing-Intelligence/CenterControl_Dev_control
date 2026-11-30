@@ -66,9 +66,11 @@ public:
         std::lock_guard<std::mutex> lk(mtx_);
         bool all_ok = true;
         for (auto& d : devices_) {
-            if (d->Open()) {
-                d->RegisterMethods();
-            } else {
+            // Register methods regardless of Open() result, so the method tree
+            // and UI buttons (e.g. vision.capture) stay available even when a
+            // device is temporarily offline.
+            d->RegisterMethods();
+            if (!d->Open()) {
                 all_ok = false;
                 last_failed_ = d.get();
             }

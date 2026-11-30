@@ -30,7 +30,7 @@ class RecipeManager : public wolif::device::IDeviceExt,
                     public wolif::device::IMethodProvider,
                     public IVersionMaterial{
 public:
-    RecipeManager() = default;
+    RecipeManager();
     ~RecipeManager() override;
 
     bool Open() override;

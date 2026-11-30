@@ -2,6 +2,7 @@
 #include "Event/event_bus.h"
 #include "Event/events.h"
 #include "Error/error_manager.h"
+#include "cc_log.h"
 #include <iostream>
 #include <iostream>
 
@@ -18,7 +19,7 @@ Scheduler::Scheduler(std::unique_ptr<UnitRegistry> units,
         "estop.state",
         [this](const wolif::event::EstopEvent& e) {
             if (e.active) {
-                std::cout << "[Scheduler] estop received, clearing queue" << std::endl;
+                CC::Log::Info("[Scheduler] estop received, clearing queue");
                 {
                     std::lock_guard<std::mutex> lk(mtx_);
                     while (!queue_.empty()) queue_.pop();
@@ -31,7 +32,7 @@ Scheduler::Scheduler(std::unique_ptr<UnitRegistry> units,
     wolif::event::EventBus::instance().subscribe<wolif::event::PauseEvent>(
         "process.pause",
         [this](const wolif::event::PauseEvent& e) {
-            std::cout << "[Scheduler] pause event: " << (e.paused ? "PAUSED" : "RESUMED") << std::endl;
+            CC::Log::Info("[Scheduler] pause event: {}", e.paused ? "PAUSED" : "RESUMED");
             paused_.store(e.paused);
             cv_.notify_all();
         });
@@ -74,7 +75,7 @@ void Scheduler::workerLoop() {
         } catch (const std::exception& e) {
             std::string msg = std::string("command '") + cmd->type()
                             + "' error: " + e.what();
-            std::cerr << "[Scheduler] " << msg << std::endl;
+            CC::Log::Error("[Scheduler] {}", msg);
             wolif::error::ErrorManager::Instance().systemError(
                 "scheduler", msg, false);
         }

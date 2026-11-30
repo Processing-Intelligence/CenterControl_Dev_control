@@ -59,8 +59,8 @@ struct PlcConfig {
 };
 
 struct FlexivConfig {
-    std::string ip   = "192.168.2.100";  ///< Flexiv (非夕) robot RDK
-    int         port = 50021;
+    std::string ip   = "192.168.2.100";  ///< Flexiv (非夕) robot RDK / Modbus TCP server
+    int         port = 502;              ///< Modbus TCP port (旧 SDK 端口 50021 仅 RDK 使用)
 };
 
 struct SrlinkConfig {
@@ -73,6 +73,10 @@ struct VisionConfig {
     /// ImageProcessing thresholds (legacy "ImageProcessing" block) are free-form
     /// doubles; keep a bag so HMI can surface them without recompiling.
     std::map<std::string, double> image_processing;
+
+    /// 目标检测 ONNX 模型路径（运行期装载：启动时缺失不致命，服务会
+    /// 每 2s 重试装载，模型可随时放入而无需重启进程）。
+    std::string detection_model = "models/detection.onnx";
 };
 
 // ---------------------------------------------------------------------------
@@ -149,19 +153,26 @@ struct TerminationConditionConfig {
     std::vector<double> top_line;     ///< [x1,y1,z1,x2,y2,z2]
     std::vector<double> bottom_line;  ///< [x1,y1,z1,x2,y2,z2]
     double height = 0.0;
+
+    /// 非夕 (Flexiv) Modbus 终止条件（对应旧 config.json 的
+    /// TerminationCondition.Position / Force）:
+    double position = 0.01;   ///< 打磨位置终止阈值 (m)：与参考轨迹平面距离 < 该值判完成
+    double force    = 0.01;   ///< 切割力终止阈值 (N)：力幅值下降检测（DropDetector 百分比口径）
 };
 
 // ---------------------------------------------------------------------------
 // data.json: line-scan coordinate system + grind reference trajectories
 // ---------------------------------------------------------------------------
 
-using TrajectoryMap = std::map<std::string, std::vector<double>>;
+using TrajectoryMap = std::map<std::string, std::vector<std::vector<double>>>;
 
 struct RuntimeData {
     /// 线扫坐标系 (data.json top-level). Free-form bag, keyed by name.
     std::map<std::string, std::vector<double>> line_scan_coords;
 
     /// Persisted grind reference trajectories, keyed by station/program id.
+    /// 每个值是一组 3D 线段点集（每两个点一条线段，坐标 mm），
+    /// 与 release 版 GetGrindTerminationSignal(ref_pos, ...) 的输入格式一致。
     /// Replaces legacy InsertGrindReferenceTrajectory / DeleteGrindReferenceTrajectory.
     TrajectoryMap grind_reference_trajectories;
 };
@@ -274,11 +285,13 @@ public:
     AppSnapshot snapshot() const;
 
     // ---- Runtime-data mutation (data.json) ---------------------------------
-    /// Get a persisted grind reference trajectory; empty vector if absent.
-    std::vector<double> GetTrajectory(const std::string& key) const;
+    /// Get a persisted grind reference trajectory (segment point list,
+    /// every 2 points form one segment, mm); empty if absent.
+    std::vector<std::vector<double>> GetTrajectory(const std::string& key) const;
 
     /// Upsert a grind reference trajectory and persist data.json.
-    void PutTrajectory(const std::string& key, const std::vector<double>& points);
+    void PutTrajectory(const std::string& key,
+                       const std::vector<std::vector<double>>& points);
 
     /// Erase a grind reference trajectory and persist data.json.
     void EraseTrajectory(const std::string& key);

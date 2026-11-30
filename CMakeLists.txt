@@ -1,5 +1,9 @@
-﻿cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.16)
 project(Control)
+
+# C++17 (structured bindings, std::filesystem, fold expressions)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Offline simulation build switch (stub device drivers, no real hardware):
 #   cmake -S control -B build_offline -DWOLIF_OFFLINE=ON
@@ -20,11 +24,16 @@ if(NOT WOLIF_OFFLINE)
         src/PLC.cpp
         src/flexiv.cpp
         src/image_processing.cpp
-        src/CenterControl.cpp
         src/CenterControlInterface.cpp
         src/Configure.cpp
         src/ToolMagazine.cpp
         src/Device/camera_driver.cpp
+        src/Device/plc_driver.cpp
+        src/Device/flexiv_driver.cpp
+        src/Device/srlink_driver.cpp
+        src/Device/srlink_online.cpp
+        src/Device/srlink_measure.cpp
+        src/Device/device.cpp
     )
 else()
     set(DIR_THIRD_SRCS "")
@@ -56,7 +65,22 @@ list(APPEND DIR_SRCS
     src/Process/flip_workpiece_unit.cpp
     src/Process/finish_workpiece_unit.cpp
     src/Config/AppConfig.cpp
+    src/Logging/Logging.cpp
+    src/Logging/cc_log.cpp
+    src/vision/inference_engine.cpp
+    src/vision/detector.cpp
+    src/vision/detection_service.cpp
+    # 物料/版控：刀库配方管理 + 线扫轮廓版控（均与硬件解耦，离线/在线都编译）
+    src/Recipe/RecipeManager.cpp
+    src/Recipe/SessionGuard.cpp
+    src/Recipe/ProfileMaterial.cpp
 )
+
+# ============================================================
+# ONNX Runtime / OpenCV for vision inference (object detection)
+# ============================================================
+set(ONNXRUNTIME_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../thirdparty/onnxruntime)
+find_package(OpenCV REQUIRED)
 
 # Static library
 add_library(CenterControl STATIC ${DIR_SRCS} ${DIR_THIRD_SRCS})
@@ -65,6 +89,7 @@ add_library(CenterControl STATIC ${DIR_SRCS} ${DIR_THIRD_SRCS})
 target_include_directories(CenterControl
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/Recipe
         ../common
         ${CMAKE_CURRENT_SOURCE_DIR}/include/Device
         ${CMAKE_CURRENT_SOURCE_DIR}/include/Process
@@ -73,10 +98,17 @@ target_include_directories(CenterControl
         ../thirdparty/include/camera
         ../thirdparty/include/SRLink
         ../thirdparty/include/eigen-3.4.0
+        ${ONNXRUNTIME_ROOT}/include
+        ${OpenCV_INCLUDE_DIRS}
 )
 
 # Third-party dynamic libraries
-link_directories(../thirdparty/lib)
+# NOTE: must be an absolute path so consumers of the static lib (root `cc`
+# target) can also resolve the SDK .so files at link time.
+target_link_directories(CenterControl PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../thirdparty/lib
+    ${ONNXRUNTIME_ROOT}/lib
+)
 
 target_link_libraries(CenterControl
     PUBLIC
@@ -84,13 +116,16 @@ target_link_libraries(CenterControl
         pthread
         rt
         dl
+        onnxruntime
+        ${OpenCV_LIBS}
 )
+
+# Set rpath so the binary finds libonnxruntime.so at runtime
+set_target_properties(CenterControl PROPERTIES
+    BUILD_RPATH   "${ONNXRUNTIME_ROOT}/lib"
+    INSTALL_RPATH "${ONNXRUNTIME_ROOT}/lib")
 
 # Hardware device libraries (only when online)
 if(NOT WOLIF_OFFLINE)
     target_link_libraries(CenterControl PUBLIC MvCameraControl SR7Link snap7 modbus)
 endif()
-
-# Main executable (test bench or standalone)
-# Demo executable: Flexiv + stub others
-

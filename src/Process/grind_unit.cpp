@@ -9,6 +9,9 @@
 #include "grind_unit.h"
 #include "Scheduler/device_loader.h"
 #include "process_node.h"
+#include "cc_log.h"
+#include "Event/event_bus.h"
+#include "Event/events.h"
 #include <cmath>
 #include <unistd.h>
 
@@ -102,14 +105,21 @@ public:
     int post_execute() override{
         const auto& d = unit_->deps_;
         if(!d.plc_read_work_state_) return 0;
+        // P0：统一发 FlexivTrig=2（停止/结束）
+        // 原因：sig_ret_=4 是 GetGrindTerminationSignal 的异常返回值
+        // （超时/卡死/重连失败），直接写 FlexivTrig=4 等于"再次启动打磨"，
+        // 会导致过磨事故。正常完成也是 2，异常也必须发 2。
+        if (sig_ret_ != 2) {
+            CC::Log::Error("Grind abnormal termination sig={}, force FlexivTrig=2 (stop)", sig_ret_);
+        }
         if(d.plc_read_work_state_()){
             if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(0);
             if(d.sleep_) d.sleep_(500);
-            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(sig_ret_);
+            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(2);
         }else {
             if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(0);
             if(d.sleep_) d.sleep_(500);
-            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(sig_ret_);
+            if(d.plc_set_flexiv_trig_) d.plc_set_flexiv_trig_(2);
         }
         return 0;
     }
@@ -117,9 +127,46 @@ public:
 private:
     int execute() override{
         const auto& d = unit_->deps_;
-        if(d.flexiv_get_grind_term_) 
-            sig_ret_ = d.flexiv_get_grind_term_();
-        if(d.plc_close_)d.plc_close_();
+        // 每次 run 重置 stop_state（默认 0=运行中；estop 置 3 立即打断 Modbus 轮询）
+        unit_->flexiv_stop_.store(0);
+        auto estopHandle = wolif::event::EventBus::instance().subscribe<wolif::event::EstopEvent>(
+            wolif::event::topic::kEstop, [this](const wolif::event::EstopEvent& ev){
+                if (ev.active) unit_->flexiv_stop_.store(3);
+            });
+
+        // 非夕 Modbus 接入：打开连接（幂等）→ 读打磨终止信号 → 关闭连接，
+        // 对应旧 CenterControl::GrindUnit 的 OpenModbus/GetGrindTerminationSignal/CloseModbus。
+        // release 版 GetGrindTerminationSignal 内部会先向机器人下发目标点位
+        // （modbus_write 寄存器 144 起 12 个 = P1(x,y,z)+P2(x,y,z)）再轮询判量。
+        if (d.flexiv_open_) {
+            if (d.flexiv_open_(d.flexiv_ip_, d.flexiv_port_) != 0) {
+                CC::Log::Error("Grind: Flexiv Modbus open failed ({}:{}), set error=4",
+                               d.flexiv_ip_, d.flexiv_port_);
+                if (d.plc_set_error_) d.plc_set_error_(4);
+                sig_ret_ = 3;
+            } else {
+                if (d.grind_ref_pos_.size() < 2 || (d.grind_ref_pos_.size() % 2) != 0) {
+                    // 参考轨迹线段集缺失或格式错（需至少 2 个点且成对出现），
+                    // 无法计算理论打磨量，按终止失败处理（release 版同样返回 3）。
+                    CC::Log::Error("Grind: grind reference segments missing/invalid (program {}, {} pts), termination failed",
+                                   d.program_data_, d.grind_ref_pos_.size());
+                    sig_ret_ = 3;
+                } else if (d.flexiv_get_grind_term_) {
+                    sig_ret_ = d.flexiv_get_grind_term_(d.grind_ref_pos_,
+                                                        d.termination_position_,
+                                                        d.grind_type_,
+                                                        d.grind_offset_,
+                                                        d.grind_posn_,
+                                                        unit_->flexivStop());
+                } else {
+                    sig_ret_ = 3;
+                }
+            }
+        } else {
+            sig_ret_ = 3;
+        }
+        if (d.flexiv_close_) d.flexiv_close_();
+        if (d.plc_close_)d.plc_close_();
         return 0;
     }
     GrindUnit* unit_;
@@ -189,9 +236,25 @@ void GrindUnit::bindDepsFromRegistry() {
     auto f_close = reg.look_up<void()>(meta::kPlcClose);
     deps_.plc_close_ = f_close ? f_close : []() {};
 
-    // get_termination (flexiv device)
-    auto f_getterm = reg.look_up<uint8_t()>(meta::kFlexivGetGrindTerm);
-    deps_.flexiv_get_grind_term_ = f_getterm ? f_getterm : []() { return 1; };
+    // flexiv Modbus open/close（签名与 FlexivDriver 注册的 flexiv.open.connection 一致）
+    auto f_flexiv_open = reg.look_up<int(std::string, int)>(meta::kFlexivOpen);
+    deps_.flexiv_open_ = f_flexiv_open ? f_flexiv_open : [](std::string, int) { return -1; };
+    auto f_flexiv_close = reg.look_up<void()>(meta::kFlexivClose);
+    deps_.flexiv_close_ = f_flexiv_close ? f_flexiv_close : []() {};
+
+    // get_termination (flexiv device): 非夕 Modbus 读打磨终止信号（release 版签名）。
+    // 签名必须与 FlexivDriver 注册的
+    //   uint8_t(const std::vector<std::vector<double>>&, double, int32_t,
+    //           std::vector<double>, int, std::atomic<int>&)
+    // 完全一致（MethodRegistry 按 std::function 类型做 any_cast，不一致会静默落到 stub）。
+    auto f_getterm = reg.look_up<uint8_t(const std::vector<std::vector<double>>&,
+                                         double, int32_t, std::vector<double>,
+                                         int, std::atomic<int>&)>(
+        meta::kFlexivGetGrindTerm);
+    deps_.flexiv_get_grind_term_ =
+        f_getterm ? f_getterm
+                  : [](const std::vector<std::vector<double>>&, double, int32_t,
+                       std::vector<double>, int, std::atomic<int>&) { return 1; };
 
     // is_run (read work_state)
     deps_.plc_read_work_state_ = scheduler::DeviceLoader::bindReadPlc<bool>("work_state");

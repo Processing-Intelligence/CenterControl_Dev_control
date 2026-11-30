@@ -21,6 +21,8 @@
 #include "Event/event_bus.h"
 #include "Event/events.h"
 
+#include "cc_log.h"
+
 #include "Process/process_unit.h"
 #include "Process/process_unit_factory.h"
 #include "Process/grind_unit.h"
@@ -68,19 +70,19 @@ static bool probeTcp(const std::string& ip, int port, int timeout_ms = 500) {
 static void probeDevice(const std::string& name, const std::string& ip, int port) {
     bool online = probeTcp(ip, port, 500);
     if (online)
-        std::cout << "  [OK] " << name << " at " << ip << ":" << port << " -> REAL driver" << std::endl;
+        CC::Log::Info("  [OK] {} at {}:{} -> REAL driver", name, ip, port);
     else
-        std::cout << "  [--] " << name << " at " << ip << ":" << port << " -> STUB fallback" << std::endl;
+        CC::Log::Info("  [--] {} at {}:{} -> STUB fallback", name, ip, port);
 }
 
 /// @brief Run the control-side main loop. Blocks until stop_flag is set.
 static void runConsoleLoop(std::atomic<bool>& stop_flag) {
-    std::cout << "[control] starting console loop" << std::endl;
+    CC::Log::Info("[control] starting console loop");
 
     event::EventBus::instance().start();
 
-    std::cout << "[control] probing devices..." << std::endl;
-    probeDevice("Flexiv robot", "192.168.2.100", 50021);
+    CC::Log::Info("[control] probing devices...");
+    probeDevice("Flexiv robot (Modbus TCP)", "192.168.2.100", 502);
     probeDevice("PLC (S7)",     "192.168.0.10",   102);
     probeDevice("SRLink",       "192.168.0.10", 8888);
     probeDevice("Camera",       "192.168.0.10", 8889);
@@ -95,7 +97,7 @@ static void runConsoleLoop(std::atomic<bool>& stop_flag) {
     factory.Register<process::ToolInspectionUnit>("7", "tool_inspection");
 
     auto all = factory.ListAll();
-    std::cout << "[control] factory has " << all.size() << " units" << std::endl;
+    CC::Log::Info("[control] factory has {} units", all.size());
 
     auto registry = std::make_unique<scheduler::UnitRegistry>();
     for (const auto& [id, name] : all) {
@@ -105,10 +107,39 @@ static void runConsoleLoop(std::atomic<bool>& stop_flag) {
 
     scheduler::DeviceLoader::instance().loadAll();
 
+    // P0：全局安全守卫——订阅 flexiv 离线/错误事件，统一发 FlexivTrig=2 + Error=4
+    // 所有工序（Grind/Cut/ToolChange/ToolInspection）自动受保护，无需各自写急停逻辑
+    auto plc_set_flexiv_trig = scheduler::DeviceLoader::bindSetPlc<int>("flexiv_trig");
+    auto plc_set_error = scheduler::DeviceLoader::bindSetPlc<int>("error");
+
+    auto offlineSub = event::EventBus::instance().subscribe<event::DeviceOfflineEvent>(
+        event::topic::kDeviceOffline,
+        [&](const event::DeviceOfflineEvent& ev) {
+            if (ev.device == "flexiv") {
+                CC::Log::Error("[SafetyGuard] Flexiv offline detected: {}, emergency stop", ev.reason);
+                if (plc_set_flexiv_trig) plc_set_flexiv_trig(2);  // FlexivTrig=2 停止
+                std::this_thread::sleep_for(std::chrono::milliseconds(200));
+                if (plc_set_error) plc_set_error(4);  // Error=4 通讯异常
+            }
+        });
+
+    auto errorSub = event::EventBus::instance().subscribe<event::ErrorEvent>(
+        event::topic::kErrorRaised,
+        [&](const event::ErrorEvent& ev) {
+            if (ev.source == "flexiv" && !ev.recoverable) {
+                CC::Log::Error("[SafetyGuard] Flexiv unrecoverable error: {}, emergency stop", ev.message);
+                if (plc_set_flexiv_trig) plc_set_flexiv_trig(2);
+                std::this_thread::sleep_for(std::chrono::milliseconds(200));
+                if (plc_set_error) plc_set_error(4);
+            }
+        });
+
+    CC::Log::Info("[control] flexiv safety guard subscribed");
+
     auto rules = std::make_unique<scheduler::SimpleRuleEngine>();
     scheduler::Scheduler scheduler(std::move(registry), std::move(rules));
     scheduler.start();
-    std::cout << "[control] scheduler started" << std::endl;
+    CC::Log::Info("[control] scheduler started");
 
     // Demo: auto-submit grind
     // auto cmd = std::make_shared<scheduler::SingleUnitCommand>();
@@ -122,10 +153,10 @@ static void runConsoleLoop(std::atomic<bool>& stop_flag) {
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 
-    std::cout << "[control] stopping..." << std::endl;
+    CC::Log::Info("[control] stopping...");
     scheduler.stop();
     event::EventBus::instance().stop();
-    std::cout << "[control] stopped" << std::endl;
+    CC::Log::Info("[control] stopped");
 }
 
 // ============================================================
@@ -138,8 +169,13 @@ int main(int argc, char* argv[]) {
         if (std::string(argv[i]) == "--gui") gui_mode = true;
     }
 
-    std::cout << "=== CenterControl ===" << std::endl;
-    std::cout << "mode: " << (gui_mode ? "GUI (console + HMI)" : "console only") << std::endl;
+    // Initialise the logger before the first log call: console + daily file
+    // under ./log/. Without this every CC::Log call below is silently dropped.
+    CC::Log::InitLog("CenterControl", "./log/");
+    CC::Log::SetLevel(spdlog::level::level_enum::info);
+
+    CC::Log::Info("=== CenterControl ===");
+    CC::Log::Info("mode: {}", gui_mode ? "GUI (console + HMI)" : "console only");
 
     std::atomic<bool> stop_flag{false};
 

@@ -3,6 +3,7 @@
 #include "Method/meta.h"
 #include "Event/event_bus.h"
 #include "Event/events.h"
+#include "cc_log.h"
 #include <iostream>
 
 namespace wolif {
@@ -18,8 +19,8 @@ void DeviceLoader::registerDeps(const UnitDeps& deps) {
     for (const auto& m : deps.methods) {
         available_[m].store(false);
     }
-    std::cout << "[DeviceLoader] registered deps for unit: " << deps.unit_name
-              << " (" << deps.methods.size() << " methods)" << std::endl;
+    CC::Log::Info("[DeviceLoader] registered deps for unit: {} ({} methods)",
+                  deps.unit_name, deps.methods.size());
 }
 
 void DeviceLoader::registerUnit(std::shared_ptr<process::ProcessUnit> unit) {
@@ -43,48 +44,50 @@ void DeviceLoader::loadAll() {
     // 2. Print each unit's dependency symbol table
     // 3. Trigger bindDepsFromRegistry() to wire up methods
     // ============================================================
-    std::cout << "[DeviceLoader] === Auto-bind flow started ===" << std::endl;
+    CC::Log::Info("[DeviceLoader] === Auto-bind flow started ===");
     
     for (auto& unit : units_) {
         if (!unit) continue;
         
         // Step 1: Get unit's dependency symbol table
         auto deps = unit->getDeps();
-        std::cout << "[DeviceLoader] Unit: " << unit->GetName() 
-                  << " requires " << deps.size() << " methods" << std::endl;
-        
+        CC::Log::Info("[DeviceLoader] Unit: {} requires {} methods",
+                      unit->GetName(), deps.size());
+
         // Step 2: Print each required meta name and resolved device meta name
+        std::string deps_table;
         for (const auto& proc_meta : deps) {
             std::string dev_meta = resolveMetaName(proc_meta);
-            std::cout << "  " << proc_meta << "  ->  " << dev_meta << std::endl;
+            deps_table += "  " + proc_meta + "  ->  " + dev_meta + "\n";
         }
+        CC::Log::Debug("[DeviceLoader] {}", deps_table);
         
         // Step 3: Trigger binding
         unit->bindDepsFromRegistry();
     }
     
-    std::cout << "[DeviceLoader] === Auto-bind flow completed ===" << std::endl;
+    CC::Log::Info("[DeviceLoader] === Auto-bind flow completed ===");
 
-    std::cout << "[DeviceLoader] loadAll: " << units_.size() << " units deps bound, "
-              << deps_.size() << " deps groups loaded" << std::endl;
+    CC::Log::Info("[DeviceLoader] loadAll: {} units deps bound, {} deps groups loaded",
+                  units_.size(), deps_.size());
 
     // Subscribe to device online/offline events for auto load/unload.
     event::EventBus::instance().subscribe<event::DeviceOnlineEvent>(
         event::topic::kDeviceOnline,
         [this](const event::DeviceOnlineEvent& ev) {
-            std::cout << "[DeviceLoader] event: device online -> " << ev.device << std::endl;
+            CC::Log::Info("[DeviceLoader] event: device online -> {}", ev.device);
             loadDevice(ev.device);
         });
 
     event::EventBus::instance().subscribe<event::DeviceOfflineEvent>(
         event::topic::kDeviceOffline,
         [this](const event::DeviceOfflineEvent& ev) {
-            std::cout << "[DeviceLoader] event: device offline -> " << ev.device
-                      << " (" << ev.reason << ")" << std::endl;
+            CC::Log::Info("[DeviceLoader] event: device offline -> {} ({})",
+                          ev.device, ev.reason);
             unloadDevice(ev.device);
         });
 
-    std::cout << "[DeviceLoader] event subscriptions ready (device.online / device.offline)" << std::endl;
+    CC::Log::Info("[DeviceLoader] event subscriptions ready (device.online / device.offline)");
 }
 
 void DeviceLoader::loadDevice(const std::string& device_name) {
@@ -92,8 +95,8 @@ void DeviceLoader::loadDevice(const std::string& device_name) {
     if (it == device_methods_.end()) {
         // Device not in map yet; mark all deps as available by default.
         // In offline stub mode, everything is available.
-        std::cerr << "[DeviceLoader] loadDevice: unknown device " << device_name
-                  << ", defaulting all deps to available" << std::endl;
+        CC::Log::Warn("[DeviceLoader] loadDevice: unknown device {}, defaulting all deps to available",
+                      device_name);
         for (auto& [m, flag] : available_) {
             flag.store(true);
         }
@@ -102,21 +105,21 @@ void DeviceLoader::loadDevice(const std::string& device_name) {
     for (const auto& m : it->second) {
         available_[m].store(true);
     }
-    std::cout << "[DeviceLoader] device ONLINE: " << device_name
-              << " (" << it->second.size() << " methods loaded)" << std::endl;
+    CC::Log::Info("[DeviceLoader] device ONLINE: {} ({} methods loaded)",
+                  device_name, it->second.size());
 }
 
 void DeviceLoader::unloadDevice(const std::string& device_name) {
     auto it = device_methods_.find(device_name);
     if (it == device_methods_.end()) {
-        std::cerr << "[DeviceLoader] unloadDevice: unknown device " << device_name << std::endl;
+        CC::Log::Warn("[DeviceLoader] unloadDevice: unknown device {}", device_name);
         return;
     }
     for (const auto& m : it->second) {
         available_[m].store(false);
     }
-    std::cout << "[DeviceLoader] device OFFLINE: " << device_name
-              << " (" << it->second.size() << " methods unloaded)" << std::endl;
+    CC::Log::Info("[DeviceLoader] device OFFLINE: {} ({} methods unloaded)",
+                  device_name, it->second.size());
 }
 
 bool DeviceLoader::isAvailable(const std::string& method_name) const {

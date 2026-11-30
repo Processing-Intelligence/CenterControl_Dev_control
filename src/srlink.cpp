@@ -217,7 +217,6 @@ std::tuple<int, std::vector<double>> GetLinkForErrorCorrection(const std::string
         {
             heightdata[i] = InvalidData;
         }
- 
         encoderdata = new unsigned int[width];
         ret = SR7IF_GetSingleProfile(DEVICE_ID,heightdata,encoderdata);
         if (ret != 0)

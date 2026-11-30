@@ -11,5 +11,7 @@ target_include_directories(recipe_test PRIVATE
 target_sources(recipe_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Recipe/RecipeManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Recipe/SessionGuard.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp)
 add_test(NAME recipe_test COMMAND recipe_test)

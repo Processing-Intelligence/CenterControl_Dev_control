@@ -9,7 +9,9 @@ target_include_directories(process_node_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../common
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../thirdparty/include)
 target_sources(process_node_test PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_node.cpp)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_node.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp)
 add_test(NAME process_node_test COMMAND process_node_test)
 
 add_executable(process_unit_test process_unit_test.cpp)
@@ -26,7 +28,10 @@ target_sources(process_unit_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_unit.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_node.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Scheduler/device_loader.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Error/error_manager.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp)
 add_test(NAME process_unit_test COMMAND process_unit_test)
 
 add_executable(process_unit_factory_test process_unit_factory_test.cpp)
@@ -44,7 +49,10 @@ target_sources(process_unit_factory_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_unit.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/process_node.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Scheduler/device_loader.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Error/error_manager.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp)
 add_test(NAME process_unit_factory_test COMMAND process_unit_factory_test)
 
 add_executable(process_units_test process_units_test.cpp)
@@ -71,5 +79,8 @@ target_sources(process_units_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/flip_workpiece_unit.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Process/finish_workpiece_unit.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Scheduler/device_loader.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp)
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Event/event_bus.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../common/Error/error_manager.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/Logging.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../control/src/Logging/cc_log.cpp)
 add_test(NAME process_units_test COMMAND process_units_test)

@@ -5,10 +5,13 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/include",
+                "${workspaceFolder}/include/vision",
                 "../thirdparty/include",
                 "../thirdparty/include/eigen-3.4.0",
                 "../thirdparty/include/camera",
-                "../thirdparty/include/SRLink"
+                "../thirdparty/include/SRLink",
+                "../thirdparty/onnxruntime/include",
+                "/usr/include/opencv4"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/g++",

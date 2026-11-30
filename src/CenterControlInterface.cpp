@@ -14,8 +14,29 @@
 #include "camera.h"
 #include "srlink.h"
 #include "flexiv.h"
+#include "Device/srlink_online.h"
+#include "Device/srlink_measure.h"
 #include <math.h>
 #include "Timer.h"
+#include <fstream>
+#include <nlohmann/json.hpp>
+#include "Event/event_bus.h"
+#include "Event/events.h"
+
+// 事件总线安全守卫：保存订阅句柄，避免析构
+static wolif::event::SubscriptionHandle g_flexivOfflineSub;
+static wolif::event::SubscriptionHandle g_flexivErrorSub;
+
+// 统一急停动作：Flexiv 停止 + Error=4
+// 自由函数访问不到成员 dplc，由事件回调（成员函数内的 lambda）显式传入；
+// 直接调用 Write* 即强制写入，语义等同 ForceSetPLC，不受 IsRun 影响。
+static void FlexivEmergencyStop(plc::PLC& plc_dev, const std::string& reason) {
+    CC::Log::Error("[SafetyGuard] Flexiv emergency stop: {}", reason);
+    // 发 FlexivTrig=2（打磨/切割停止），Error=4（通讯异常）
+    plc_dev.WriteFlexivTrig(2);
+    usleep(200000);  // 200ms 等待 PLC 处理
+    plc_dev.WriteError(4);
+}
 
 #define DIST(act)  \
     {              \
@@ -54,6 +75,8 @@
     } while (0)
 
 #define IsPLC(signal, value) (dplc.Read##signal() == (value))
+
+#define GetPLC(signal) (dplc.Read##signal())
 
 #define WaitPLC(signal, value, timeout) \
     TimeOut(timeout, do { \
@@ -158,6 +181,26 @@ bool CenterControl::Init(int log_leve)
     {
         CC::Log::Info("PLC连接成功");
     }
+
+    CC::Log::Info("Init: subscribe flexiv safety guard events");
+
+    // 订阅 flexiv 设备离线事件 → 统一急停
+    g_flexivOfflineSub = i_Event_Bus.subscribe<wolif::event::DeviceOfflineEvent>(
+        wolif::event::topic::kDeviceOffline,
+        [this](const wolif::event::DeviceOfflineEvent& ev) {
+            if (ev.device == "flexiv") {
+                FlexivEmergencyStop(dplc, "flexiv offline: " + ev.reason);
+            }
+        });
+
+    // 订阅 flexiv 错误事件（不可恢复）→ 统一急停
+    g_flexivErrorSub = i_Event_Bus.subscribe<wolif::event::ErrorEvent>(
+        wolif::event::topic::kErrorRaised,
+        [this](const wolif::event::ErrorEvent& ev) {
+            if (ev.source == "flexiv" && !ev.recoverable) {
+                FlexivEmergencyStop(dplc, "flexiv error: " + ev.message);
+            }
+        });
 
     CC::Log::Info("Init:finish");
     return true;
@@ -520,7 +563,9 @@ int CenterControl::GrindUnit(int32_t data)
     {
         DIST(CC::Log::Error("GrindUnit:OpenModbus failure ({})", ret));
         DIST(CC::Log::Debug("GrindUnit:SetPLC(Error,4)"));
-        SetPLC(Error, 4);
+        if (0 == GetPLC(ErrorState)) SetPLC(Error, 4);
+        // P0：Modbus 连不上就不发 FlexivTrig=4，避免机器人空跑
+        return GetCmdState();
     }
     DIST(CC::Log::Debug("GrindUnit:SetPLC(Function,4)"));
     SetPLC(Function, 4);
@@ -540,24 +585,45 @@ int CenterControl::GrindUnit(int32_t data)
     WaitPLC(FlexivState, 4, TOS);
     // flexiv data deal
     DIST(CC::Log::Debug("GrindUnit:GetGrindTerminationSignal()"));
-    uint8_t sig = GetGrindTerminationSignal(cdata.GrindReferenceTrajectory(data), cdata.TerminationCondition("Position"), stop_state);
+    // release 版签名：GetGrindTerminationSignal(ref_pos, gtc, type, offset, posn, stop_state)
+    // ref_pos 为参考轨迹线段点集（每 2 点一条线段，mm），来源 data.json grind_reference_trajectories（按程序号）
+    std::vector<std::vector<double>> ref_pos;
+    try {
+        std::ifstream _f("./config/data.json");
+        if (_f.is_open()) {
+            auto _dat = nlohmann::json::parse(_f);
+            if (_dat.contains("grind_reference_trajectories") &&
+                _dat["grind_reference_trajectories"].contains(std::to_string(data))) {
+                ref_pos = _dat["grind_reference_trajectories"][std::to_string(data)]
+                              .get<std::vector<std::vector<double>>>();
+            }
+        }
+    } catch (...) {}
+    uint8_t sig = GetGrindTerminationSignal(ref_pos, cdata.TerminationCondition("Position"), data, {}, data, stop_state);
     DIST(CC::Log::Debug("GrindUnit:CloseModbus()"));
     CloseModbus();
+    // P0：FlexivTrig 统一发 2（打磨停止/结束），PLC 和非夕都认识。
+    // sig=3（参数错误）/ sig=4（通讯失败/超时/卡死）时 PLC 不认识，必须发 2 让机器人停，再补 Error=4 报警。
+    uint8_t trig_value = 2;
+    if (sig != 2) {
+        DIST(CC::Log::Warn("GrindUnit: abnormal sig={}, force FlexivTrig=2 + Error=4", sig));
+        if (0 == GetPLC(ErrorState)) SetPLC(Error, 4);
+    }
     if (IsRun)
     {
         DIST(CC::Log::Debug("GrindUnit:SetPLC(FlexivTrig,0)"));
         SetPLC(FlexivTrig, 0);
         SleepMs(500);
-        DIST(CC::Log::Debug("GrindUnit:SetPLC(FlexivTrig,{})", sig));
-        SetPLC(FlexivTrig, sig);
+        DIST(CC::Log::Debug("GrindUnit:SetPLC(FlexivTrig,{})", trig_value));
+        SetPLC(FlexivTrig, trig_value);
     }
     else
     {
         CC::Log::Debug("GrindUnit:ForceSetPLC(FlexivTrig,0)");
         ForceSetPLC(FlexivTrig, 0);
         SleepMs(500);
-        CC::Log::Debug("GrindUnit:ForceSetPLC(FlexivTrig,{})", sig);
-        ForceSetPLC(FlexivTrig, sig);
+        CC::Log::Debug("GrindUnit:ForceSetPLC(FlexivTrig,{})", trig_value);
+        ForceSetPLC(FlexivTrig, trig_value);
     }
 
     DIST(CC::Log::Debug("GrindUnit:WaitPLC(FlexivState,0,TOS)"));
@@ -581,8 +647,10 @@ int CenterControl::CutUnit(int32_t data)
     if (0 != ret)
     {
         DIST(CC::Log::Error("CutdUnit:OpenModbus failure ({})", ret));
-        DIST(CC::Log::Debug("CutdUnit:SetPLC(Error,4)"));
+        // P0：OpenModbus 失败直接中断，不发 FlexivTrig=5
+        // 急停由事件总线安全守卫统一处理
         SetPLC(Error, 4);
+        return GetCmdState();
     }
     DIST(CC::Log::Debug("CutdUnit:SetPLC(Function,5)"));
     SetPLC(Function, 5);
@@ -605,21 +673,25 @@ int CenterControl::CutUnit(int32_t data)
     uint8_t sig = GetCutTerminationSignal(cdata.TerminationCondition("Force"), stop_state);
     DIST(CC::Log::Debug("CutdUnit:CloseModbus()"));
     CloseModbus();
+    // P0：sig 异常时统一发 FlexivTrig=2 停止（正常完成也是 2）
+    if (sig != 2) {
+        CC::Log::Error("CutdUnit abnormal termination signal sig={}, force FlexivTrig=2", sig);
+    }
     if (IsRun)
     {
         DIST(CC::Log::Debug("CutdUnit:SetPLC(FlexivTrig,0)"));
         SetPLC(FlexivTrig, 0);
         SleepMs(500);
-        DIST(CC::Log::Debug("CutdUnit:SetPLC(FlexivTrig,{})", sig));
-        SetPLC(FlexivTrig, sig);
+        DIST(CC::Log::Debug("CutdUnit:SetPLC(FlexivTrig,2)"));
+        SetPLC(FlexivTrig, 2);
     }
     else
     {
         CC::Log::Debug("CutdUnit:ForceSetPLC(FlexivTrig,0)");
         ForceSetPLC(FlexivTrig, 0);
         SleepMs(500);
-        CC::Log::Debug("CutdUnit:ForceSetPLC(FlexivTrig,{})", sig);
-        ForceSetPLC(FlexivTrig, sig);
+        CC::Log::Debug("CutdUnit:ForceSetPLC(FlexivTrig,2)");
+        ForceSetPLC(FlexivTrig, 2);
     }
     DIST(CC::Log::Debug("CutdUnit:WaitPLC(FlexivState,0,TOS)"));
     WaitPLC(FlexivState, 0, TOS);
@@ -845,8 +917,9 @@ int CenterControl::InsertGrindReferenceTrajectoryUnit(int32_t data)
     if (0 != ret)
     {
         DIST(CC::Log::Error("InsertGrindReferenceTrajectoryUnit:OpenModbus failure ({})", ret));
-        DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:SetPLC(Error,4)"));
+        // P0：OpenModbus 失败直接中断，不发 FlexivTrig=4
         SetPLC(Error, 4);
+        return GetCmdState();
     }
     DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:SetPLC(Function,4)"));
     SetPLC(Function, 4);
@@ -879,21 +952,25 @@ int CenterControl::InsertGrindReferenceTrajectoryUnit(int32_t data)
     }
     DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:CloseModbus()"));
     CloseModbus();
+    // P0：sig 异常时统一发 FlexivTrig=2 停止（正常完成也是 2）
+    if (sig != 2) {
+        CC::Log::Error("InsertGrindReferenceTrajectoryUnit abnormal sig={}, force FlexivTrig=2", sig);
+    }
     if (IsRun)
     {
         DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:SetPLC(FlexivTrig,0)"));
         SetPLC(FlexivTrig, 0);
         SleepMs(500);
-        DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:SetPLC(FlexivTrig,{})", sig));
-        SetPLC(FlexivTrig, sig);
+        DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:SetPLC(FlexivTrig,2)"));
+        SetPLC(FlexivTrig, 2);
     }
     else
     {
         CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:ForceSetPLC(FlexivTrig,0)");
         ForceSetPLC(FlexivTrig, 0);
         SleepMs(500);
-        CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:ForceSetPLC(FlexivTrig,{})", sig);
-        ForceSetPLC(FlexivTrig, sig);
+        CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:ForceSetPLC(FlexivTrig,2)");
+        ForceSetPLC(FlexivTrig, 2);
     }
 
     DIST(CC::Log::Debug("InsertGrindReferenceTrajectoryUnit:WaitPLC(FlexivState,0,TOS)"));
@@ -1167,6 +1244,63 @@ int CenterControl::TaskRun(int type, int param)
 Config::SystemConfig *CenterControl::GetSystemConfig()
 {
     return &cdata;
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// SRLink 线扫相机测试（UI 测试页入口，复用 srlink_online 在线相机实现）
+// ─────────────────────────────────────────────────────────────────────
+int CenterControl::SrlTestOpen(const std::string& ip, int deviceId, int timeoutMs)
+{
+    auto& cam = wolif::device::SrOnlineCamera::Instance();
+    if (cam.IsOpened()) return 0;                    // 已连接：幂等成功
+    int rc = cam.Open(ip, (unsigned int)deviceId, timeoutMs);
+    if (rc != 0)
+    {
+        CC::Log::Error("SrlTestOpen: Open failed ip={} rc={}", ip, rc);
+        return rc;
+    }
+    wolif::device::SrOnlineCamera::ScanParams p;
+    p.triggerMode  = 0;       // 连续测量
+    p.callbackRows = 1000;    // 单次回调行数
+    p.scanLines    = 0;       // 0 = 无限行
+    p.deviceId     = (unsigned int)deviceId;
+    rc = cam.StartScan(p);
+    if (rc != 0) CC::Log::Error("SrlTestOpen: StartScan failed rc={}", rc);
+    return rc;
+}
+
+int CenterControl::SrlTestStatus()
+{
+    return wolif::device::SrOnlineCamera::Instance().IsOpened() ? 1 : 0;
+}
+
+int CenterControl::SrlTestMeasure(double mapcoeff, double mapcoeffinit,
+                                  std::vector<int>& data, std::vector<int>& usedata)
+{
+    auto& cam = wolif::device::SrOnlineCamera::Instance();
+    if (!cam.IsOpened()) return -1;                  // 设备不在线
+    std::vector<int> row;
+    unsigned int enc = 0;
+    if (!cam.GetLatestRow(row, enc)) return -2;      // 尚无数据帧
+    wolif::device::ScanFrame f;
+    f.width   = (int)row.size();
+    f.rows    = 1;
+    f.profile = std::move(row);
+    f.encoder.push_back(enc);
+    auto r = wolif::device::MeasurePosition(f, mapcoeff, mapcoeffinit, data, usedata);
+    if (std::get<0>(r) != 0)
+        CC::Log::Error("SrlTestMeasure: MeasurePosition failed rc={}", std::get<0>(r));
+    return std::get<0>(r);
+}
+
+int CenterControl::SrlTestStop()
+{
+    return wolif::device::SrOnlineCamera::Instance().Stop();
+}
+
+void CenterControl::SrlTestClose()
+{
+    wolif::device::SrOnlineCamera::Instance().Close();
 }
 
 void CenterControl::poll_error()

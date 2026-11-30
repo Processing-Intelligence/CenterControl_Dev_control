@@ -86,6 +86,19 @@ public:
 
     int TaskRun(int type,int param=0);
 
+    // ---- SRLink 线扫相机测试（UI 测试页入口；复用在线相机同一套实现）----
+    /// 连接相机并进入无限扫描。返回 0 成功；<0 失败。
+    int  SrlTestOpen(const std::string& ip, int deviceId = 0, int timeoutMs = 2000);
+    /// 在线状态。1=在线 0=离线。
+    int  SrlTestStatus();
+    /// 取最新一行做位置测量（兼容 GetLink 语义）。返回 0 成功；<0 失败。
+    int  SrlTestMeasure(double mapcoeff, double mapcoeffinit,
+                        std::vector<int>& data, std::vector<int>& usedata);
+    /// 停止扫描。返回 0 成功；<0 失败。
+    int  SrlTestStop();
+    /// 断开连接。
+    void SrlTestClose();
+
     Config::SystemConfig* GetSystemConfig();
 
 private:
